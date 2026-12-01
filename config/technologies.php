@@ -1,0 +1,310 @@
+<?php
+
+return [
+    /*
+    |--------------------------------------------------------------------------
+    | DAS KAPLAMA — Kaplama Teknolojileri Sayfası İçerikleri
+    |--------------------------------------------------------------------------
+    | Not: Kaynağı doğrulanmayan sayısal sıcaklık, kalınlık, sertlik veya
+    | kimyasal dayanım değerleri bilerek boş (null / []) bırakılmıştır.
+    | Gerçek firma verileri onaylandığında bu dosyadan doldurulabilir.
+    */
+
+    'page' => [
+        'eyebrow' => 'KAPLAMA TEKNOLOJİLERİ',
+        'title' => 'ENDÜSTRİYEL KAPLAMA SİSTEMLERİ.',
+        'subtitle' => 'Floropolimer, poliamid, silikon, granit ve seramik esaslı 9 temel kaplama teknolojimizin yapısal özellikleri ve kullanım alanları.',
+    ],
+
+    'items' => [
+        [
+            'slug' => 'ptfe',
+            'number' => '01',
+            'short_name' => 'PTFE',
+            'name' => 'PTFE (Polytetrafluoroethylene)',
+            'image' => 'images/coating-fluoropolymer.jpg',
+            'image_caption' => 'PTFE esaslı yapışmaz ve düşük sürtünmeli endüstriyel yüzey uygulaması.',
+            'what_is' => 'Politetrafloroetilen (PTFE), karbon ve flor atomlarından oluşan sentetik bir floropolimerdir. Çok düşük sürtünme katsayısı ve güçlü yapışmazlık karakteriyle endüstriyel yüzey işlemlerinde temel kaplama sistemlerinden biridir.',
+            'general_properties' => [
+                'Yapışmaz (non-stick) yüzey davranışı',
+                'Katı malzemeler arasında oldukça düşük sürtünme karakteri',
+                'Hidrofobik ve oleofobik yüzey özelliği',
+            ],
+            'technical_specs' => [
+                'Kaplama Kalınlığı' => null,
+                'Yüzey Sertliği' => null,
+                'Sürtünme Katsayısı' => null,
+                'Uygulama Yöntemi' => null,
+            ],
+            'advantages' => [
+                'Yapışkan ve viskoz ürünlerin yüzeye tutunmasını azaltır',
+                'Temizlik ve bakım duruş sürelerini düşürmeye yardımcı olur',
+                'Hareketli temas yüzeylerinde sürtünme kaynaklı aşınmayı azaltır',
+            ],
+            'applications' => [
+                'Endüstriyel kalıplar ve baskı plakaları',
+                'Gıda pişirme ve taşıma ekipmanları',
+                'Ambalaj makineleri ve ısıl yapıştırma yüzeyleri',
+                'Kimya ve tekstil silindirleri',
+            ],
+            'temperature_resistance' => null,
+            'chemical_resistance' => null,
+        ],
+        [
+            'slug' => 'fep',
+            'number' => '02',
+            'short_name' => 'FEP',
+            'name' => 'FEP (Fluorinated Ethylene Propylene)',
+            'image' => 'images/coating-halar.jpg',
+            'image_caption' => 'FEP eriyik işlenebilir floropolimer kaplama ile pürüzsüz bariyer yüzeyi.',
+            'what_is' => 'Florlu Etilen Propilen (FEP), tetrafloroetilen ve hekzafloropropilen kopolimerinden oluşan, eriyik halde akışkanlık gösterebilen bir floropolimer kaplama türüdür. Kürlenme sırasında akış sağlayarak pürüzsüz ve gözeneksiz film yapısı oluşturabilir.',
+            'general_properties' => [
+                'Eriyik akışlı, yüksek yüzey pürüzsüzlüğü',
+                'Düşük gözeneklilik ile bariyer film oluşumu',
+                'Yapışmazlık ve kolay temizlenebilirlik',
+            ],
+            'technical_specs' => [
+                'Kaplama Kalınlığı' => null,
+                'Yüzey Sertliği' => null,
+                'Dielektrik Dayanımı' => null,
+                'Uygulama Yöntemi' => null,
+            ],
+            'advantages' => [
+                'Sürekli ve pürüzsüz film yapısı sayesinde ürün birikmesini sınırlar',
+                'Karmaşık parça geometrilerinde homojen kaplama örtücülüğü sağlar',
+                'Hijyenik proses hatlarında hızlı temizlik imkânı sunar',
+            ],
+            'applications' => [
+                'Kimyasal karıştırıcılar ve akışkan hatları',
+                'Silindirler, merdaneler ve kurutma tamburları',
+                'Gıda ve ilaç proses kalıpları',
+            ],
+            'temperature_resistance' => null,
+            'chemical_resistance' => null,
+        ],
+        [
+            'slug' => 'pfa',
+            'number' => '03',
+            'short_name' => 'PFA',
+            'name' => 'PFA (Perfluoroalkoxy)',
+            'image' => 'images/coating-fluoropolymer.jpg',
+            'image_caption' => 'PFA yüksek performanslı floropolimer bariyer kaplama yüzeyi.',
+            'what_is' => 'Perfloroalkoksi (PFA), PTFE’ye benzer kimyasal yapıya sahip olmakla birlikte eriyik işlenebilir özellik gösteren bir floropolimerdir. Gözeneksiz kalın film uygulamalarına elverişli yapısıyla zorlu proses ekipmanlarında tercih edilir.',
+            'general_properties' => [
+                'Yüksek saflık ve düşük geçirgenlik',
+                'Gözeneksiz sürekli film karakteri',
+                'Uzun süreli termal ve kimyasal kararlılık hedefleyen yapı',
+            ],
+            'technical_specs' => [
+                'Kaplama Kalınlığı' => null,
+                'Yüzey Sertliği' => null,
+                'Gerilme / Çatlama Direnci' => null,
+                'Uygulama Yöntemi' => null,
+            ],
+            'advantages' => [
+                'Ağır proses koşullarında metal altlığı koruyucu bariyer oluşturur',
+                'Sürekli çalışma şartlarında yüzey bütünlüğünü destekler',
+                'Ürün kontaminasyonunu önlemeye yardımcı pürüzsüz yüzey sağlar',
+            ],
+            'applications' => [
+                'Kimya sanayi reaktör ve vana iç yüzeyleri',
+                'Pompa gövdeleri ve santrifüj aksamları',
+                'Yüksek saflık gerektiren proses ekipmanları',
+            ],
+            'temperature_resistance' => null,
+            'chemical_resistance' => null,
+        ],
+        [
+            'slug' => 'xylan',
+            'number' => '04',
+            'short_name' => 'XYLAN',
+            'name' => 'XYLAN',
+            'image' => 'images/coating-xylan.jpg',
+            'image_caption' => 'XYLAN matris kaplamalı endüstriyel bağlantı elemanları ve valf bileşenleri.',
+            'what_is' => 'XYLAN, floropolimerlerin yüksek performanslı bağlayıcı reçinelerle birleştirildiği endüstriyel matris kaplama ailesidir. Hem düşük sürtünme hem de mekanik dayanım gerektiren metal bileşenler için geliştirilmiştir.',
+            'general_properties' => [
+                'Kuru yağlama ve düşük sürtünme özelliği',
+                'Bağlantı elemanlarında tork kontrolü desteği',
+                'Aşınma ve korozyon direncini birleştiren matris yapı',
+            ],
+            'technical_specs' => [
+                'Kaplama Kalınlığı' => null,
+                'Tuz Testi Dayanımı' => null,
+                'Sürtünme Katsayısı' => null,
+                'Uygulama Yöntemi' => null,
+            ],
+            'advantages' => [
+                'Cıvata ve somun gibi bağlantı elemanlarında montaj/demontaj kolaylığı sağlar',
+                'Korozyon nedeniyle kaynama (galling/seizing) riskini azaltır',
+                'İnce film yapısıyla parça toleranslarının korunmasına yardımcı olur',
+            ],
+            'applications' => [
+                'Petrol, gaz ve enerji sektörü bağlantı elemanları',
+                'Endüstriyel valf milleri ve flanşlar',
+                'Otomotiv ve makine hareketli mekanik parçaları',
+            ],
+            'temperature_resistance' => null,
+            'chemical_resistance' => null,
+        ],
+        [
+            'slug' => 'halar',
+            'number' => '05',
+            'short_name' => 'HALAR',
+            'name' => 'HALAR (ECTFE)',
+            'image' => 'images/coating-halar.jpg',
+            'image_caption' => 'HALAR (ECTFE) kalın film kimyasal koruma kaplamalı proses ekipmanları.',
+            'what_is' => 'HALAR, etilen ve klorotrifloroetilen (ECTFE) kopolimerinden oluşan kısmen florlanmış bir termoplastik kaplama sistemidir. Pürüzsüz yüzey kalitesi ve güçlü kimyasal bariyer özelliğiyle ağır korozyon ortamlarında kullanılır.',
+            'general_properties' => [
+                'Kalın ve gözeneksiz koruyucu film oluşturma kabiliyeti',
+                'Düşük yüzey pürüzlülüğü',
+                'Mekanik darbe ve aşınmaya karşı dengeli yapı',
+            ],
+            'technical_specs' => [
+                'Kaplama Kalınlığı' => null,
+                'Yüzey Sertliği' => null,
+                'Kıvılcım (Pin-hole) Testi' => null,
+                'Uygulama Yöntemi' => null,
+            ],
+            'advantages' => [
+                'Agresif kimyasal ortamlarda ekipman ömrünü uzatmaya yardımcı olur',
+                'Pürüzsüz iç yüzey sayesinde akış direncini ve birikmeyi azaltır',
+                'Büyük ölçekli tank ve boru ekipmanlarında güvenilir koruma katmanı oluşturur',
+            ],
+            'applications' => [
+                'Kimyasal depolama tankları ve reaktörler',
+                'Asit taşıma boruları ve dirsekler',
+                'Santrifüj sepetleri, fanlar ve egzoz kanalları',
+            ],
+            'temperature_resistance' => null,
+            'chemical_resistance' => null,
+        ],
+        [
+            'slug' => 'rilsan',
+            'number' => '06',
+            'short_name' => 'RİLSAN',
+            'name' => 'RİLSAN',
+            'image' => 'images/coating-rilsan.jpg',
+            'image_caption' => 'RİLSAN (PA11) poliamid kaplı tel sepetler, silindirler ve metal aksamlar.',
+            'what_is' => 'RİLSAN, biyolojik kökenli Poliamid 11 (PA11) esaslı yüksek performanslı bir termoplastik toz veya akışkan yatak kaplama sistemidir. Esneklik, darbe dayanımı ve aşınma korumasının öne çıktığı metal parçalarda uygulanır.',
+            'general_properties' => [
+                'Yüksek darbe ve çatlama direnci',
+                'Esnek ve pürüzsüz polimer yüzey',
+                'Korozyona ve mekanik aşınmaya karşı koruma',
+            ],
+            'technical_specs' => [
+                'Kaplama Kalınlığı' => null,
+                'Darbe Dayanımı' => null,
+                'Yüzey Sertliği' => null,
+                'Uygulama Yöntemi' => null,
+            ],
+            'advantages' => [
+                'Mekanik darbelere maruz kalan metal yüzeylerde soyulma direncini artırır',
+                'Dış ortam koşullarına karşı uzun ömürlü koruyucu katman oluşturur',
+                'Temas ettiği ürün veya parçaların çizilmesini önlemeye yardımcı olur',
+            ],
+            'applications' => [
+                'Endüstriyel tel sepetler ve taşıma rafları',
+                'Otomotiv ve makine şasi/boru bileşenleri',
+                'Tekstil, su arıtma ve konveyör ekipmanları',
+            ],
+            'temperature_resistance' => null,
+            'chemical_resistance' => null,
+        ],
+        [
+            'slug' => 'silikon',
+            'number' => '07',
+            'short_name' => 'SİLİKON',
+            'name' => 'SİLİKON',
+            'image' => 'images/coating-ceramic.jpg',
+            'image_caption' => 'Silikon esaslı esnek ve yapışmaz endüstriyel yüzey uygulaması.',
+            'what_is' => 'Silikon esaslı endüstriyel kaplamalar, siloksan bağ yapısına sahip polimerlerden elde edilen ve özellikle esneklik ile yapışmazlık performansı sunan yüzey sistemleridir.',
+            'general_properties' => [
+                'Yüksek yüzey elastikiyeti',
+                'Yapışmazlık ve kolay kalıp ayrılma (release) karakteri',
+                'Termal döngülere uyumlu film yapısı',
+            ],
+            'technical_specs' => [
+                'Kaplama Kalınlığı' => null,
+                'Yüzey Sertliği' => null,
+                'Elastikiyet / Tutunma' => null,
+                'Uygulama Yöntemi' => null,
+            ],
+            'advantages' => [
+                'Unlu mamul ve yapışkan ürün kalıplarında temiz kalıp çıkışı sağlar',
+                'Esnek veya ince sac parçalarda çatlamaya karşı uyum gösterir',
+                'Proses sırasında yağlama ihtiyacını azaltmaya yardımcı olur',
+            ],
+            'applications' => [
+                'Endüstriyel fırın tavaları ve ekmek/pasta kalıpları',
+                'Ambalaj ve etiketleme silindirleri',
+                'Kauçuk ve kompozit şekillendirme kalıpları',
+            ],
+            'temperature_resistance' => null,
+            'chemical_resistance' => null,
+        ],
+        [
+            'slug' => 'granit',
+            'number' => '08',
+            'short_name' => 'GRANİT',
+            'name' => 'GRANİT',
+            'image' => 'images/coating-ceramic.jpg',
+            'image_caption' => 'GRANİT efektli takviyeli, çok katmanlı aşınma dirençli kaplama.',
+            'what_is' => 'Granit kaplama sistemleri, yapışmaz polimer matrisinin sert mineral/inorganik partiküllerle takviye edildiği çok katmanlı yüzey kaplamalarıdır. Estetik benekli görünümü artırılmış mekanik dayanımla birleştirir.',
+            'general_properties' => [
+                'Çok katmanlı takviyeli yüzey yapısı',
+                'Çizilme ve mekanik aşınmaya karşı güçlendirilmiş direnç',
+                'Yapışmazlık ve kolay temizlik performansı',
+            ],
+            'technical_specs' => [
+                'Kaplama Kalınlığı' => null,
+                'Aşınma / Çizilme Direnci' => null,
+                'Katman Yapısı' => null,
+                'Uygulama Yöntemi' => null,
+            ],
+            'advantages' => [
+                'Yoğun kullanımda yüzey deformasyonunu azaltmaya yardımcı olur',
+                'Yapışmazlık ömrünü mekanik takviyeyle destekler',
+                'Homojen ısı dağılımı gerektiren ekipman yüzeyleriyle uyumludur',
+            ],
+            'applications' => [
+                'Endüstriyel pişirme ekipmanları ve plakalar',
+                'Gıda işleme tepsileri ve kalıpları',
+                'Yüksek temaslı üretim yüzeyleri',
+            ],
+            'temperature_resistance' => null,
+            'chemical_resistance' => null,
+        ],
+        [
+            'slug' => 'seramik',
+            'number' => '09',
+            'short_name' => 'SERAMİK',
+            'name' => 'SERAMİK',
+            'image' => 'images/coating-ceramic.jpg',
+            'image_caption' => 'SERAMİK esaslı sert ve termal dayanımlı teknik yüzey kaplaması.',
+            'what_is' => 'Endüstriyel seramik kaplamalar, inorganik oksit veya sol-jel esaslı sert yüzey tabakaları oluşturan teknik kaplama sistemleridir. Yüksek yüzey sertliği ve termal kararlılık beklentisi olan parçalarda uygulanır.',
+            'general_properties' => [
+                'Yüksek yüzey sertliği ve çizilme dayanımı',
+                'Termal kararlılık odaklı inorganik yapı',
+                'Pürüzsüz ve yoğun yüzey kaplaması',
+            ],
+            'technical_specs' => [
+                'Kaplama Kalınlığı' => null,
+                'Yüzey Sertliği' => null,
+                'Termal Şok Dayanımı' => null,
+                'Uygulama Yöntemi' => null,
+            ],
+            'advantages' => [
+                'Sürtünme ve partikül aşınmasına karşı parça ömrünü destekler',
+                'Yüksek sıcaklık altındaki çalışma ortamlarına uygun koruma sunar',
+                'Yüzey sertliğini artırarak mekanik dayanımı güçlendirir',
+            ],
+            'applications' => [
+                'Yüksek ısıya maruz kalan makine ve fırın bileşenleri',
+                'Aşınma direnci gerektiren silindir ve kılavuz yüzeyleri',
+                'Özel endüstriyel kalıp ve ekipmanlar',
+            ],
+            'temperature_resistance' => null,
+            'chemical_resistance' => null,
+        ],
+    ],
+];

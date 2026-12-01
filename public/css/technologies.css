@@ -1,0 +1,476 @@
+/* ==========================================================================
+   DAS KAPLAMA — Kaplama Teknolojileri Sayfası Stilleri
+   Ortak tasarım tokenları (tokens.css) ve navbar/footer (home.css) ile uyumludur.
+   ========================================================================== */
+
+.dk-nav-link.is-active {
+    color: var(--color-white);
+}
+
+.dk-nav-link.is-active::after {
+    transform: scaleX(1);
+}
+
+/* Page Hero */
+.tech-hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: var(--color-white);
+    padding: 152px 0 78px;
+    border-bottom: 1px solid var(--color-border-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.tech-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    pointer-events: none;
+}
+
+.tech-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 36px;
+    flex-wrap: wrap;
+}
+
+.tech-hero-title {
+    font-size: clamp(1.75rem, 4.6vw, 4.1rem);
+    font-weight: 700;
+    color: var(--color-white);
+    margin-bottom: 18px;
+    max-width: 16ch;
+    overflow-wrap: anywhere;
+}
+
+.tech-hero-sub {
+    font-size: 1.08rem;
+    color: var(--color-light);
+    max-width: 58ch;
+    margin: 0;
+}
+
+.tech-hero-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 18px 24px;
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-md);
+    background: rgba(23, 27, 32, 0.55);
+}
+
+.tech-hero-counter strong {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    color: var(--color-accent);
+    line-height: 1;
+}
+
+.tech-hero-counter span {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+/* Sticky Category Jump Bar */
+.tech-sticky-nav {
+    position: sticky;
+    top: 84px;
+    z-index: 50;
+    background-color: rgba(23, 27, 32, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border-dark);
+}
+
+.tech-nav-rail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 14px 0;
+    scrollbar-width: none;
+}
+
+.tech-nav-rail::-webkit-scrollbar {
+    display: none;
+}
+
+.tech-jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(37, 44, 51, 0.55);
+    color: var(--color-light);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.tech-jump-num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--color-text-muted);
+}
+
+.tech-jump-link:hover {
+    border-color: rgba(232, 117, 50, 0.55);
+    color: var(--color-white);
+}
+
+.tech-jump-link.is-active {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-white);
+}
+
+.tech-jump-link.is-active .tech-jump-num {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Individual Coating Detail Sections */
+.tech-section {
+    padding: 96px 0;
+    scroll-margin-top: 152px;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.tech-section.is-dark {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-bottom-color: var(--color-border-dark);
+}
+
+.tech-section.is-light {
+    background-color: var(--color-white);
+    color: var(--color-text-dark);
+}
+
+.tech-section.is-stone {
+    background-color: var(--color-light);
+    color: var(--color-text-dark);
+}
+
+.tech-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 28px;
+    margin-bottom: 42px;
+    border-bottom: 1px solid var(--color-border-light);
+    flex-wrap: wrap;
+}
+
+.tech-section.is-dark .tech-header-row {
+    border-bottom-color: var(--color-border-dark);
+}
+
+.tech-index {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--color-accent);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.tech-title {
+    font-size: clamp(1.85rem, 3.6vw, 3rem);
+    font-weight: 700;
+    line-height: 1.08;
+}
+
+.tech-section.is-dark .tech-title {
+    color: var(--color-white);
+}
+
+/* Two-Column Editorial + Technical Layout */
+.tech-layout {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 44px;
+    align-items: start;
+}
+
+.tech-visual-col {
+    position: sticky;
+    top: 164px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tech-visual-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-secondary);
+    border: 1px solid var(--color-border-dark);
+}
+
+.tech-visual-frame {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.tech-visual-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tech-visual-card:hover .tech-visual-frame img {
+    transform: scale(1.04);
+}
+
+.tech-visual-meta {
+    padding: 18px 22px;
+    background: var(--color-secondary);
+    color: var(--color-white);
+}
+
+.tech-visual-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-accent);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.tech-visual-caption {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--color-light);
+}
+
+/* Technical Content Blocks */
+.tech-blocks {
+    display: grid;
+    gap: 22px;
+}
+
+.tech-block {
+    padding: 26px 28px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-light);
+    background-color: var(--color-white);
+}
+
+.tech-section.is-stone .tech-block {
+    background-color: var(--color-white);
+}
+
+.tech-section.is-dark .tech-block {
+    background-color: var(--color-secondary);
+    border-color: var(--color-border-dark);
+}
+
+.tech-block-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tech-block-title::before {
+    content: '';
+    width: 14px;
+    height: 2px;
+    background-color: var(--color-accent);
+    flex-shrink: 0;
+}
+
+.tech-section.is-dark .tech-block-title {
+    color: var(--color-white);
+}
+
+.tech-block-text {
+    margin: 0;
+    color: #4b5563;
+    font-size: 0.96rem;
+}
+
+.tech-section.is-dark .tech-block-text {
+    color: var(--color-light);
+}
+
+.tech-two-col-blocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.tech-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.tech-list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.94rem;
+    color: #4b5563;
+}
+
+.tech-section.is-dark .tech-list li {
+    color: var(--color-light);
+}
+
+.tech-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+
+/* Spec Matrix & Empty Verified Data State */
+.tech-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.tech-spec-cell {
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--color-border-light);
+    background: rgba(233, 236, 239, 0.45);
+}
+
+.tech-section.is-dark .tech-spec-cell {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(23, 27, 32, 0.55);
+}
+
+.tech-spec-key {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin-bottom: 4px;
+}
+
+.tech-spec-val {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+}
+
+.tech-section.is-dark .tech-spec-val {
+    color: var(--color-white);
+}
+
+.tech-empty-val {
+    font-size: 0.86rem;
+    font-style: italic;
+    color: var(--color-text-muted);
+}
+
+/* Resistance & Bottom Action Row */
+.tech-action-bar {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.tech-section.is-dark .tech-action-bar {
+    border-top-color: var(--color-border-dark);
+}
+
+.tech-next-link {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.tech-next-link:hover {
+    color: var(--color-accent);
+    gap: 12px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .tech-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-visual-col {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .tech-hero {
+        padding: 128px 0 56px;
+    }
+
+    .tech-hero-counter {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .tech-section {
+        padding: 64px 0;
+        scroll-margin-top: 140px;
+    }
+
+    .tech-two-col-blocks,
+    .tech-spec-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-block {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .tech-sticky-nav {
+        top: 70px;
+    }
+}
