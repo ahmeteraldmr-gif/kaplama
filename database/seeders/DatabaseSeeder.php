@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CatalogSeeder::class,
             SiteContentSeeder::class,
+            MediaIntegrationSeeder::class,
         ]);
     }
 }

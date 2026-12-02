@@ -1,0 +1,396 @@
+/* ==========================================================================
+   DAS KAPLAMA — Premium Animasyon, Scroll & Sayfa Geçiş Sistemi
+   Yalnızca GPU hızlandırmalı özellikler (transform, opacity, clip-path).
+   Mevcut tasarım ve yerleşimi kesinlikle değiştirmez.
+   ========================================================================== */
+
+@view-transition {
+    navigation: auto;
+}
+
+:root {
+    --dk-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dk-ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --dk-dur-fast: 240ms;
+    --dk-dur-base: 640ms;
+    --dk-dur-slow: 840ms;
+}
+
+/* Prevent white flash between page navigations */
+html {
+    background-color: #171B20;
+}
+
+/* ---------- PAGE TRANSITION CURTAIN ---------- */
+.dk-page-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: #171B20;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 210ms var(--dk-ease-soft);
+    will-change: opacity;
+}
+
+body.dk-page-leaving .dk-page-curtain {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Subtle entrance fade on page load without shifting layout */
+body.dk-page-entering main,
+body.dk-page-entering .dk-footer {
+    animation: dkPageEnter 380ms var(--dk-ease-out) both;
+}
+
+@keyframes dkPageEnter {
+    from {
+        opacity: 0.01;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------- HERO / PAGE OPENING STAGGER ---------- */
+html.dk-motion-ready .dk-hero-enter {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+        opacity var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 0ms),
+        transform var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+html.dk-motion-ready .dk-hero-enter.is-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+}
+
+/* Masked upward reveal specifically for page H1 headings */
+html.dk-motion-ready h1.dk-hero-enter {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 26px, 0);
+    transition:
+        clip-path var(--dk-dur-slow) var(--dk-ease-out) var(--dk-delay, 80ms),
+        opacity var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 80ms),
+        transform var(--dk-dur-slow) var(--dk-ease-out) var(--dk-delay, 80ms);
+}
+
+html.dk-motion-ready h1.dk-hero-enter.is-in {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Hairline section divider draw */
+.dk-section-header,
+.cat-group-head,
+.tech-header-row {
+    position: relative;
+}
+
+html.dk-motion-ready .dk-hairline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-accent) 0%, rgba(232, 117, 50, 0.25) 45%, transparent 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 620ms var(--dk-ease-out) 120ms;
+    pointer-events: none;
+}
+
+html.dk-motion-ready .dk-hairline.is-in::after {
+    transform: scaleX(1);
+}
+
+/* Cinematic mask reveal for large hero / showcase visuals */
+html.dk-motion-ready .dk-mask-reveal {
+    clip-path: inset(0 0 14% 0);
+    opacity: 0.25;
+    transform: scale(1.035);
+    transition:
+        clip-path var(--dk-dur-slow) var(--dk-ease-out) var(--dk-delay, 60ms),
+        opacity var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 60ms),
+        transform var(--dk-dur-slow) var(--dk-ease-out) var(--dk-delay, 60ms);
+    will-change: clip-path, opacity, transform;
+}
+
+html.dk-motion-ready .dk-mask-reveal.is-in {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: scale(1);
+    will-change: auto;
+}
+
+/* ---------- SCROLL REVEAL (IntersectionObserver) ---------- */
+html.dk-motion-ready [data-dk-motion="fade-up"] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+        opacity var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 0ms),
+        transform var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+html.dk-motion-ready [data-dk-motion="fade-up"].is-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+}
+
+html.dk-motion-ready [data-dk-motion="zoom-in"] {
+    opacity: 0;
+    transform: scale(0.965) translate3d(0, 12px, 0);
+    transition:
+        opacity var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 0ms),
+        transform var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+html.dk-motion-ready [data-dk-motion="zoom-in"].is-in {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+    will-change: auto;
+}
+
+/* Subtle parallax layer */
+[data-dk-parallax] {
+    will-change: transform;
+}
+
+/* ---------- REFINED MICRO-INTERACTIONS ---------- */
+.btn,
+.cat-btn-primary,
+.cat-btn-outline,
+.cat-inspect-btn,
+.pg-filter-btn,
+.cat-inline-tab {
+    transition:
+        transform var(--dk-dur-fast) var(--dk-ease-out),
+        background-color var(--dk-dur-fast) ease,
+        border-color var(--dk-dur-fast) ease,
+        color var(--dk-dur-fast) ease,
+        box-shadow var(--dk-dur-fast) var(--dk-ease-out);
+}
+
+.btn-accent:hover,
+.cat-btn-primary:hover {
+    box-shadow: 0 10px 24px rgba(232, 117, 50, 0.28);
+}
+
+.btn:active,
+.cat-btn-primary:active,
+.cat-btn-outline:active,
+.cat-inspect-btn:active {
+    transform: translate3d(0, 0, 0) scale(0.98);
+}
+
+/* Arrow icon hover nudge */
+.btn span[aria-hidden="true"],
+.cat-btn-primary span[aria-hidden="true"],
+.cat-btn-outline span[aria-hidden="true"],
+.cat-inspect-btn span[aria-hidden="true"],
+.dk-coating-link span[aria-hidden="true"] {
+    display: inline-block;
+    transition: transform 280ms var(--dk-ease-out);
+}
+
+.btn:hover span[aria-hidden="true"],
+.cat-btn-primary:hover span[aria-hidden="true"],
+.cat-btn-outline:hover span[aria-hidden="true"],
+.cat-inspect-btn:hover span[aria-hidden="true"],
+.dk-coating-link:hover span[aria-hidden="true"] {
+    transform: translate3d(4px, 0, 0);
+}
+
+/* Mobile Quick-Action Contact Bar */
+.dk-mobile-quickbar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .dk-mobile-quickbar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 70;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: rgba(23, 27, 32, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        transform: translate3d(0, 110%, 0);
+        transition: transform 360ms var(--dk-ease-out);
+    }
+
+    .dk-mobile-quickbar.is-visible {
+        transform: translate3d(0, 0, 0);
+    }
+
+    .dk-qb-item {
+        text-align: center;
+        padding: 10px 8px;
+        border-radius: var(--radius-sm);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+        font-family: var(--font-display);
+        font-size: 0.84rem;
+        font-weight: 600;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .dk-qb-accent {
+        background: var(--color-accent);
+        border-color: var(--color-accent);
+        color: #ffffff;
+    }
+}
+
+/* Smooth animated underline on legacy navbar too */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 4px;
+    height: 2px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 260ms var(--dk-ease-out);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+    transform: scaleX(1);
+}
+
+/* Card elevation & media zoom smoothness */
+.dk-coating-card,
+.pg-card,
+.pg-card-dark,
+.pg-photo-card,
+.tech-block {
+    transition:
+        transform 320ms var(--dk-ease-out),
+        border-color 280ms ease,
+        box-shadow 320ms var(--dk-ease-out);
+}
+
+.pg-photo-card:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 16px 32px rgba(23, 27, 32, 0.2);
+}
+
+/* Smooth mobile hamburger menu reveal */
+.dk-mobile-menu {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top-color: transparent;
+    transform: translate3d(0, -8px, 0);
+    pointer-events: none;
+    transition:
+        opacity 240ms var(--dk-ease-out),
+        transform 260ms var(--dk-ease-out),
+        max-height 300ms var(--dk-ease-out),
+        padding 240ms var(--dk-ease-out),
+        visibility 0ms linear 260ms;
+}
+
+.dk-mobile-menu.is-open {
+    visibility: visible;
+    opacity: 1;
+    max-height: 540px;
+    padding-top: 20px;
+    padding-bottom: 28px;
+    border-top-color: var(--color-border-dark);
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+    transition:
+        opacity 260ms var(--dk-ease-out),
+        transform 280ms var(--dk-ease-out),
+        max-height 340ms var(--dk-ease-out),
+        padding 240ms var(--dk-ease-out),
+        visibility 0ms linear 0ms;
+}
+
+/* Smooth modal / lightbox zoom-in entrance */
+.dk-modal.is-open .dk-modal-dialog,
+.lightbox.is-open .lightbox-inner,
+.cat-lightbox:not([hidden]) .cat-lightbox-stage img {
+    animation: dkModalZoom 260ms var(--dk-ease-out) both;
+}
+
+@keyframes dkModalZoom {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translate3d(0, 10px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+}
+
+/* ---------- MOBILE OPTIMIZATION ---------- */
+@media (max-width: 768px) {
+    :root {
+        --dk-dur-base: 380ms;
+        --dk-dur-slow: 480ms;
+    }
+
+    html.dk-motion-ready .dk-hero-enter,
+    html.dk-motion-ready [data-dk-motion="fade-up"] {
+        transform: translate3d(0, 12px, 0);
+    }
+
+    .dk-mobile-menu.is-open {
+        padding-top: 16px;
+        padding-bottom: 24px;
+    }
+}
+
+/* ---------- ACCESSIBILITY: REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .dk-page-curtain {
+        display: none !important;
+    }
+
+    html.dk-motion-ready .dk-hero-enter,
+    html.dk-motion-ready .dk-mask-reveal,
+    html.dk-motion-ready [data-dk-motion] {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+    }
+}

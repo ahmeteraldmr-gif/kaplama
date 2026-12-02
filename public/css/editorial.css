@@ -1,0 +1,491 @@
+/* ==========================================================================
+   DAS KAPLAMA — Kurumsal Tipografi & Yan Yana Editorial Yerleşim Sistemi
+   Tüm ziyaretçi sayfalarında tutarlı tipografi hiyerarşisi ve dönüşümlü
+   görsel-metin (side-by-side alternating split) düzeni sağlar.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tipografi Hiyerarşisi (Plus Jakarta Sans + Inter)
+   -------------------------------------------------------------------------- */
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.74;
+    color: var(--color-text-dark);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.026em;
+    line-height: 1.12;
+    font-weight: 700;
+}
+
+.dk-hero-title {
+    font-size: var(--text-display);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.032em;
+}
+
+.pg-title,
+.tech-hero-title {
+    font-size: var(--text-h1);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+.dk-heading-xl {
+    font-size: var(--text-h2);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.026em;
+}
+
+.dk-kicker,
+.dk-eyebrow,
+.pg-breadcrumb,
+.tech-index {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-kicker);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.pg-subtitle,
+.tech-hero-sub,
+.dk-hero-desc {
+    font-size: var(--text-lead);
+    line-height: 1.68;
+    max-width: var(--measure-prose);
+}
+
+.pg-prose {
+    display: grid;
+    gap: 18px;
+    font-size: var(--text-body);
+    line-height: 1.76;
+    color: var(--color-text-body);
+    max-width: var(--measure-prose);
+}
+
+.pg-prose p {
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Dönüşümlü Yan Yana Görsel-Metin Sistemi (.dk-split)
+   -------------------------------------------------------------------------- */
+
+.dk-split-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.dk-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(32px, 4.5vw, 68px);
+    align-items: center;
+}
+
+.dk-split-list .dk-split {
+    padding: clamp(44px, 5vw, 68px) 0;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.dk-split-list .dk-split:first-child {
+    padding-top: 0;
+}
+
+.dk-split-list .dk-split:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.dk-split-list.is-dark .dk-split {
+    border-bottom-color: var(--color-border-dark);
+}
+
+.dk-split.is-reversed {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+}
+
+.dk-split.is-reversed .dk-split-media {
+    order: 2;
+}
+
+.dk-split.is-reversed .dk-split-content {
+    order: 1;
+}
+
+/* Medya Çerçevesi — Net, Kırpmadan, Detay Odaklı */
+.dk-split-media {
+    position: relative;
+    margin: 0;
+    min-width: 0;
+}
+
+.dk-split-frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-secondary);
+    border: 1px solid var(--color-border-light);
+    box-shadow: 0 22px 48px -28px rgba(15, 20, 26, 0.32);
+}
+
+.dk-split-frame.is-wide {
+    aspect-ratio: 16 / 10;
+}
+
+.dk-split-dark .dk-split-frame,
+.dk-section-dark .dk-split-frame,
+.pg-section-dark .dk-split-frame {
+    border-color: var(--color-border-dark);
+    box-shadow: 0 26px 56px -26px rgba(0, 0, 0, 0.65);
+}
+
+.dk-split-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dk-split-media:hover .dk-split-frame img {
+    transform: scale(1.03);
+}
+
+.dk-split-badge {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(23, 27, 32, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.dk-split-caption {
+    margin-top: 12px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+}
+
+/* Metin Kolonu — Dengeli Ölçü ve Hiyerarşi */
+.dk-split-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.dk-split-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-kicker);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.dk-split-eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 2px;
+    background: var(--color-accent);
+    flex-shrink: 0;
+}
+
+.dk-split-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: var(--color-text-dark);
+}
+
+.dk-section-dark .dk-split-title,
+.pg-section-dark .dk-split-title,
+.dk-split-dark .dk-split-title {
+    color: var(--color-white);
+}
+
+.dk-split-lead {
+    font-size: var(--text-lead);
+    line-height: 1.66;
+    color: var(--color-text-dark);
+    font-weight: 500;
+    margin: 0;
+    max-width: var(--measure-prose);
+}
+
+.dk-section-dark .dk-split-lead,
+.pg-section-dark .dk-split-lead,
+.dk-split-dark .dk-split-lead {
+    color: var(--color-white);
+}
+
+.dk-split-body {
+    font-size: var(--text-body);
+    line-height: 1.76;
+    color: var(--color-text-body);
+    margin: 0;
+    max-width: var(--measure-prose);
+}
+
+.dk-section-dark .dk-split-body,
+.pg-section-dark .dk-split-body,
+.dk-split-dark .dk-split-body {
+    color: #C7CFD7;
+}
+
+.dk-split-prose {
+    display: grid;
+    gap: 14px;
+    max-width: var(--measure-prose);
+}
+
+.dk-split-meta-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.dk-section-dark .dk-split-meta-row,
+.pg-section-dark .dk-split-meta-row,
+.dk-split-dark .dk-split-meta-row {
+    border-top-color: var(--color-border-dark);
+}
+
+.dk-split-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.dk-split-meta-label {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.dk-split-meta-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    line-height: 1.45;
+}
+
+.dk-section-dark .dk-split-meta-value,
+.pg-section-dark .dk-split-meta-value,
+.dk-split-dark .dk-split-meta-value {
+    color: var(--color-white);
+}
+
+.dk-split-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+}
+
+.btn-outline-dark {
+    background: transparent;
+    color: var(--color-text-dark);
+    border: 1px solid rgba(23, 27, 32, 0.24);
+}
+
+.btn-outline-dark:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: rgba(232, 117, 50, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   3. Kompakt Yan Yana Kartlar (.dk-split-compact-grid)
+      Görsel solda, metin sağda — üstte görsel altta yazı şablonuna alternatif
+   -------------------------------------------------------------------------- */
+
+.dk-split-compact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.dk-split-compact {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    align-items: stretch;
+    background: var(--color-secondary);
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: border-color var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.dk-split-compact:hover {
+    border-color: rgba(232, 117, 50, 0.45);
+    transform: translateY(-3px);
+}
+
+.dk-split-compact-media {
+    position: relative;
+    min-height: 210px;
+    overflow: hidden;
+    background: var(--color-primary);
+}
+
+.dk-split-compact-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dk-split-compact:hover .dk-split-compact-media img {
+    transform: scale(1.04);
+}
+
+.dk-split-compact-body {
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.dk-split-compact-num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--color-accent);
+}
+
+.dk-split-compact-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.24;
+    color: var(--color-white);
+    margin: 0;
+}
+
+.dk-split-compact-desc {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #C7CFD7;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.dk-split-compact-body .dk-coating-link {
+    margin-top: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Kaplama Teknolojileri Dönüşümlü Yerleşim (.tech-layout.is-reversed)
+   -------------------------------------------------------------------------- */
+
+.tech-layout.is-reversed {
+    grid-template-columns: 1.08fr 0.92fr;
+}
+
+.tech-layout.is-reversed .tech-visual-col {
+    order: 2;
+}
+
+.tech-layout.is-reversed .tech-blocks {
+    order: 1;
+}
+
+.tech-block-text {
+    line-height: 1.74;
+    max-width: var(--measure-prose);
+}
+
+/* --------------------------------------------------------------------------
+   5. Responsive — Mobilde Kontrollü Alt Alta Geçiş
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+    .dk-split-compact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 960px) {
+    .dk-split,
+    .dk-split.is-reversed {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .dk-split.is-reversed .dk-split-media,
+    .dk-split.is-reversed .dk-split-content {
+        order: unset;
+    }
+
+    .tech-layout.is-reversed {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-layout.is-reversed .tech-visual-col,
+    .tech-layout.is-reversed .tech-blocks {
+        order: unset;
+    }
+}
+
+@media (max-width: 600px) {
+    .dk-split-compact {
+        grid-template-columns: 1fr;
+    }
+
+    .dk-split-compact-media {
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+    }
+
+    .dk-split-compact-body {
+        padding: 20px;
+    }
+}

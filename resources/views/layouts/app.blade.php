@@ -11,6 +11,7 @@
     <link href="{{ $themeFontsUrl }}" rel="stylesheet">
     <style id="das-dynamic-theme">{!! $themeCssVariables !!}</style>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/motion.css') }}">
 </head>
 <body>
     <header id="site-header" class="site-header">
@@ -179,5 +180,6 @@
     </div>
 
     <script src="{{ asset('js/app.js') }}" defer></script>
+    <script src="{{ asset('js/motion.js') }}" defer></script>
 </body>
 </html>

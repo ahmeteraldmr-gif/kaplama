@@ -1,6 +1,6 @@
 @extends('layouts.home')
 
-@section('title', $coating['name'] . ' — DAS KAPLAMA')
+@section('title', $coating['name'] . ' — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
 @section('meta_description', $coating['home_summary'] ?? $coating['name'])
 
 @push('styles')
@@ -8,6 +8,13 @@
 @endpush
 
 @section('content')
+    @php
+        $primaryVisual = $coating['banner_image'] ?: $coating['card_image'];
+        $secondaryVisual = (! empty($coating['card_image']) && $coating['card_image'] !== $primaryVisual)
+            ? $coating['card_image']
+            : null;
+    @endphp
+
     @include('home.partials.navbar')
 
     <main>
@@ -21,67 +28,97 @@
                     <span>{{ $coating['short_name'] }}</span>
                 </div>
                 <h1 class="pg-title">{{ $coating['name'] }}</h1>
+                @if (! empty($coating['home_summary']))
+                    <p class="pg-subtitle">{{ $coating['home_summary'] }}</p>
+                @endif
             </div>
         </section>
 
         <section class="pg-section pg-section-light">
             <div class="container">
-                <div class="pg-two-col">
-                    <div class="pg-card">
-                        @if (!empty($coating['banner_image']))
-                            <img src="{{ asset($coating['banner_image']) }}" alt="{{ $coating['name'] }}" style="width: 100%; border-radius: var(--radius-sm); margin-bottom: 24px; max-height: 360px; object-fit: cover;">
-                        @endif
+                <div class="dk-split">
+                    <figure class="dk-split-media dk-reveal">
+                        <div class="dk-split-frame">
+                            @if (! empty($primaryVisual))
+                                <img src="{{ asset($primaryVisual) }}" alt="{{ $coating['name'] }}" loading="lazy" decoding="async">
+                            @endif
+                            <span class="dk-split-badge">{{ $coating['number'] }} / {{ $coating['short_name'] }}</span>
+                        </div>
+                    </figure>
 
-                        <span class="dk-kicker">{{ $coating['number'] }} / {{ $coating['list_title'] }}</span>
-                        <h2 style="font-size: 1.65rem; margin-bottom: 18px;">{{ $coating['name'] }}</h2>
+                    <div class="dk-split-content dk-reveal">
+                        <span class="dk-split-eyebrow">{{ $coating['number'] }} / {{ $coating['list_title'] }}</span>
+                        <h2 class="dk-split-title">{{ $coating['name'] }}</h2>
 
-                        @if (!empty($coating['paragraphs']))
-                            <div class="pg-prose">
-                                @foreach ($coating['paragraphs'] as $paragraph)
-                                    <p>{{ $paragraph }}</p>
+                        @if (! empty($coating['paragraphs']))
+                            <div class="dk-split-prose">
+                                @foreach ($coating['paragraphs'] as $idx => $paragraph)
+                                    <p class="{{ $idx === 0 ? 'dk-split-lead' : 'dk-split-body' }}">{{ $paragraph }}</p>
                                 @endforeach
                             </div>
                         @else
-                            <p style="color: var(--color-text-muted); margin: 0;">Kaynak sitede bu kaplama türü için detay metni yer almamaktadır.</p>
-                        @endif
-                    </div>
-
-                    <aside style="display: grid; gap: 22px;">
-                        @if (!empty($coating['card_image']) && $coating['card_image'] !== $coating['banner_image'])
-                            <div class="pg-card" style="padding: 16px;">
-                                <img src="{{ asset($coating['card_image']) }}" alt="{{ $coating['name'] }}" style="width: 100%; border-radius: var(--radius-sm);">
-                            </div>
+                            <p class="dk-split-body">Kaynak sitede bu kaplama türü için detay metni yer almamaktadır.</p>
                         @endif
 
-                        <div class="pg-card-dark">
-                            <span class="dk-kicker">TEKNİK BİLGİLER</span>
-                            <div class="pg-info-list">
-                                @foreach ($coating['specs'] as $label => $value)
-                                    <div style="border-bottom: 1px dashed var(--color-border-dark); padding-bottom: 10px;">
-                                        <span class="pg-info-label">{{ $label }}</span>
-                                        <span class="pg-info-val">{{ $value }}</span>
-                                    </div>
-                                @endforeach
-                                @if (!empty($coating['temperature_resistance']))
-                                    <div style="border-bottom: 1px dashed var(--color-border-dark); padding-bottom: 10px;">
-                                        <span class="pg-info-label">Sıcaklık Dayanımı</span>
-                                        <span class="pg-info-val">{{ $coating['temperature_resistance'] }}</span>
-                                    </div>
-                                @endif
-                                @if (!empty($coating['chemical_resistance']))
-                                    <div style="border-bottom: 1px dashed var(--color-border-dark); padding-bottom: 10px;">
-                                        <span class="pg-info-label">Kimyasal Dayanımı</span>
-                                        <span class="pg-info-val">{{ $coating['chemical_resistance'] }}</span>
-                                    </div>
-                                @endif
-                            </div>
-
-                            <div style="margin-top: 24px; display: grid; gap: 10px;">
-                                <a href="{{ route('contact.index', ['konu' => $coating['name']]) }}" class="btn btn-accent">Teklif Al</a>
-                                <a href="{{ route('technologies.index') }}" class="btn btn-outline-light">Tüm Kaplama Teknolojileri</a>
-                            </div>
+                        <div class="dk-split-actions">
+                            <a href="{{ route('contact.index', ['konu' => $coating['name']]) }}" class="btn btn-accent">
+                                Teklif Al <span aria-hidden="true">&rarr;</span>
+                            </a>
+                            <a href="{{ route('technologies.index') }}" class="btn btn-outline-dark btn-sm">
+                                Tüm Kaplama Teknolojileri
+                            </a>
                         </div>
-                    </aside>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pg-section pg-section-dark">
+            <div class="container">
+                <div class="dk-split {{ $secondaryVisual ? 'is-reversed' : '' }} dk-split-dark">
+                    @if ($secondaryVisual)
+                        <figure class="dk-split-media dk-reveal">
+                            <div class="dk-split-frame">
+                                <img src="{{ asset($secondaryVisual) }}" alt="{{ $coating['name'] }} uygulama detayı" loading="lazy" decoding="async">
+                                <span class="dk-split-badge">UYGULAMA DETAYI</span>
+                            </div>
+                        </figure>
+                    @endif
+
+                    <div class="dk-split-content dk-reveal" style="{{ $secondaryVisual ? '' : 'grid-column: 1 / -1;' }}">
+                        <span class="dk-split-eyebrow">TEKNİK BİLGİLER &amp; DAYANIM</span>
+                        <h2 class="dk-split-title">{{ $coating['short_name'] }} Teknik Parametreleri</h2>
+
+                        <div class="pg-info-list">
+                            @foreach ($coating['specs'] as $label => $value)
+                                <div style="border-bottom: 1px solid var(--color-border-dark); padding-bottom: 12px;">
+                                    <span class="pg-info-label">{{ $label }}</span>
+                                    <span class="pg-info-val">{{ $value }}</span>
+                                </div>
+                            @endforeach
+                            @if (! empty($coating['temperature_resistance']))
+                                <div style="border-bottom: 1px solid var(--color-border-dark); padding-bottom: 12px;">
+                                    <span class="pg-info-label">Sıcaklık Dayanımı</span>
+                                    <span class="pg-info-val">{{ $coating['temperature_resistance'] }}</span>
+                                </div>
+                            @endif
+                            @if (! empty($coating['chemical_resistance']))
+                                <div style="border-bottom: 1px solid var(--color-border-dark); padding-bottom: 12px;">
+                                    <span class="pg-info-label">Kimyasal Dayanımı</span>
+                                    <span class="pg-info-val">{{ $coating['chemical_resistance'] }}</span>
+                                </div>
+                            @endif
+                        </div>
+
+                        <div class="dk-split-actions">
+                            <a href="{{ route('contact.index', ['konu' => $coating['name']]) }}" class="btn btn-accent">
+                                {{ $coating['short_name'] }} İçin Teklif Al <span aria-hidden="true">&rarr;</span>
+                            </a>
+                            <a href="{{ route('technologies.index') }}" class="btn btn-outline-light btn-sm">
+                                Tüm Teknolojiler
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

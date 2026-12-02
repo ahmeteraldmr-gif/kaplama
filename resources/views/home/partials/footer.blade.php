@@ -68,7 +68,13 @@
 
         <div class="dk-footer-bottom">
             <span>{{ $company['copyright'] }}</span>
-            <span>{{ $company['legal_name'] }}</span>
+            <span>{{ $company['slogan'] ?? 'Yüzeylerde Yeni Bir Standart.' }} · {{ $company['legal_name'] }}</span>
         </div>
     </div>
 </footer>
+
+<nav id="dk-mobile-quickbar" class="dk-mobile-quickbar" aria-label="Hızlı İletişim Çubuğu">
+    <a href="tel:{{ $company['phone_href'] }}" class="dk-qb-item">Ara</a>
+    <a href="{{ $company['whatsapp_href'] }}" target="_blank" rel="noopener noreferrer" class="dk-qb-item">WhatsApp</a>
+    <a href="{{ route('contact.index') }}" class="dk-qb-item dk-qb-accent">Teklif Al</a>
+</nav>

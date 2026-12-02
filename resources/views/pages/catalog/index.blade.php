@@ -1,6 +1,6 @@
 @extends('layouts.home')
 
-@section('title', 'Dijital Katalog — DAS KAPLAMA')
+@section('title', 'Dijital Katalog — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
 @section('meta_description', 'DAS Endüstriyel Kaplama Dijital Kataloğu: kaplama çeşitleri, yüzey hazırlığı, sektörel uygulamalar ve sertifikalarımız.')
 
 @push('styles')

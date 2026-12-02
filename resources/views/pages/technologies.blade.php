@@ -1,6 +1,6 @@
 @extends('layouts.home')
 
-@section('title', 'Kaplama Teknolojileri — DAS KAPLAMA')
+@section('title', 'Kaplama Teknolojileri — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
 @section('meta_description', 'DAS KAPLAMA kaplama çeşitleri: P.T.F.E, F.E.P, P.F.A, Xylan, Halar, Rilsan, Silikon, Granit, Seramik.')
 
 @push('styles')
@@ -70,7 +70,7 @@
                         </a>
                     </div>
 
-                    <div class="tech-layout">
+                    <div class="tech-layout {{ $index % 2 === 1 ? 'is-reversed' : '' }}">
                         <div class="tech-visual-col">
                             <div class="tech-visual-card">
                                 <div class="tech-visual-frame">

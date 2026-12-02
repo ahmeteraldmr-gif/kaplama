@@ -1,6 +1,6 @@
 @extends('layouts.home')
 
-@section('title', 'Kaplama Çeşitleri — DAS KAPLAMA')
+@section('title', 'Kaplama Çeşitleri — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
 @section('meta_description', $source['home']['coatings_intro'])
 
 @push('styles')
@@ -25,31 +25,52 @@
 
         <section class="pg-section pg-section-dark">
             <div class="container">
-                <div class="dk-coatings-grid">
-                    @foreach ($source['coatings'] as $coating)
-                        <article class="dk-coating-card">
-                            <div class="dk-coating-media">
-                                <span class="dk-coating-code">{{ $coating['number'] }}</span>
-                                @if (!empty($coating['card_image']))
-                                    <img src="{{ asset($coating['card_image']) }}" alt="{{ $coating['name'] }}">
-                                @else
-                                    <div style="width: 100%; height: 100%; display: grid; place-items: center; background: var(--color-primary); color: var(--color-text-muted); font-family: var(--font-mono); font-size: 0.78rem; padding: 20px; text-align: center;">
-                                        Kaynak sitede görsel yer almamaktadır
-                                    </div>
-                                @endif
-                            </div>
-                            <div class="dk-coating-body">
-                                <h2 class="dk-coating-title">{{ $coating['list_title'] }}</h2>
-                                <p class="dk-coating-desc">
+                <div class="dk-split-list is-dark">
+                    @foreach ($source['coatings'] as $idx => $coating)
+                        @php
+                            $visual = $coating['card_image'] ?: $coating['banner_image'];
+                        @endphp
+                        <article class="dk-split dk-split-dark {{ $idx % 2 === 1 ? 'is-reversed' : '' }} dk-reveal">
+                            <figure class="dk-split-media">
+                                <div class="dk-split-frame">
+                                    @if (! empty($visual))
+                                        <img src="{{ asset($visual) }}" alt="{{ $coating['name'] }}" loading="lazy" decoding="async">
+                                    @endif
+                                    <span class="dk-split-badge">{{ $coating['number'] }} / {{ $coating['short_name'] }}</span>
+                                </div>
+                            </figure>
+
+                            <div class="dk-split-content">
+                                <span class="dk-split-eyebrow">{{ $coating['number'] }} / KAPLAMA TEKNOLOJİSİ</span>
+                                <h2 class="dk-split-title">{{ $coating['list_title'] }}</h2>
+                                <p class="dk-split-body">
                                     {{ $coating['home_summary'] ?: 'Kaynak sitede bu kaplama çeşidi için açıklama metni yer almamaktadır.' }}
                                 </p>
-                                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-                                    <a href="{{ route('coatings.show', $coating['slug']) }}" class="dk-coating-link">
-                                        <span>Detay Sayfası</span>
-                                        <span aria-hidden="true">&rarr;</span>
+
+                                @if (! empty($coating['temperature_resistance']) || ! empty($coating['chemical_resistance']))
+                                    <div class="dk-split-meta-row">
+                                        @if (! empty($coating['temperature_resistance']))
+                                            <div class="dk-split-meta-item">
+                                                <span class="dk-split-meta-label">Sıcaklık Dayanımı</span>
+                                                <span class="dk-split-meta-value">{{ \Illuminate\Support\Str::limit($coating['temperature_resistance'], 72) }}</span>
+                                            </div>
+                                        @endif
+                                        @if (! empty($coating['chemical_resistance']))
+                                            <div class="dk-split-meta-item">
+                                                <span class="dk-split-meta-label">Kimyasal Dayanımı</span>
+                                                <span class="dk-split-meta-value">{{ \Illuminate\Support\Str::limit($coating['chemical_resistance'], 72) }}</span>
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endif
+
+                                <div class="dk-split-actions">
+                                    <a href="{{ route('coatings.show', $coating['slug']) }}" class="btn btn-accent btn-sm">
+                                        Detay Sayfası <span aria-hidden="true">&rarr;</span>
                                     </a>
                                     <a href="{{ route('technologies.index') }}#{{ $coating['anchor'] }}" class="dk-coating-link" style="color: var(--color-light);">
-                                        <span>Tüm Liste</span>
+                                        <span>Teknik Karşılaştırma</span>
+                                        <span aria-hidden="true">&rarr;</span>
                                     </a>
                                 </div>
                             </div>

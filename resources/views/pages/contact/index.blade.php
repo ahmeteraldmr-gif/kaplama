@@ -1,6 +1,6 @@
 @extends('layouts.home')
 
-@section('title', 'İletişim — DAS KAPLAMA')
+@section('title', 'İletişim — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
 @section('meta_description', $source['contact']['intro'])
 
 @push('styles')

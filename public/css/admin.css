@@ -485,3 +485,45 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- ADMIN SUBTLE MOTION ---------- */
+.adm-content {
+    animation: admContentEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes admContentEnter {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.adm-btn,
+.adm-stat,
+.adm-card {
+    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.adm-btn:hover {
+    transform: translate3d(0, -1px, 0);
+}
+
+.adm-stat:hover {
+    border-color: rgba(232, 117, 50, 0.4);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .adm-content,
+    .adm-btn,
+    .adm-stat,
+    .adm-card {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

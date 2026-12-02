@@ -1,6 +1,6 @@
 @extends('layouts.home')
 
-@section('title', filled($siteSettings?->seo_home_title) ? $siteSettings->seo_home_title : 'DAS KAPLAMA — DAS ENDÜSTRİYEL KAPLAMA')
+@section('title', filled($siteSettings?->seo_home_title) ? $siteSettings->seo_home_title : 'DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
 @section('meta_description', filled($siteSettings?->seo_home_description) ? $siteSettings->seo_home_description : $source['home']['hero']['description'])
 
 @section('content')

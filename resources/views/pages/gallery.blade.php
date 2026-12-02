@@ -1,6 +1,6 @@
 @extends('layouts.home')
 
-@section('title', 'Galeri — FOTOĞRAF GALERİSİ — DAS KAPLAMA')
+@section('title', 'Galeri — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/pages.css') }}">

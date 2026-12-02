@@ -12,6 +12,7 @@
         <div class="dk-hero-copy">
             <span class="dk-eyebrow">{{ $hero['eyebrow'] }}</span>
             <h1 class="dk-hero-title">{{ $hero['title'] }}</h1>
+            <p class="dk-hero-slogan" style="font-family: var(--font-display); font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 600; color: var(--color-accent); margin: 0 0 14px; letter-spacing: 0.01em;">{{ $source['company']['slogan'] ?? 'Yüzeylerde Yeni Bir Standart.' }}</p>
             <p class="dk-hero-subtitle">{{ $hero['description'] }}</p>
             <div class="dk-hero-actions">
                 <a href="{{ route('technologies.index') }}" class="btn btn-accent">
