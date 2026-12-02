@@ -43,7 +43,7 @@
 
                             <div>
                                 <span class="pg-info-label">E-Posta</span>
-                                <a href="mailto:{{ $company['email'] }}" class="pg-info-val" style="color: var(--color-accent);">{{ $company['email'] }}</a>
+                                <a href="mailto:{{ $company['email'] }}" class="pg-info-val" style="color: #9CC8EC; font-weight: 600;">{{ $company['email'] }}</a>
                             </div>
 
                             <div>

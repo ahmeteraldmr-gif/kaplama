@@ -4,8 +4,8 @@
    ========================================================================== */
 
 .cat-page {
-    background-color: var(--color-primary);
-    color: var(--color-white);
+    background-color: var(--color-light);
+    color: var(--color-text-dark);
     min-height: 100vh;
 }
 
@@ -14,6 +14,7 @@
     position: relative;
     padding: 150px 0 84px;
     background-color: var(--color-primary);
+    color: var(--color-white);
     border-bottom: 1px solid var(--color-border-dark);
     overflow: hidden;
 }
@@ -32,8 +33,8 @@
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 78% 34%, rgba(232, 117, 50, 0.16), transparent 52%),
-        linear-gradient(120deg, rgba(23, 27, 32, 0.96) 0%, rgba(23, 27, 32, 0.86) 58%, rgba(37, 44, 51, 0.82) 100%);
+        radial-gradient(circle at 78% 34%, rgba(42, 143, 168, 0.22), transparent 54%),
+        linear-gradient(120deg, rgba(23, 59, 99, 0.96) 0%, rgba(23, 59, 99, 0.88) 58%, rgba(40, 97, 143, 0.82) 100%);
 }
 
 .cat-hero-grid {
@@ -53,9 +54,9 @@
     font-size: 0.78rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-accent);
-    background: var(--color-accent-soft);
-    border: 1px solid rgba(232, 117, 50, 0.3);
+    color: var(--color-accent-light);
+    background: rgba(111, 159, 197, 0.16);
+    border: 1px solid rgba(111, 159, 197, 0.42);
     padding: 7px 14px;
     border-radius: 999px;
     margin-bottom: 20px;
@@ -135,7 +136,7 @@
 
 /* Hero visual showcase mosaic */
 .cat-hero-showcase {
-    background: rgba(37, 44, 51, 0.78);
+    background: rgba(31, 78, 124, 0.78);
     border: 1px solid var(--color-border-dark);
     border-radius: var(--radius-lg);
     padding: 18px;
@@ -178,7 +179,7 @@
     bottom: 8px;
     padding: 5px 9px;
     border-radius: var(--radius-sm);
-    background: rgba(23, 27, 32, 0.88);
+    background: rgba(23, 59, 99, 0.88);
     color: var(--color-light);
     font-family: var(--font-mono);
     font-size: 0.7rem;
@@ -221,24 +222,25 @@
 .cat-inline-tab {
     padding: 9px 16px;
     border-radius: var(--radius-sm);
-    background: var(--color-secondary);
-    border: 1px solid var(--color-border-dark);
-    color: var(--color-light);
+    background: var(--color-white);
+    border: 1px solid var(--color-border-light);
+    color: var(--color-text-body);
     font-family: var(--font-display);
     font-size: 0.86rem;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
 .cat-inline-tab:hover {
     border-color: var(--color-accent);
-    color: var(--color-white);
+    color: var(--color-primary);
+    background: var(--color-ice);
 }
 
 .cat-inline-tab.is-active {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
     color: var(--color-white);
 }
 
@@ -262,7 +264,7 @@
     gap: 16px;
     padding-bottom: 18px;
     margin-bottom: 30px;
-    border-bottom: 1px solid var(--color-border-dark);
+    border-bottom: 1px solid var(--color-border-light);
 }
 
 .cat-group-eyebrow {
@@ -278,16 +280,16 @@
     font-family: var(--font-display);
     font-size: clamp(1.45rem, 2.5vw, 2.05rem);
     font-weight: 700;
-    color: var(--color-white);
+    color: var(--color-primary);
     margin: 0;
 }
 
 .cat-group-page {
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    color: var(--color-text-muted);
-    background: var(--color-secondary);
-    border: 1px solid var(--color-border-dark);
+    color: var(--color-accent);
+    background: var(--color-ice);
+    border: 1px solid var(--color-border-light);
     padding: 6px 12px;
     border-radius: var(--radius-sm);
 }
@@ -300,13 +302,14 @@
 
 /* ---------- PRODUCT / APPLICATION EDITORIAL SPLIT ROW ---------- */
 .cat-card {
-    background: var(--color-secondary);
-    border: 1px solid var(--color-border-dark);
+    background: var(--color-white);
+    border: 1px solid var(--color-border-light);
     border-radius: var(--radius-md);
     overflow: hidden;
     display: grid;
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
     align-items: stretch;
+    box-shadow: var(--shadow-card);
     transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
     animation: catFadeUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -318,7 +321,7 @@
 .cat-card:nth-child(even) .cat-card-media {
     order: 2;
     border-right: none;
-    border-left: 1px solid var(--color-border-dark);
+    border-left: 1px solid var(--color-border-light);
 }
 
 .cat-card:nth-child(even) .cat-card-body {
@@ -327,8 +330,8 @@
 
 .cat-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(232, 117, 50, 0.52);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
+    border-color: rgba(40, 97, 143, 0.48);
+    box-shadow: var(--shadow-card-hover);
 }
 
 @keyframes catFadeUp {
@@ -391,14 +394,14 @@
     letter-spacing: 0.05em;
     padding: 5px 10px;
     border-radius: var(--radius-sm);
-    background: rgba(23, 27, 32, 0.88);
+    background: rgba(23, 59, 99, 0.88);
     color: var(--color-white);
     border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .cat-badge--accent {
-    background: rgba(232, 117, 50, 0.92);
-    border-color: var(--color-accent);
+    background: rgba(40, 97, 143, 0.94);
+    border-color: var(--color-accent-light);
 }
 
 .cat-zoom-trigger {
@@ -408,7 +411,7 @@
     width: 38px;
     height: 38px;
     border-radius: var(--radius-sm);
-    background: rgba(23, 27, 32, 0.88);
+    background: rgba(23, 59, 99, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.22);
     color: var(--color-white);
     display: inline-flex;
@@ -447,12 +450,12 @@
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.02em;
-    color: var(--color-white);
+    color: var(--color-primary);
     margin: 0 0 14px;
 }
 
 .cat-card-desc {
-    color: #C7CFD7;
+    color: var(--color-text-body);
     font-size: 0.96rem;
     line-height: 1.74;
     margin: 0 0 24px;
@@ -462,7 +465,7 @@
 .cat-card-foot {
     margin-top: auto;
     padding-top: 18px;
-    border-top: 1px solid var(--color-border-dark);
+    border-top: 1px solid var(--color-border-light);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -471,36 +474,38 @@
 
 .cat-spec-hint {
     font-family: var(--font-mono);
-    font-size: 0.73rem;
-    color: var(--color-light);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
 }
 
 .cat-inspect-btn {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 9px 15px;
+    padding: 9px 16px;
     border-radius: var(--radius-sm);
-    background: var(--color-accent-soft);
-    border: 1px solid rgba(232, 117, 50, 0.42);
-    color: var(--color-white);
+    background: var(--color-ice);
+    border: 1px solid rgba(40, 97, 143, 0.32);
+    color: var(--color-primary);
     font-family: var(--font-display);
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
 .cat-inspect-btn:hover {
     background: var(--color-accent);
     border-color: var(--color-accent);
+    color: var(--color-white);
     transform: translateX(2px);
 }
 
 /* ---------- CORPORATE & PDF FOOTER BAND ---------- */
 .cat-bottom-band {
-    background: var(--color-secondary);
-    border-top: 1px solid var(--color-border-dark);
+    background: var(--color-ice);
+    border-top: 1px solid var(--color-border-light);
     padding: 64px 0;
 }
 
@@ -512,23 +517,24 @@
 }
 
 .cat-info-box {
-    background: var(--color-primary);
-    border: 1px solid var(--color-border-dark);
+    background: var(--color-white);
+    border: 1px solid var(--color-border-light);
     border-radius: var(--radius-md);
-    padding: 30px;
+    padding: 32px;
+    box-shadow: var(--shadow-card);
 }
 
 .cat-info-box h2 {
     font-family: var(--font-display);
     font-size: 1.35rem;
-    color: var(--color-white);
+    color: var(--color-primary);
     margin: 0 0 14px;
 }
 
 .cat-info-box p {
-    color: var(--color-text-muted);
-    font-size: 0.93rem;
-    line-height: 1.65;
+    color: var(--color-text-body);
+    font-size: 0.94rem;
+    line-height: 1.7;
     margin: 0 0 12px;
 }
 
@@ -540,11 +546,11 @@
 
 .cat-contact-row {
     padding: 12px 14px;
-    background: var(--color-secondary);
-    border: 1px solid var(--color-border-dark);
+    background: var(--color-light);
+    border: 1px solid var(--color-border-light);
     border-radius: var(--radius-sm);
     font-size: 0.9rem;
-    color: var(--color-light);
+    color: var(--color-text-body);
 }
 
 .cat-contact-row span {
@@ -700,7 +706,7 @@
     padding: 6px 12px;
     border-radius: var(--radius-sm);
     background: var(--color-accent-soft);
-    border: 1px solid rgba(232, 117, 50, 0.45);
+    border: 1px solid rgba(111, 159, 197, 0.48);
     color: var(--color-white);
     font-family: var(--font-mono);
     font-size: 0.74rem;

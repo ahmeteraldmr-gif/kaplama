@@ -20,8 +20,8 @@
         <div class="dk-footer-grid">
             <div>
                 <a href="{{ route('home') }}" class="dk-brand">
-                    <span class="dk-brand-mark" aria-hidden="true" style="overflow: hidden; padding: 2px;">
-                        <img src="{{ asset($company['logo_icon']) }}" alt="{{ $company['name'] }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 2px;">
+                    <span class="dk-logo-plate is-footer">
+                        <img src="{{ asset($company['logo_icon']) }}" alt="{{ $company['name'] }} — {{ $company['legal_name'] }}" class="dk-logo-img">
                     </span>
                     <span class="dk-brand-wordmark">
                         <span class="dk-brand-name">{{ $company['name'] }}</span>
@@ -35,7 +35,7 @@
                         <img src="{{ asset($company['certificate_image']) }}" alt="İŞLETME KAYIT BELGESİ" loading="lazy" decoding="async" style="width: 38px; height: 52px; object-fit: cover; border-radius: 3px;">
                         <div>
                             <strong style="display: block; color: var(--color-white); font-size: 0.82rem; letter-spacing: 0.06em;">İŞLETME KAYIT BELGESİ</strong>
-                            <span style="font-size: 0.76rem; color: var(--color-accent);">Belgeyi Görüntüle (PDF) &rarr;</span>
+                            <span style="font-size: 0.76rem; color: #9CC8EC;">Belgeyi Görüntüle (PDF) &rarr;</span>
                         </div>
                     </a>
                 </div>
@@ -60,7 +60,7 @@
                         <a href="tel:{{ $company['phone_href'] }}" style="color: var(--color-white); font-weight: 600;">{{ $company['phone'] }}</a>
                     </li>
                     <li>
-                        <a href="{{ $company['whatsapp_href'] }}" target="_blank" rel="noopener noreferrer" style="color: var(--color-accent);">WhatsApp İletişim &rarr;</a>
+                        <a href="{{ $company['whatsapp_href'] }}" target="_blank" rel="noopener noreferrer" style="color: #9CC8EC; font-weight: 600;">WhatsApp İletişim &rarr;</a>
                     </li>
                 </ul>
             </div>

@@ -16,8 +16,8 @@
 <header id="dk-header" class="dk-header {{ $isHome ? '' : 'is-scrolled' }}" @if (! $isHome) data-always-solid @endif>
     <div class="container dk-header-inner">
         <a href="{{ route('home') }}" class="dk-brand" aria-label="{{ $company['name'] }}">
-            <span class="dk-brand-mark" aria-hidden="true" style="overflow: hidden; padding: 2px;">
-                <img src="{{ asset($company['logo_icon']) }}" alt="{{ $company['name'] }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 2px;">
+            <span class="dk-logo-plate">
+                <img src="{{ asset($company['logo_icon']) }}" alt="{{ $company['name'] }} — {{ $company['legal_name'] }}" class="dk-logo-img">
             </span>
             <span class="dk-brand-wordmark">
                 <span class="dk-brand-name">{{ $company['name'] }}</span>
@@ -42,6 +42,15 @@
     </div>
 
     <div id="dk-mobile-menu" class="dk-mobile-menu">
+        <div class="dk-mobile-brand">
+            <span class="dk-logo-plate is-mobile">
+                <img src="{{ asset($company['logo_icon']) }}" alt="{{ $company['name'] }}" class="dk-logo-img">
+            </span>
+            <span class="dk-brand-wordmark">
+                <span class="dk-brand-name">{{ $company['name'] }}</span>
+                <span class="dk-brand-sub">{{ $company['slogan'] ?? 'Yüzeylerde Yeni Bir Standart.' }}</span>
+            </span>
+        </div>
         <nav class="dk-mobile-links" aria-label="Mobil Navigasyon">
             @foreach ($navItems as $link)
                 <a href="{{ $link['href'] }}" class="dk-mobile-link">{{ $link['label'] }}</a>

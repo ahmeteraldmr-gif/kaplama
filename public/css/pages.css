@@ -189,7 +189,7 @@
     bottom: 12px;
     padding: 4px 10px;
     border-radius: var(--radius-sm);
-    background: rgba(23, 27, 32, 0.86);
+    background: rgba(23, 59, 99, 0.88);
     color: var(--color-accent);
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -236,7 +236,7 @@
 .pg-input {
     width: 100%;
     padding: 12px 14px;
-    border: 1px solid rgba(23, 27, 32, 0.2);
+    border: 1px solid rgba(23, 59, 99, 0.2);
     border-radius: var(--radius-sm);
     font-family: var(--font-body);
     font-size: 0.96rem;

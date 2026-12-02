@@ -1,12 +1,12 @@
 :root {
-    --adm-bg: #f1f5f9;
-    --adm-surface: #ffffff;
-    --adm-sidebar: #171B20;
-    --adm-sidebar-hover: #252C33;
-    --adm-accent: #E87532;
-    --adm-text: #171B20;
-    --adm-muted: #64748b;
-    --adm-border: #e2e8f0;
+    --adm-bg: #F3F5F7;
+    --adm-surface: #FFFFFF;
+    --adm-sidebar: #173B63;
+    --adm-sidebar-hover: #1F4E7C;
+    --adm-accent: #28618F;
+    --adm-text: #263442;
+    --adm-muted: #5D6F82;
+    --adm-border: #D9E4EE;
     --adm-danger: #dc2626;
     --adm-success: #059669;
 }
@@ -120,7 +120,7 @@ a {
 }
 
 .adm-nav-link.is-active {
-    background: rgba(232, 117, 50, 0.18);
+    background: rgba(111, 159, 197, 0.22);
     color: var(--adm-accent);
     font-weight: 600;
 }
@@ -513,7 +513,7 @@ a {
 }
 
 .adm-stat:hover {
-    border-color: rgba(232, 117, 50, 0.4);
+    border-color: rgba(40, 97, 143, 0.45);
     box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
 }
 

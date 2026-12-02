@@ -1,21 +1,34 @@
 /* ==========================================================================
-   DAS KAPLAMA — Merkezi Tasarım Değişkenleri (Design Tokens)
+   DAS KAPLAMA — Merkezi Tasarım Değişkenleri (Kurumsal Mavi & Beyaz Kimlik)
    2 uyumlu kurumsal font ailesi: Plus Jakarta Sans (Başlık) + Inter (Metin)
    ========================================================================== */
 
 :root {
-    --color-primary: #171B20;
-    --color-secondary: #252C33;
-    --color-accent: #E87532;
-    --color-accent-hover: #D26322;
-    --color-accent-soft: rgba(232, 117, 50, 0.14);
-    --color-light: #EEF1F4;
+    /* Ana Kurumsal Mavi & Beyaz Palet */
+    --color-primary: #173B63;
+    --color-secondary: #1F4E7C;
+    --color-accent: #28618F;
+    --color-accent-hover: #173B63;
+    --color-accent-light: #6F9FC5;
+    --color-accent-soft: rgba(40, 97, 143, 0.12);
+    --color-turquoise: #2A8FA8;
+
+    /* Yüzeyler */
+    --color-ice: #EAF2F8;
+    --color-light: #F3F5F7;
     --color-white: #FFFFFF;
-    --color-text-dark: #171B20;
-    --color-text-body: #3E4752;
-    --color-text-muted: #8E98A3;
-    --color-border-dark: rgba(255, 255, 255, 0.11);
-    --color-border-light: rgba(23, 27, 32, 0.11);
+
+    /* Metinler */
+    --color-text-dark: #173B63;
+    --color-text-body: #263442;
+    --color-text-muted: #5D6F82;
+    --color-text-on-dark-muted: #B6CCE0;
+
+    /* Kenarlıklar & Gölgeler */
+    --color-border-dark: rgba(255, 255, 255, 0.15);
+    --color-border-light: rgba(23, 59, 99, 0.12);
+    --shadow-card: 0 14px 34px -18px rgba(23, 59, 99, 0.16);
+    --shadow-card-hover: 0 22px 46px -18px rgba(23, 59, 99, 0.24);
 
     /* Tipografi — En fazla iki uyumlu font ailesi (Türkçe karakter destekli) */
     --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

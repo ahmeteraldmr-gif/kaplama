@@ -5,25 +5,25 @@
     $otherCoatings = array_slice($coatings, 3);
 @endphp
 
-<section id="kaplama-teknolojileri" class="dk-section dk-section-dark">
+<section id="kaplama-teknolojileri" class="dk-section dk-section-ice">
     <div class="container">
         <div class="dk-section-header dk-reveal">
             <div>
                 <span class="dk-kicker">KAPLAMA ÇEŞİTLERİMİZ</span>
-                <h2 class="dk-heading-xl" style="color: var(--color-white);">KAPLAMA ÇEŞİTLERİMİZ</h2>
+                <h2 class="dk-heading-xl">KAPLAMA ÇEŞİTLERİMİZ</h2>
             </div>
             <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start;">
-                <p class="dk-section-header-desc">{{ $intro }}</p>
+                <p class="dk-section-header-desc" style="color: var(--color-text-body);">{{ $intro }}</p>
                 <a href="{{ route('technologies.index') }}" class="btn btn-accent btn-sm">DEVAMI İÇİN TIKLA &rarr;</a>
             </div>
         </div>
 
-        <div class="dk-split-list is-dark" style="margin-bottom: 56px;">
+        <div class="dk-split-list" style="margin-bottom: 56px;">
             @foreach ($featuredCoatings as $idx => $coating)
                 @php
                     $visual = $coating['card_image'] ?: $coating['banner_image'];
                 @endphp
-                <article class="dk-split dk-split-dark {{ $idx % 2 === 1 ? 'is-reversed' : '' }} dk-reveal">
+                <article class="dk-split {{ $idx % 2 === 1 ? 'is-reversed' : '' }} dk-reveal">
                     <figure class="dk-split-media">
                         <div class="dk-split-frame is-wide">
                             @if (! empty($visual))
@@ -62,7 +62,7 @@
                                 <span>Detay oku</span>
                                 <span aria-hidden="true">&rarr;</span>
                             </a>
-                            <a href="{{ route('contact.index', ['konu' => $coating['name']]) }}" class="btn btn-outline-light btn-sm">
+                            <a href="{{ route('contact.index', ['konu' => $coating['name']]) }}" class="btn btn-outline-dark btn-sm">
                                 Teklif Al
                             </a>
                         </div>

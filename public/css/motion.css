@@ -18,7 +18,7 @@
 
 /* Prevent white flash between page navigations */
 html {
-    background-color: #171B20;
+    background-color: #173B63;
 }
 
 /* ---------- PAGE TRANSITION CURTAIN ---------- */
@@ -26,7 +26,7 @@ html {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background-color: #171B20;
+    background-color: #173B63;
     opacity: 0;
     pointer-events: none;
     transition: opacity 210ms var(--dk-ease-soft);
@@ -71,16 +71,16 @@ html.dk-motion-ready .dk-hero-enter.is-in {
 
 /* Masked upward reveal specifically for page H1 headings */
 html.dk-motion-ready h1.dk-hero-enter {
-    clip-path: inset(0 0 100% 0);
-    transform: translate3d(0, 26px, 0);
+    clip-path: inset(-0.15em -0.05em 100% -0.05em);
+    transform: translate3d(0, 22px, 0);
     transition:
-        clip-path var(--dk-dur-slow) var(--dk-ease-out) var(--dk-delay, 80ms),
-        opacity var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 80ms),
-        transform var(--dk-dur-slow) var(--dk-ease-out) var(--dk-delay, 80ms);
+        clip-path 560ms var(--dk-ease-out) var(--dk-delay, 40ms),
+        opacity 420ms var(--dk-ease-out) var(--dk-delay, 40ms),
+        transform 560ms var(--dk-ease-out) var(--dk-delay, 40ms);
 }
 
 html.dk-motion-ready h1.dk-hero-enter.is-in {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-0.2em -0.1em -0.35em -0.1em);
     opacity: 1;
     transform: translate3d(0, 0, 0);
 }
@@ -99,7 +99,7 @@ html.dk-motion-ready .dk-hairline::after {
     right: 0;
     bottom: -1px;
     height: 1px;
-    background: linear-gradient(90deg, var(--color-accent) 0%, rgba(232, 117, 50, 0.25) 45%, transparent 100%);
+    background: linear-gradient(90deg, var(--color-accent) 0%, rgba(111, 159, 197, 0.35) 45%, transparent 100%);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 620ms var(--dk-ease-out) 120ms;
@@ -182,7 +182,7 @@ html.dk-motion-ready [data-dk-motion="zoom-in"].is-in {
 
 .btn-accent:hover,
 .cat-btn-primary:hover {
-    box-shadow: 0 10px 24px rgba(232, 117, 50, 0.28);
+    box-shadow: 0 10px 24px rgba(40, 97, 143, 0.28);
 }
 
 .btn:active,
@@ -226,7 +226,7 @@ html.dk-motion-ready [data-dk-motion="zoom-in"].is-in {
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
         padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
-        background: rgba(23, 27, 32, 0.96);
+        background: rgba(23, 59, 99, 0.97);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-top: 1px solid rgba(255, 255, 255, 0.14);
@@ -295,7 +295,7 @@ html.dk-motion-ready [data-dk-motion="zoom-in"].is-in {
 
 .pg-photo-card:hover {
     transform: translate3d(0, -4px, 0);
-    box-shadow: 0 16px 32px rgba(23, 27, 32, 0.2);
+    box-shadow: 0 16px 32px rgba(23, 59, 99, 0.18);
 }
 
 /* Smooth mobile hamburger menu reveal */

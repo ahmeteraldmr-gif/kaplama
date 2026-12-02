@@ -66,7 +66,7 @@
     padding: 18px 24px;
     border: 1px solid var(--color-border-dark);
     border-radius: var(--radius-md);
-    background: rgba(23, 27, 32, 0.55);
+    background: rgba(23, 59, 99, 0.55);
 }
 
 .tech-hero-counter strong {
@@ -89,7 +89,7 @@
     position: sticky;
     top: 84px;
     z-index: 50;
-    background-color: rgba(23, 27, 32, 0.96);
+    background-color: rgba(23, 59, 99, 0.97);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--color-border-dark);
@@ -115,7 +115,7 @@
     padding: 9px 15px;
     border-radius: var(--radius-sm);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(37, 44, 51, 0.55);
+    background: rgba(31, 78, 124, 0.65);
     color: var(--color-light);
     font-family: var(--font-display);
     font-size: 0.85rem;
@@ -133,7 +133,7 @@
 }
 
 .tech-jump-link:hover {
-    border-color: rgba(232, 117, 50, 0.55);
+    border-color: rgba(111, 159, 197, 0.65);
     color: var(--color-white);
 }
 
@@ -166,7 +166,7 @@
 }
 
 .tech-section.is-stone {
-    background-color: var(--color-light);
+    background-color: var(--color-ice);
     color: var(--color-text-dark);
 }
 
@@ -372,7 +372,7 @@
 
 .tech-section.is-dark .tech-spec-cell {
     border-color: rgba(255, 255, 255, 0.16);
-    background: rgba(23, 27, 32, 0.55);
+    background: rgba(23, 59, 99, 0.55);
 }
 
 .tech-spec-key {

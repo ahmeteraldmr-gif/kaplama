@@ -64,7 +64,7 @@ img {
 }
 
 .dk-header.is-scrolled {
-    background-color: rgba(23, 27, 32, 0.94);
+    background-color: rgba(23, 59, 99, 0.96);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom-color: var(--color-border-dark);
@@ -94,7 +94,7 @@ img {
     place-items: center;
     border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: var(--radius-sm);
-    background: rgba(23, 27, 32, 0.65);
+    background: rgba(23, 59, 99, 0.65);
     transition: border-color var(--transition-smooth);
     flex-shrink: 0;
 }
@@ -266,16 +266,45 @@ img {
 .btn-accent {
     background-color: var(--color-accent);
     color: var(--color-white);
+    border-color: rgba(255, 255, 255, 0.16);
 }
 
 .btn-accent:hover {
     background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-light);
     transform: translateY(-2px);
 }
 
+.dk-header .btn-accent,
+.dk-hero .btn-accent,
+.dk-section-dark .btn-accent,
+.pg-section-dark .btn-accent,
+.pg-hero .btn-accent,
+.tech-hero .btn-accent,
+.tech-section.is-dark .btn-accent,
+.dk-cta .btn-accent,
+.dk-footer .btn-accent {
+    background-color: #28618F;
+    border-color: rgba(111, 159, 197, 0.55);
+    color: var(--color-white);
+}
+
+.dk-header .btn-accent:hover,
+.dk-hero .btn-accent:hover,
+.dk-section-dark .btn-accent:hover,
+.pg-section-dark .btn-accent:hover,
+.pg-hero .btn-accent:hover,
+.tech-hero .btn-accent:hover,
+.tech-section.is-dark .btn-accent:hover,
+.dk-cta .btn-accent:hover,
+.dk-footer .btn-accent:hover {
+    background-color: var(--color-turquoise);
+    border-color: rgba(255, 255, 255, 0.38);
+}
+
 .btn-outline-light {
-    background-color: rgba(23, 27, 32, 0.45);
-    border-color: rgba(255, 255, 255, 0.35);
+    background-color: rgba(23, 59, 99, 0.45);
+    border-color: rgba(255, 255, 255, 0.42);
     color: var(--color-white);
 }
 
@@ -319,9 +348,9 @@ img {
     z-index: 1;
     background: linear-gradient(
         105deg,
-        rgba(23, 27, 32, 0.94) 0%,
-        rgba(23, 27, 32, 0.78) 48%,
-        rgba(23, 27, 32, 0.42) 100%
+        rgba(23, 59, 99, 0.94) 0%,
+        rgba(23, 59, 99, 0.80) 48%,
+        rgba(40, 97, 143, 0.46) 100%
     );
 }
 
@@ -585,8 +614,8 @@ img {
 
 .dk-coating-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(232, 117, 50, 0.48);
-    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35);
+    border-color: rgba(111, 159, 197, 0.55);
+    box-shadow: 0 22px 44px rgba(23, 59, 99, 0.3);
 }
 
 .dk-coating-card:hover::after {
@@ -615,7 +644,7 @@ img {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(23, 27, 32, 0.72) 0%, transparent 55%);
+    background: linear-gradient(to top, rgba(23, 59, 99, 0.72) 0%, transparent 55%);
     pointer-events: none;
 }
 
@@ -629,9 +658,9 @@ img {
     font-weight: 600;
     padding: 4px 10px;
     border-radius: var(--radius-sm);
-    background: rgba(23, 27, 32, 0.85);
-    color: var(--color-accent);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(23, 59, 99, 0.88);
+    color: var(--color-accent-light);
+    border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .dk-coating-body {
@@ -775,7 +804,7 @@ img {
 .dk-sector-panel-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(23, 27, 32, 0.94) 0%, rgba(23, 27, 32, 0.42) 55%, rgba(23, 27, 32, 0.15) 100%);
+    background: linear-gradient(to top, rgba(23, 59, 99, 0.94) 0%, rgba(23, 59, 99, 0.44) 55%, rgba(23, 59, 99, 0.14) 100%);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -788,7 +817,7 @@ img {
     font-size: 0.78rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-accent);
+    color: var(--color-accent-light);
     margin-bottom: 10px;
 }
 
@@ -848,7 +877,7 @@ img {
 .dk-gallery-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(23, 27, 32, 0.9) 0%, rgba(23, 27, 32, 0.2) 52%, transparent 100%);
+    background: linear-gradient(to top, rgba(23, 59, 99, 0.9) 0%, rgba(23, 59, 99, 0.22) 52%, transparent 100%);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -1016,7 +1045,7 @@ img {
     height: 38px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(23, 27, 32, 0.82);
+    background: rgba(23, 59, 99, 0.86);
     color: var(--color-white);
     font-size: 1.35rem;
     cursor: pointer;
