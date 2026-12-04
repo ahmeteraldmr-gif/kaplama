@@ -1,0 +1,40 @@
+# ==============================================================================
+# DAS KAPLAMA — Root Security & Shared Hosting (.htaccess)
+# Prevents exposure of .env, vendor, storage, database, and internal directories
+# when the cPanel document root cannot be pointed directly to /public.
+# ==============================================================================
+
+Options -Indexes
+
+# Block all dotfiles (.env, .git, .htaccess, .editorconfig, etc.)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block sensitive root config, lock, backup, and script files
+<FilesMatch "(composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|artisan|boost\.json|vite\.config\.js|README\.md|CLAUDE\.md|AGENTS\.md|\.(env|sql|sqlite|log|bak|old|zip|tar|gz))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct web access to internal Laravel directories
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/.*)?$ - [F,L,NC]
+
+    # Route root requests into public/ when web root points to project folder
+    RewriteCond %{REQUEST_URI} !/public(/|$) [NC]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

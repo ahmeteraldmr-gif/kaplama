@@ -34,8 +34,8 @@ return [
             'label' => 'Yüzey İşlem Hattı',
         ],
         [
-            'value' => 'ISO 9001',
-            'label' => 'Kalite Standartları',
+            'value' => 'TR-34-K-273082',
+            'label' => 'İşletme Kayıt Belgesi',
         ],
         [
             'value' => '720+ Saat',

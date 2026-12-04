@@ -44,7 +44,7 @@
                                 <span class="dk-split-eyebrow">{{ $coating['number'] }} / KAPLAMA TEKNOLOJİSİ</span>
                                 <h2 class="dk-split-title">{{ $coating['list_title'] }}</h2>
                                 <p class="dk-split-body">
-                                    {{ $coating['home_summary'] ?: 'Kaynak sitede bu kaplama çeşidi için açıklama metni yer almamaktadır.' }}
+                                    {{ $coating['home_summary'] ?: ($coating['selector']['summary'] ?? 'Endüstriyel yüzey uygulamaları için özel formüle edilmiş kaplama çözümü.') }}
                                 </p>
 
                                 @if (! empty($coating['temperature_resistance']) || ! empty($coating['chemical_resistance']))

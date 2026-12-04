@@ -136,25 +136,64 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Lightbox modal (Galeri & Sektörler pages)
+    // Lightbox modal (Galeri, Sektörler & HD Belge Görüntüleyici)
     const lb = document.getElementById('gallery-lightbox');
     const lbImg = document.getElementById('lightbox-image');
     const lbTitle = document.getElementById('lightbox-title');
     const lbClose = document.getElementById('lightbox-close');
+    const lbViewport = document.getElementById('lightbox-viewport');
+    const lbZoomIn = document.getElementById('lightbox-zoom-in');
+    const lbZoomOut = document.getElementById('lightbox-zoom-out');
+    const lbZoomReset = document.getElementById('lightbox-zoom-reset');
 
     if (lb && lbImg && lbTitle) {
+        let zoomPct = 100;
+
+        const applyZoom = (nextPct) => {
+            zoomPct = Math.max(70, Math.min(240, nextPct));
+            if (lbViewport) {
+                lbImg.style.width = zoomPct + '%';
+                lbImg.classList.toggle('is-zoomed', zoomPct > 105);
+            }
+            if (lbZoomReset) {
+                lbZoomReset.textContent = '%' + zoomPct;
+            }
+        };
+
         document.querySelectorAll('[data-lightbox-src]').forEach((card) => {
             card.addEventListener('click', () => {
+                const mode = card.getAttribute('data-lightbox-mode') || '';
                 lbImg.src = card.getAttribute('data-lightbox-src') || '';
                 lbTitle.textContent = card.getAttribute('data-lightbox-title') || '';
+                applyZoom(mode === 'document' ? 100 : 100);
+                if (lbViewport) {
+                    lbViewport.scrollTop = 0;
+                    lbViewport.scrollLeft = 0;
+                }
                 lb.classList.add('is-open');
                 document.body.style.overflow = 'hidden';
             });
         });
 
+        if (lbZoomIn) {
+            lbZoomIn.addEventListener('click', () => applyZoom(zoomPct + 30));
+        }
+        if (lbZoomOut) {
+            lbZoomOut.addEventListener('click', () => applyZoom(zoomPct - 30));
+        }
+        if (lbZoomReset) {
+            lbZoomReset.addEventListener('click', () => applyZoom(100));
+        }
+        if (lbViewport) {
+            lbImg.addEventListener('click', () => {
+                applyZoom(zoomPct <= 105 ? 165 : 100);
+            });
+        }
+
         const closeLb = () => {
             lb.classList.remove('is-open');
             document.body.style.overflow = '';
+            applyZoom(100);
         };
 
         if (lbClose) {
@@ -168,8 +207,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && lb.classList.contains('is-open')) {
+            if (!lb.classList.contains('is-open')) {
+                return;
+            }
+            if (event.key === 'Escape') {
                 closeLb();
+            } else if (event.key === '+' || event.key === '=') {
+                applyZoom(zoomPct + 30);
+            } else if (event.key === '-') {
+                applyZoom(zoomPct - 30);
+            } else if (event.key === '0') {
+                applyZoom(100);
             }
         });
     }

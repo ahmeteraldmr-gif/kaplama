@@ -10,7 +10,41 @@
 @section('content')
     @php
         $company = $source['company'];
-        $selectedTopic = old('subject', old('coating_interest', request()->query('konu', '')));
+        $queryTemp = request()->query('sicaklik');
+        $queryPropsRaw = (string) request()->query('ihtiyac', '');
+        $propLabels = [
+            'yapismazlik' => 'Yapışmazlık',
+            'kimyasal' => 'Kimyasal direnç',
+            'surtunme' => 'Düşük sürtünme',
+            'korozyon' => 'Korozyon koruması',
+            'gida' => 'Gıda teması',
+        ];
+        $selectedPropLabels = collect(explode(',', $queryPropsRaw))
+            ->map(fn (string $key): ?string => $propLabels[trim($key)] ?? null)
+            ->filter()
+            ->values()
+            ->all();
+
+        $defaultTopic = request()->query('konu', '');
+        if ($defaultTopic === '' && ($queryTemp || $selectedPropLabels !== [])) {
+            $defaultTopic = $queryTemp
+                ? 'Kaplama Teklifi (+' . (int) $queryTemp . ' °C)'
+                : 'Kaplama Seçimi & Teklif Talebi';
+        }
+        $selectedTopic = old('subject', old('coating_interest', $defaultTopic));
+
+        $defaultMessage = '';
+        if ($queryTemp || $selectedPropLabels !== []) {
+            $parts = [];
+            if ($queryTemp) {
+                $parts[] = 'Çalışma sıcaklığı: +' . (int) $queryTemp . ' °C';
+            }
+            if ($selectedPropLabels !== []) {
+                $parts[] = 'Beklenen özellikler: ' . implode(', ', $selectedPropLabels);
+            }
+            $defaultMessage = "Merhaba,\n" . implode("\n", $parts) . "\n\nBu kriterlere uygun kaplama önerisi ve teklif talep ediyorum.";
+        }
+        $prefilledMessage = old('message', $defaultMessage);
     @endphp
 
     @include('home.partials.navbar')
@@ -113,7 +147,7 @@
 
                                 <div class="pg-form-group pg-form-full">
                                     <label for="message" class="pg-label">Mesajınız *</label>
-                                    <textarea id="message" name="message" rows="5" class="pg-input" required>{{ old('message') }}</textarea>
+                                    <textarea id="message" name="message" rows="5" class="pg-input" required>{{ $prefilledMessage }}</textarea>
                                     @error('message')
                                         <span class="pg-error">{{ $message }}</span>
                                     @enderror

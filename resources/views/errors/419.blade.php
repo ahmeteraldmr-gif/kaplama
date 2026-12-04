@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', '419 Oturum Süresi Doldu')
+@section('code', '419')
+@section('heading', 'Oturum süresi doldu')
+@section('message', 'Güvenlik doğrulama süresi dolduğu için işleminiz tamamlanamadı. Lütfen geri dönüp sayfayı yenileyerek tekrar deneyin.')

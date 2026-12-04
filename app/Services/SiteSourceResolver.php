@@ -26,11 +26,38 @@ class SiteSourceResolver
             || str_starts_with($clean, 'images/')
             || str_starts_with($clean, 'source-assets/')
             || str_starts_with($clean, 'storage/')
+            || is_file(public_path($clean))
         ) {
             return $clean;
         }
 
         return 'storage/' . $clean;
+    }
+
+    /**
+     * Resolve internal leading-slash URLs so subdirectory deployments (e.g. /daskaplama/public) work cleanly.
+     */
+    public static function resolveUrl(?string $url): ?string
+    {
+        if ($url === null || $url === '') {
+            return null;
+        }
+
+        if (
+            str_starts_with($url, '#')
+            || str_starts_with($url, 'http://')
+            || str_starts_with($url, 'https://')
+            || str_starts_with($url, 'mailto:')
+            || str_starts_with($url, 'tel:')
+        ) {
+            return $url;
+        }
+
+        if (str_starts_with($url, '/')) {
+            return url($url);
+        }
+
+        return $url;
     }
 
     /**
@@ -53,14 +80,23 @@ class SiteSourceResolver
             ->orderBy('id')
             ->get();
 
+        $selectorMeta = $source['coating_selector'] ?? [];
+
         if ($dbCoatings->isNotEmpty()) {
-            $source['coatings'] = $dbCoatings->map(function (CoatingType $coating): array {
+            $source['coatings'] = $dbCoatings->map(function (CoatingType $coating) use ($selectorMeta): array {
                 $arr = $coating->toTemplateArray();
                 $arr['card_image'] = self::assetRelativePath($coating->card_image_path);
                 $arr['banner_image'] = self::assetRelativePath($coating->banner_image_path);
+                $arr['selector'] = $selectorMeta[$arr['anchor'] ?? ''] ?? null;
 
                 return $arr;
             })->values()->all();
+        } else {
+            $source['coatings'] = array_map(function (array $arr) use ($selectorMeta): array {
+                $arr['selector'] = $selectorMeta[$arr['anchor'] ?? ''] ?? null;
+
+                return $arr;
+            }, $source['coatings'] ?? []);
         }
 
         // Sync active Sectors from DB
@@ -129,6 +165,46 @@ class SiteSourceResolver
         if (filled($settings->email)) {
             $source['company']['email'] = $settings->email;
         }
+
+        // Sync official documents (İşletme Kayıt Belgesi & Migrasyon Testi Raporu) with Admin Catalog items
+        if (! empty($source['documents'])) {
+            $docSlugs = collect($source['documents'])->pluck('catalog_slug')->filter()->values()->all();
+            if ($docSlugs !== []) {
+                $dbDocs = \App\Models\CatalogItem::query()
+                    ->with('images')
+                    ->whereIn('slug', $docSlugs)
+                    ->where('is_published', true)
+                    ->get()
+                    ->keyBy('slug');
+
+                foreach ($source['documents'] as $docKey => $docData) {
+                    $slug = $docData['catalog_slug'] ?? null;
+                    if (! $slug || ! $dbDocs->has($slug)) {
+                        continue;
+                    }
+
+                    $dbItem = $dbDocs->get($slug);
+                    $source['documents'][$docKey]['title'] = $dbItem->title;
+                    if (filled($dbItem->subtitle)) {
+                        $source['documents'][$docKey]['subtitle'] = $dbItem->subtitle;
+                    }
+                    if (filled($dbItem->description)) {
+                        $source['documents'][$docKey]['description'] = $dbItem->description;
+                    }
+                    if ($dbItem->images->isNotEmpty()) {
+                        $source['documents'][$docKey]['pages'] = $dbItem->images
+                            ->sortBy('sort_order')
+                            ->values()
+                            ->map(fn ($img, int $i): array => [
+                                'src' => self::assetRelativePath($img->image_path) ?? $img->image_path,
+                                'label' => $dbItem->images->count() > 1 ? 'Sayfa ' . ($i + 1) : 'Belge Görseli',
+                                'caption' => $img->caption ?: ($dbItem->title . ' — Sayfa ' . ($i + 1)),
+                            ])
+                            ->all();
+                    }
+                }
+            }
+        }
         if (filled($settings->address)) {
             $source['company']['address'] = $settings->address;
         }
@@ -153,6 +229,97 @@ class SiteSourceResolver
             $paragraphs = preg_split('/\r\n\r\n|\n\n/', trim($settings->about_content)) ?: [$settings->about_content];
             $source['home']['about']['paragraphs'] = array_values(array_filter(array_map('trim', $paragraphs)));
         }
+
+        // Sync OfficialDocument table (Admin -> Belgeler & Analiz Raporları) into $source['documents']
+        if (\Illuminate\Support\Facades\Schema::hasTable('official_documents')) {
+            $officialDocs = \App\Models\OfficialDocument::query()
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get();
+
+            if ($officialDocs->isNotEmpty()) {
+                $mappedDocs = [];
+                foreach ($officialDocs as $doc) {
+                    $key = match ($doc->slug) {
+                        'isletme-kayit-belgesi' => 'isletme_kayit',
+                        'migrasyon-testi-raporu' => 'migrasyon_raporu',
+                        default => $doc->slug,
+                    };
+
+                    $mappedDocs[$key] = [
+                        'slug' => $doc->slug,
+                        'eyebrow' => $doc->eyebrow,
+                        'title' => $doc->title,
+                        'subtitle' => $doc->subtitle,
+                        'description' => $doc->description,
+                        'pdf_path' => self::assetRelativePath($doc->pdf_path) ?? $doc->pdf_path,
+                        'pages' => collect($doc->pages ?? [])->map(fn (array $p): array => [
+                            'src' => self::assetRelativePath($p['src'] ?? null) ?? ($p['src'] ?? ''),
+                            'label' => $p['label'] ?? 'Sayfa',
+                            'caption' => $p['caption'] ?? $doc->title,
+                        ])->all(),
+                        'facts' => $doc->facts ?? [],
+                        'results' => $doc->results ?? [],
+                    ];
+                }
+                $source['documents'] = $mappedDocs;
+            }
+        }
+
+        // Sync HomepageSection table (Admin -> Ana Sayfa & Videolar) into $source['homepage_sections']
+        if (\Illuminate\Support\Facades\Schema::hasTable('homepage_sections')) {
+            $hpSections = \App\Models\HomepageSection::query()
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get();
+
+            if ($hpSections->isNotEmpty()) {
+                $source['homepage_sections'] = $hpSections->mapWithKeys(fn (\App\Models\HomepageSection $s): array => [
+                    $s->key => [
+                        'key' => $s->key,
+                        'label' => $s->label,
+                        'eyebrow' => $s->eyebrow,
+                        'title' => $s->title,
+                        'subtitle' => $s->subtitle,
+                        'body' => $s->body,
+                        'cta_primary_text' => $s->cta_primary_text,
+                        'cta_primary_url' => self::resolveUrl($s->cta_primary_url),
+                        'cta_secondary_text' => $s->cta_secondary_text,
+                        'cta_secondary_url' => self::resolveUrl($s->cta_secondary_url),
+                        'image_path' => self::assetRelativePath($s->image_path) ?? $s->image_path,
+                        'video_path' => self::assetRelativePath($s->video_path) ?? $s->video_path,
+                        'poster_path' => self::assetRelativePath($s->poster_path) ?? $s->poster_path,
+                        'is_visible' => (bool) $s->is_visible,
+                        'sort_order' => (int) $s->sort_order,
+                    ],
+                ])->all();
+            }
+        }
+
+        // Sync SitePage table (Admin -> Sayfalar & SEO)
+        if (\Illuminate\Support\Facades\Schema::hasTable('site_pages')) {
+            $source['pages'] = \App\Models\SitePage::query()
+                ->get()
+                ->mapWithKeys(fn (\App\Models\SitePage $p): array => [
+                    $p->slug => [
+                        'name' => $p->name,
+                        'hero_title' => $p->hero_title,
+                        'hero_subtitle' => $p->hero_subtitle,
+                        'seo_title' => $p->seo_title,
+                        'seo_description' => $p->seo_description,
+                        'is_published' => (bool) $p->is_published,
+                    ],
+                ])->all();
+        }
+
+        if (filled($settings->favicon_path ?? null)) {
+            $source['company']['favicon'] = self::assetRelativePath($settings->favicon_path);
+        }
+        if (filled($settings->footer_text ?? null)) {
+            $source['company']['copyright'] = $settings->footer_text;
+        }
+        $source['animations_enabled'] = (bool) ($settings->animations_enabled ?? true);
 
         return $source;
     }

@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', '500 Sunucu Hatası')
+@section('code', '500')
+@section('heading', 'Geçici bir teknik sorun oluştu')
+@section('message', 'İsteğiniz şu anda işlenemedi. Lütfen birkaç dakika sonra tekrar deneyin veya bizimle iletişime geçin.')

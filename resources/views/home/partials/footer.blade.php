@@ -30,12 +30,12 @@
                 </a>
                 <p class="dk-footer-desc">{{ $heroDesc }}</p>
 
-                <div style="margin-top: 20px;">
-                    <a href="{{ asset($company['certificate_pdf']) }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--color-border-dark); border-radius: var(--radius-sm); background: rgba(255,255,255,0.03);">
+                <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+                    <a href="{{ route('about') }}#isletme-kayit-belgesi" style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--color-border-dark); border-radius: var(--radius-sm); background: rgba(255,255,255,0.04);">
                         <img src="{{ asset($company['certificate_image']) }}" alt="İŞLETME KAYIT BELGESİ" loading="lazy" decoding="async" style="width: 38px; height: 52px; object-fit: cover; border-radius: 3px;">
                         <div>
-                            <strong style="display: block; color: var(--color-white); font-size: 0.82rem; letter-spacing: 0.06em;">İŞLETME KAYIT BELGESİ</strong>
-                            <span style="font-size: 0.76rem; color: #9CC8EC;">Belgeyi Görüntüle (PDF) &rarr;</span>
+                            <strong style="display: block; color: var(--color-white); font-size: 0.82rem; letter-spacing: 0.05em;">BELGELER &amp; ANALİZ RAPORU</strong>
+                            <span style="font-size: 0.76rem; color: #9CC8EC;">Kayıt Belgesi &amp; Migrasyon Testi &rarr;</span>
                         </div>
                     </a>
                 </div>

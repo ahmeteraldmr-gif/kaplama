@@ -57,7 +57,7 @@
                                 @endforeach
                             </div>
                         @else
-                            <p class="dk-split-body">Kaynak sitede bu kaplama türü için detay metni yer almamaktadır.</p>
+                            <p class="dk-split-body">{{ $coating['selector']['summary'] ?? 'Endüstriyel kullanım koşullarına göre özel formüle edilen bu kaplama türü hakkında detaylı teknik bilgi ve numune uygulaması için mühendislik ekibimizle iletişime geçebilirsiniz.' }}</p>
                         @endif
 
                         <div class="dk-split-actions">

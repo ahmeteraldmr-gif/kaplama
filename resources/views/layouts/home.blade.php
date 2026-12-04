@@ -18,7 +18,8 @@
     @endphp
     <title>@yield('title', $defaultTitle)</title>
     <meta name="description" content="@yield('meta_description', $defaultDesc)">
-    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}">
+    @php $faviconHref = asset($source['company']['favicon'] ?? 'images/favicon-64.png'); @endphp
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ $faviconHref }}">
     <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

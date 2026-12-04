@@ -15,6 +15,7 @@ class SiteSetting extends Model
         'site_tagline',
         'site_description',
         'logo_path',
+        'favicon_path',
         'hero_image_path',
         'hero_eyebrow',
         'hero_title',
@@ -36,6 +37,7 @@ class SiteSetting extends Model
         'whatsapp',
         'email',
         'address',
+        'footer_text',
         'working_hours',
         'map_embed_url',
         'social_instagram',
@@ -64,6 +66,7 @@ class SiteSetting extends Model
         'font_body',
         'button_radius',
         'card_radius',
+        'animations_enabled',
     ];
 
     /**
@@ -77,6 +80,7 @@ class SiteSetting extends Model
             'why_us_items' => 'array',
             'button_radius' => 'integer',
             'card_radius' => 'integer',
+            'animations_enabled' => 'boolean',
         ];
     }
 
@@ -102,17 +106,17 @@ class SiteSetting extends Model
     public static function defaultAttributes(): array
     {
         return [
-            'brand_name' => 'DAS KAPALAM',
-            'site_title' => 'DAS KAPALAM',
+            'brand_name' => 'DAS KAPLAMA',
+            'site_title' => 'DAS KAPLAMA',
             'site_tagline' => 'Kurumsal Yüzey ve Kaplama Çözümleri',
-            'site_description' => 'DAS KAPALAM kurumsal web platformu. İçerikler ve görseller yönetim panelinden güncellenebilir.',
-            'hero_eyebrow' => 'DAS KAPALAM',
+            'site_description' => 'DAS KAPLAMA kurumsal web platformu. İçerikler ve görseller yönetim panelinden güncellenebilir.',
+            'hero_eyebrow' => 'DAS KAPLAMA',
             'hero_title' => 'Kalite ve Estetiği Bir Araya Getiren Yüzey Çözümleri',
             'hero_subtitle' => 'Kurumsal yaklaşımımız, titiz işçiliğimiz ve güven odaklı hizmet anlayışımızla projelerinize değer katıyoruz.',
             'hero_cta_text' => 'İletişime Geçin',
             'about_title' => 'Hakkımızda',
             'about_subtitle' => 'Kurumsal Yaklaşım ve Güven',
-            'about_content' => 'DAS KAPALAM marka tanıtımı ve kurumsal tarihçe metni yönetim panelinden düzenlenebilir.',
+            'about_content' => 'DAS KAPLAMA marka tanıtımı ve kurumsal tarihçe metni yönetim panelinden düzenlenebilir.',
             'about_approach_title' => 'Kurumsal Yaklaşımımız',
             'about_approach_content' => 'Planlama, uygulama ve son kontrol aşamalarında şeffaf iletişim ve yüksek kalite standartlarıyla çalışıyoruz.',
             'services_section_title' => 'Hizmetlerimiz',

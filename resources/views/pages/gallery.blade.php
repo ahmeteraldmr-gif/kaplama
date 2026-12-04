@@ -61,6 +61,55 @@
             </div>
         </section>
 
+        <section class="pg-section pg-section-light" aria-labelledby="galeri-videolar-baslik">
+            <div class="container">
+                <div class="dk-section-header" style="margin-bottom: 32px;">
+                    <div>
+                        <span class="dk-kicker">ÜRETİM HATTINDAN VİDEOLAR</span>
+                        <h2 id="galeri-videolar-baslik" class="dk-heading-xl">Otomatik Kaplama Hattı Uygulama Videoları</h2>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
+                    <figure style="margin: 0;">
+                        <div class="dk-split-frame" style="aspect-ratio: 4 / 3; background: var(--color-primary);">
+                            <video
+                                src="{{ asset('videos/hero-kaplama-hatti.mp4') }}"
+                                poster="{{ asset('images/hero-industrial.jpg') }}"
+                                muted
+                                loop
+                                playsinline
+                                controls
+                                preload="metadata"
+                                style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                            ></video>
+                        </div>
+                        <figcaption class="dk-split-caption" style="color: var(--color-text-body); font-weight: 600;">
+                            Video 01 — Otomatik Konveyör &amp; Izgara/Tepsi Kaplama Hattı
+                        </figcaption>
+                    </figure>
+
+                    <figure style="margin: 0;">
+                        <div class="dk-split-frame" style="aspect-ratio: 4 / 3; background: var(--color-primary);">
+                            <video
+                                src="{{ asset('videos/uretim-tava-kaplama.mp4') }}"
+                                poster="{{ asset('images/corporate-process.jpg') }}"
+                                muted
+                                loop
+                                playsinline
+                                controls
+                                preload="metadata"
+                                style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                            ></video>
+                        </div>
+                        <figcaption class="dk-split-caption" style="color: var(--color-text-body); font-weight: 600;">
+                            Video 02 — Döner Tabla Tava Püskürtme &amp; Kaplama Uygulaması
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
         @include('home.partials.cta', ['source' => $source])
     </main>
 

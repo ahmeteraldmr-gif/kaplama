@@ -1,0 +1,294 @@
+/* ==========================================================================
+   DAS KAPLAMA — Sektörler Sayfası (Referans Yapı + Kurumsal Mavi & Beyaz)
+   ========================================================================== */
+
+.sk-hero {
+    background-color: var(--color-ice);
+    color: var(--color-primary);
+    padding-top: calc(84px + clamp(44px, 6vw, 96px));
+    padding-bottom: clamp(44px, 5.5vw, 84px);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.sk-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    align-items: end;
+    gap: clamp(24px, 4vw, 72px);
+}
+
+.sk-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.85rem, 7vw, 6.2rem);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    color: var(--color-primary);
+    margin: 0;
+}
+
+.sk-hero-intro {
+    font-size: clamp(1.02rem, 1.25vw, 1.16rem);
+    line-height: 1.62;
+    color: var(--color-text-body);
+    max-width: 46ch;
+    margin: 0 0 0.35em;
+}
+
+/* Ana İki Sütunlu Sektörler Alanı */
+.sk-page {
+    background-color: var(--color-white);
+    color: var(--color-text-dark);
+    padding: clamp(44px, 5vw, 80px) 0 clamp(80px, 9vw, 136px);
+}
+
+.sk-page-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(32px, 5vw, 88px);
+}
+
+/* Sol Sabit (Sticky) Dizin */
+.sk-index {
+    position: sticky;
+    top: 112px;
+}
+
+.sk-index-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--color-border-light);
+}
+
+.sk-index-link {
+    display: block;
+    padding: 9px 0 9px 18px;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sk-index-link:hover {
+    color: var(--color-primary);
+}
+
+.sk-index-link.is-active {
+    color: var(--color-primary);
+    border-left-color: var(--color-accent);
+    font-weight: 700;
+}
+
+/* Sağ Sektör Bölümleri */
+.sk-sections {
+    min-width: 0;
+}
+
+.sk-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 58px);
+    padding: clamp(36px, 4vw, 56px) 0;
+    border-top: 1px solid var(--color-border-light);
+    scroll-margin-top: 100px;
+}
+
+.sk-item:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.sk-copy {
+    min-width: 0;
+}
+
+.sk-item-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--color-primary);
+    margin: 0 0 18px;
+}
+
+.sk-item-desc {
+    font-size: 1.04rem;
+    line-height: 1.66;
+    color: var(--color-text-body);
+    max-width: 52ch;
+    margin: 0 0 14px;
+}
+
+.sk-item-capacity {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.45rem, 2.2vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-accent);
+    margin: 10px 0 18px;
+}
+
+.sk-parts-heading {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-text-muted);
+    margin: 22px 0 10px;
+}
+
+.sk-parts-list {
+    columns: 2;
+    column-gap: 28px;
+    max-width: 620px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.sk-parts-list li {
+    break-inside: avoid;
+    position: relative;
+    padding: 7px 0 7px 18px;
+    border-bottom: 1px solid var(--color-border-light);
+    font-size: 0.93rem;
+    line-height: 1.48;
+    color: var(--color-text-body);
+}
+
+.sk-parts-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.92em;
+    width: 7px;
+    height: 7px;
+    background-color: var(--color-primary);
+}
+
+.sk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: center;
+}
+
+.sk-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+    padding-bottom: 2px;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition: background-size 0.35s var(--dk-ease), color 0.25s ease;
+}
+
+.sk-link > span[aria-hidden='true'] {
+    display: inline-block;
+    transition: transform 0.3s var(--dk-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sk-link:hover {
+        color: var(--color-accent);
+        background-size: 100% 1px;
+    }
+
+    .sk-link:hover > span[aria-hidden='true'] {
+        transform: translateX(4px);
+    }
+}
+
+/* Sağ Fotoğraf Kolonu (4 / 4.2 Referans Oranı) */
+.sk-figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.sk-figure img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 4.2;
+    object-fit: cover;
+    display: block;
+    background-color: var(--color-primary);
+    border-radius: 3px;
+}
+
+.sk-caption {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--color-text-muted);
+}
+
+/* Responsive: Tablet & Mobil */
+@media (max-width: 980px) {
+    .sk-page-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .sk-index {
+        position: static;
+    }
+
+    .sk-index-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        border-left: 0;
+    }
+
+    .sk-index-link {
+        padding: 8px 13px;
+        margin-left: 0;
+        border: 1px solid var(--color-border-light);
+        border-radius: 2px;
+        font-size: 0.86rem;
+    }
+
+    .sk-index-link.is-active {
+        border-color: var(--color-primary);
+        background-color: var(--color-ice);
+    }
+}
+
+@media (max-width: 860px) {
+    .sk-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 700px) {
+    .sk-item {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .sk-figure {
+        order: -1;
+    }
+
+    .sk-parts-list {
+        columns: 1;
+    }
+}

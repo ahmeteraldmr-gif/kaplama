@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
             CatalogSeeder::class,
             SiteContentSeeder::class,
             MediaIntegrationSeeder::class,
+            AdminCmsSeeder::class,
         ]);
     }
 }

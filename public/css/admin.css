@@ -120,8 +120,10 @@ a {
 }
 
 .adm-nav-link.is-active {
-    background: rgba(111, 159, 197, 0.22);
-    color: var(--adm-accent);
+    background: rgba(111, 159, 197, 0.28);
+    color: #ffffff;
+    border-left: 3px solid #6f9fc5;
+    padding-left: 9px;
     font-weight: 600;
 }
 

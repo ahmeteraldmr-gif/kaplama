@@ -87,7 +87,7 @@ class FullAdminAndSiteSyncTest extends TestCase
             ->delete(route('admin.coatings.destroy', $coating))
             ->assertRedirect(route('admin.coatings.index'));
 
-        $this->assertDatabaseMissing('coating_types', ['id' => $coating->id]);
+        $this->assertSoftDeleted('coating_types', ['id' => $coating->id]);
         Storage::disk('public')->assertMissing($oldCard);
         Storage::disk('public')->assertMissing($oldBanner);
     }

@@ -1,102 +1,148 @@
 @php
-    $coatings = $source['coatings'];
-    $intro = $source['home']['coatings_intro'];
-    $featuredCoatings = array_slice($coatings, 0, 3);
-    $otherCoatings = array_slice($coatings, 3);
+    $coatings = $source['coatings'] ?? [];
+    $selectorDefaults = config('das_source.coating_selector', []);
+
+    $directoryItems = collect($coatings)
+        ->map(function (array $coating) use ($selectorDefaults): array {
+            $anchor = $coating['anchor'] ?? '';
+            $meta = $coating['selector'] ?? ($selectorDefaults[$anchor] ?? []);
+
+            return [
+                'slug' => $coating['slug'] ?? '',
+                'anchor' => $anchor,
+                'order' => $meta['order'] ?? 99,
+                'display_name' => $meta['display_name'] ?? ($coating['short_name'] ?? $coating['name']),
+                'chemical_name' => $meta['chemical_name'] ?? ($coating['name'] ?? ''),
+                'short_desc' => $meta['short_desc'] ?? \Illuminate\Support\Str::limit((string) ($coating['home_summary'] ?? ''), 105),
+                'max_temp_c' => $meta['max_temp_c'] ?? null,
+                'props' => $meta['props'] ?? [],
+            ];
+        })
+        ->sortBy('order')
+        ->values()
+        ->all();
+
+    $propertyFilters = [
+        'yapismazlik' => 'Yapışmazlık',
+        'kimyasal' => 'Kimyasal direnç',
+        'surtunme' => 'Düşük sürtünme',
+        'korozyon' => 'Korozyon koruması',
+        'gida' => 'Gıda teması',
+    ];
 @endphp
 
-<section id="kaplama-teknolojileri" class="dk-section dk-section-ice">
+<section id="kaplama-teknolojileri" class="dk-section dk-coatings-dir" aria-labelledby="kaplamalar-baslik">
     <div class="container">
-        <div class="dk-section-header dk-reveal">
+        <div class="dk-dir-top dk-reveal">
             <div>
-                <span class="dk-kicker">KAPLAMA ÇEŞİTLERİMİZ</span>
-                <h2 class="dk-heading-xl">KAPLAMA ÇEŞİTLERİMİZ</h2>
+                <h2 id="kaplamalar-baslik" class="dk-dir-heading">Kaplamalar</h2>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start;">
-                <p class="dk-section-header-desc" style="color: var(--color-text-body);">{{ $intro }}</p>
-                <a href="{{ route('technologies.index') }}" class="btn btn-accent btn-sm">DEVAMI İÇİN TIKLA &rarr;</a>
+            <div class="dk-dir-intro">
+                <p>
+                    Parçanızın göreceği çalışma sıcaklığını ve ondan beklediğiniz özelliği seçin, uygun kaplamalar anında öne çıksın. Kesin seçimi çalışma ortamınızı dinledikten sonra birlikte yaparız.
+                </p>
+                <a href="{{ route('technologies.index') }}" class="dk-coating-link dk-dir-compare-link">
+                    <span>Karşılaştırma &amp; teknik detaylar</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
             </div>
         </div>
 
-        <div class="dk-split-list" style="margin-bottom: 56px;">
-            @foreach ($featuredCoatings as $idx => $coating)
-                @php
-                    $visual = $coating['card_image'] ?: $coating['banner_image'];
-                @endphp
-                <article class="dk-split {{ $idx % 2 === 1 ? 'is-reversed' : '' }} dk-reveal">
-                    <figure class="dk-split-media">
-                        <div class="dk-split-frame is-wide">
-                            @if (! empty($visual))
-                                <img src="{{ asset($visual) }}" alt="{{ $coating['name'] }}" loading="lazy" decoding="async">
-                            @endif
-                            <span class="dk-split-badge">{{ $coating['number'] }} / {{ $coating['short_name'] }}</span>
-                        </div>
-                    </figure>
-
-                    <div class="dk-split-content">
-                        <span class="dk-split-eyebrow">{{ $coating['number'] }} / ÖNE ÇIKAN KAPLAMA</span>
-                        <h3 class="dk-split-title">{{ $coating['list_title'] }}</h3>
-                        <p class="dk-split-body">
-                            {{ $coating['home_summary'] ?: 'Kaynak sitede bu kaplama çeşidi için açıklama metni yer almamaktadır.' }}
-                        </p>
-
-                        @if (! empty($coating['temperature_resistance']) || ! empty($coating['chemical_resistance']))
-                            <div class="dk-split-meta-row">
-                                @if (! empty($coating['temperature_resistance']))
-                                    <div class="dk-split-meta-item">
-                                        <span class="dk-split-meta-label">Sıcaklık Dayanımı</span>
-                                        <span class="dk-split-meta-value">{{ \Illuminate\Support\Str::limit($coating['temperature_resistance'], 68) }}</span>
-                                    </div>
-                                @endif
-                                @if (! empty($coating['chemical_resistance']))
-                                    <div class="dk-split-meta-item">
-                                        <span class="dk-split-meta-label">Kimyasal Dayanımı</span>
-                                        <span class="dk-split-meta-value">{{ \Illuminate\Support\Str::limit($coating['chemical_resistance'], 68) }}</span>
-                                    </div>
-                                @endif
-                            </div>
-                        @endif
-
-                        <div class="dk-split-actions">
-                            <a href="{{ route('technologies.index') }}#{{ $coating['anchor'] }}" class="dk-coating-link">
-                                <span>Detay oku</span>
-                                <span aria-hidden="true">&rarr;</span>
-                            </a>
-                            <a href="{{ route('contact.index', ['konu' => $coating['name']]) }}" class="btn btn-outline-dark btn-sm">
-                                Teklif Al
-                            </a>
-                        </div>
+        <div class="dk-dir-grid">
+            <aside id="dk-coating-filter" class="dk-dir-sidebar dk-reveal" aria-label="Kaplama Seçim ve Filtreleme">
+                <div class="dk-dir-control-group">
+                    <label for="dk-temp-slider" class="dk-dir-label">Çalışma sıcaklığı</label>
+                    <div id="dk-temp-value" class="dk-dir-temp-readout">+20 °C</div>
+                    <input
+                        id="dk-temp-slider"
+                        class="dk-dir-slider"
+                        type="range"
+                        min="20"
+                        max="300"
+                        step="10"
+                        value="20"
+                        aria-label="Çalışma sıcaklığı seçimi"
+                    >
+                    <div class="dk-dir-ticks" aria-hidden="true">
+                        <span>20</span>
+                        <span>150</span>
+                        <span>300 °C</span>
                     </div>
-                </article>
-            @endforeach
-        </div>
+                </div>
 
-        @if (! empty($otherCoatings))
-            <div class="dk-split-compact-grid">
-                @foreach ($otherCoatings as $coating)
-                    @php
-                        $visual = $coating['card_image'] ?: $coating['banner_image'];
-                    @endphp
-                    <article class="dk-split-compact dk-reveal">
-                        <div class="dk-split-compact-media">
-                            @if (! empty($visual))
-                                <img src="{{ asset($visual) }}" alt="{{ $coating['name'] }}" loading="lazy" decoding="async">
-                            @endif
-                        </div>
-                        <div class="dk-split-compact-body">
-                            <span class="dk-split-compact-num">{{ $coating['number'] }} / KAPLAMA</span>
-                            <h3 class="dk-split-compact-title">{{ $coating['list_title'] }}</h3>
-                            <p class="dk-split-compact-desc">
-                                {{ $coating['home_summary'] ?: 'Kaynak sitede bu kaplama çeşidi için açıklama metni yer almamaktadır.' }}
-                            </p>
-                            <a href="{{ route('technologies.index') }}#{{ $coating['anchor'] }}" class="dk-coating-link">
-                                <span>Detay oku</span>
-                                <span aria-hidden="true">&rarr;</span>
+                <div class="dk-dir-control-group">
+                    <span class="dk-dir-label">Beklenen özellik</span>
+                    <div class="dk-dir-props" role="group" aria-label="Beklenen özellik filtreleri">
+                        @foreach ($propertyFilters as $propKey => $propLabel)
+                            <button
+                                type="button"
+                                class="dk-dir-prop-btn"
+                                data-prop="{{ $propKey }}"
+                                aria-pressed="false"
+                            >
+                                {{ $propLabel }}
+                            </button>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="dk-dir-footer">
+                    <p id="dk-filter-summary" class="dk-dir-status" role="status" aria-live="polite">
+                        Tüm kaplamalar listede.
+                    </p>
+
+                    <a
+                        id="dk-filter-quote-link"
+                        href="{{ route('contact.index') }}"
+                        data-base-url="{{ route('contact.index') }}"
+                        class="btn btn-accent dk-dir-cta"
+                    >
+                        <span>Bu bilgilerle teklif isteyin</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+
+                    <button type="button" id="dk-filter-reset" class="dk-dir-reset">
+                        Tüm kaplamaları listele
+                    </button>
+                </div>
+            </aside>
+
+            <div class="dk-dir-list-wrap">
+                <div id="dk-dir-empty" class="dk-dir-empty" hidden>
+                    <strong>Seçilen kriterlerle doğrudan eşleşen bir kaplama bulunamadı.</strong>
+                    <p>Filtreleri sıfırlayabilir veya çalışma koşullarınızı teknik ekibimizle paylaşarak özel kaplama önerisi alabilirsiniz.</p>
+                </div>
+
+                <ul class="dk-dir-list" aria-label="Kaplama Çeşitleri Listesi">
+                    @foreach ($directoryItems as $item)
+                        <li
+                            class="dk-dir-item"
+                            data-coating-item="{{ $item['anchor'] }}"
+                            @if ($item['max_temp_c'] !== null) data-max-temp="{{ $item['max_temp_c'] }}" @endif
+                            data-props="{{ implode(',', $item['props']) }}"
+                        >
+                            <a href="{{ route('coatings.show', $item['slug']) }}" class="dk-dir-row">
+                                <span class="dk-dir-name">{{ $item['display_name'] }}</span>
+
+                                <span class="dk-dir-desc-col">
+                                    <strong class="dk-dir-chem">{{ $item['chemical_name'] }}</strong>
+                                    <span class="dk-dir-summary">{{ $item['short_desc'] }}</span>
+                                </span>
+
+                                <span class="dk-dir-temp-col">
+                                    @if ($item['max_temp_c'] !== null)
+                                        <span class="dk-dir-temp-num">+{{ $item['max_temp_c'] }} °C</span>
+                                    @else
+                                        <span class="dk-dir-temp-ask">değeri için<br>bize sorun</span>
+                                    @endif
+                                </span>
+
+                                <span class="dk-dir-arrow" aria-hidden="true">&rarr;</span>
                             </a>
-                        </div>
-                    </article>
-                @endforeach
+                        </li>
+                    @endforeach
+                </ul>
             </div>
-        @endif
+        </div>
     </div>
 </section>

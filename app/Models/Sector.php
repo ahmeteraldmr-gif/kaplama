@@ -4,9 +4,11 @@ namespace App\Models;
 
 use App\Services\CatalogStorageService;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Sector extends Model
 {
+    use SoftDeletes;
     /**
      * @var list<string>
      */

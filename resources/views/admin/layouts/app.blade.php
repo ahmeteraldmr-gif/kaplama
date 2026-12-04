@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Yönetim Paneli') — DAS KAPLAMA</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
 <body>
@@ -21,11 +22,15 @@
 
             <nav class="adm-nav" aria-label="Yönetim Menüsü">
                 <a href="{{ route('admin.dashboard') }}" class="adm-nav-link {{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}">Genel Bakış</a>
-                <a href="{{ route('admin.catalog.index') }}" class="adm-nav-link {{ request()->routeIs('admin.catalog.*') ? 'is-active' : '' }}">Dijital Katalog Yönetimi</a>
+                <a href="{{ route('admin.homepage.index') }}" class="adm-nav-link {{ request()->routeIs('admin.homepage.*') ? 'is-active' : '' }}">Ana Sayfa &amp; Videolar</a>
+                <a href="{{ route('admin.media.index') }}" class="adm-nav-link {{ request()->routeIs('admin.media.*') ? 'is-active' : '' }}">Medya Kütüphanesi</a>
+                <a href="{{ route('admin.pages.index') }}" class="adm-nav-link {{ request()->routeIs('admin.pages.*') ? 'is-active' : '' }}">Sayfalar &amp; SEO</a>
+                <a href="{{ route('admin.documents.index') }}" class="adm-nav-link {{ request()->routeIs('admin.documents.*') ? 'is-active' : '' }}">Belgeler &amp; Analiz Raporları</a>
                 <a href="{{ route('admin.coatings.index') }}" class="adm-nav-link {{ request()->routeIs('admin.coatings.*') ? 'is-active' : '' }}">Kaplama Çeşitleri</a>
                 <a href="{{ route('admin.sectors.index') }}" class="adm-nav-link {{ request()->routeIs('admin.sectors.*') ? 'is-active' : '' }}">Sektörler</a>
                 <a href="{{ route('admin.gallery.index') }}" class="adm-nav-link {{ request()->routeIs('admin.gallery.*') ? 'is-active' : '' }}">Galeri Yönetimi</a>
-                <a href="{{ route('admin.settings.edit') }}" class="adm-nav-link {{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}">Site, Hakkımızda &amp; İletişim</a>
+                <a href="{{ route('admin.catalog.index') }}" class="adm-nav-link {{ request()->routeIs('admin.catalog.*') ? 'is-active' : '' }}">Dijital Katalog</a>
+                <a href="{{ route('admin.settings.edit') }}" class="adm-nav-link {{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}">Site, Logo &amp; İletişim</a>
                 <a href="{{ route('admin.design.edit') }}" class="adm-nav-link {{ request()->routeIs('admin.design.*') ? 'is-active' : '' }}">Renk &amp; Tema Ayarları</a>
                 <a href="{{ route('admin.services.index') }}" class="adm-nav-link {{ request()->routeIs('admin.services.*') ? 'is-active' : '' }}">Hizmetler</a>
                 <a href="{{ route('admin.projects.index') }}" class="adm-nav-link {{ request()->routeIs('admin.projects.*') ? 'is-active' : '' }}">Projeler &amp; Referanslar</a>

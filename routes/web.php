@@ -5,8 +5,12 @@ use App\Http\Controllers\Admin\CatalogController as AdminCatalogController;
 use App\Http\Controllers\Admin\CoatingController as AdminCoatingController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DesignController as AdminDesignController;
+use App\Http\Controllers\Admin\DocumentController as AdminDocumentController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
+use App\Http\Controllers\Admin\HomepageController as AdminHomepageController;
+use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\MessageController as AdminMessageController;
+use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 use App\Http\Controllers\Admin\SectorController as AdminSectorController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
@@ -14,6 +18,7 @@ use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\StorageFileController;
 use Illuminate\Support\Facades\Route;
 
 // Public Routes (All Source Pages Mapped Cleanly)
@@ -24,13 +29,25 @@ Route::get('/kaplama-teknolojileri', [PageController::class, 'technologies'])->n
 Route::get('/kaplama-cesitleri', [PageController::class, 'coatings'])->name('coatings.index');
 Route::get('/kaplama-cesitleri/{slug}', [PageController::class, 'coatingDetail'])->name('coatings.show');
 
-// Direct Source Coating Slugs
-Route::get('/p-t-f-e-kaplama-polytetra-fluoro-ethylene', fn () => app(PageController::class)->coatingDetail('p-t-f-e-kaplama-polytetra-fluoro-ethylene'))->name('coatings.ptfe');
-Route::get('/f-e-p-kaplama-fluorinated-ethylene-propylene', fn () => app(PageController::class)->coatingDetail('f-e-p-kaplama-fluorinated-ethylene-propylene'))->name('coatings.fep');
-Route::get('/p-f-a-perfluoro-alkoxy', fn () => app(PageController::class)->coatingDetail('p-f-a-perfluoro-alkoxy'))->name('coatings.pfa');
-Route::get('/xylan', fn () => app(PageController::class)->coatingDetail('xylan'))->name('coatings.xylan');
-Route::get('/halar', fn () => app(PageController::class)->coatingDetail('halar'))->name('coatings.halar');
-Route::get('/rilsan', fn () => app(PageController::class)->coatingDetail('rilsan'))->name('coatings.rilsan');
+// Direct Source Coating Slugs (Controller-bound for route:cache compatibility)
+Route::get('/p-t-f-e-kaplama-polytetra-fluoro-ethylene', [PageController::class, 'coatingDetail'])
+    ->defaults('slug', 'p-t-f-e-kaplama-polytetra-fluoro-ethylene')
+    ->name('coatings.ptfe');
+Route::get('/f-e-p-kaplama-fluorinated-ethylene-propylene', [PageController::class, 'coatingDetail'])
+    ->defaults('slug', 'f-e-p-kaplama-fluorinated-ethylene-propylene')
+    ->name('coatings.fep');
+Route::get('/p-f-a-perfluoro-alkoxy', [PageController::class, 'coatingDetail'])
+    ->defaults('slug', 'p-f-a-perfluoro-alkoxy')
+    ->name('coatings.pfa');
+Route::get('/xylan', [PageController::class, 'coatingDetail'])
+    ->defaults('slug', 'xylan')
+    ->name('coatings.xylan');
+Route::get('/halar', [PageController::class, 'coatingDetail'])
+    ->defaults('slug', 'halar')
+    ->name('coatings.halar');
+Route::get('/rilsan', [PageController::class, 'coatingDetail'])
+    ->defaults('slug', 'rilsan')
+    ->name('coatings.rilsan');
 
 Route::get('/sektorler', [PageController::class, 'sectors'])->name('sectors.index');
 Route::get('/evsel-ekipmanlar', [PageController::class, 'evsel'])->name('sectors.evsel');
@@ -42,7 +59,14 @@ Route::get('/galeri', [PageController::class, 'gallery'])->name('gallery.index')
 Route::get('/katalog', [PageController::class, 'catalog'])->name('catalog.index');
 
 Route::get('/iletisim', [ContactController::class, 'index'])->name('contact.index');
-Route::post('/iletisim', [ContactController::class, 'store'])->name('contact.store');
+Route::post('/iletisim', [ContactController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('contact.store');
+
+// Safe cPanel fallback for uploaded storage files when symlink() is unavailable
+Route::get('/storage/{path}', [StorageFileController::class, 'show'])
+    ->where('path', '.*')
+    ->name('storage.fallback');
 
 // Preserved CMS Dynamic Routes
 Route::get('/hizmetler', [PageController::class, 'services'])->name('services.index');
@@ -53,11 +77,39 @@ Route::get('/projeler/{slug}', [PageController::class, 'projectDetail'])->name('
 // Admin Authentication & Panel
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AdminAuthController::class, 'login'])->name('login.attempt');
+    Route::post('/login', [AdminAuthController::class, 'login'])
+        ->middleware('throttle:10,1')
+        ->name('login.attempt');
 
     Route::middleware(['auth', 'admin'])->group(function (): void {
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+
+        // Ana Sayfa Bölümleri & Video Yönetimi
+        Route::get('/anasayfa', [AdminHomepageController::class, 'index'])->name('homepage.index');
+        Route::get('/anasayfa/{section}/duzenle', [AdminHomepageController::class, 'edit'])->name('homepage.edit');
+        Route::put('/anasayfa/{section}', [AdminHomepageController::class, 'update'])->name('homepage.update');
+        Route::patch('/anasayfa/{section}/gorunurluk', [AdminHomepageController::class, 'toggleVisibility'])->name('homepage.toggle');
+
+        // Medya Kütüphanesi (Fotoğraf & Video)
+        Route::get('/medya', [AdminMediaController::class, 'index'])->name('media.index');
+        Route::post('/medya', [AdminMediaController::class, 'store'])->name('media.store');
+        Route::put('/medya/{mediaAsset}', [AdminMediaController::class, 'update'])->name('media.update');
+        Route::delete('/medya/{mediaAsset}', [AdminMediaController::class, 'destroy'])->name('media.destroy');
+        Route::post('/medya/{id}/geri-al', [AdminMediaController::class, 'restore'])->name('media.restore');
+        Route::delete('/medya/{id}/kalici-sil', [AdminMediaController::class, 'forceDestroy'])->name('media.force-destroy');
+
+        // Sayfalar & SEO Yönetimi
+        Route::get('/sayfalar', [AdminPageController::class, 'index'])->name('pages.index');
+        Route::get('/sayfalar/{sitePage}/duzenle', [AdminPageController::class, 'edit'])->name('pages.edit');
+        Route::put('/sayfalar/{sitePage}', [AdminPageController::class, 'update'])->name('pages.update');
+
+        // Resmi Belgeler & Analiz Raporları (İşletme Kayıt + Migrasyon Testi)
+        Route::resource('belgeler', AdminDocumentController::class)
+            ->parameters(['belgeler' => 'document'])
+            ->names('documents')
+            ->except(['show']);
+        Route::post('/belgeler/{id}/geri-al', [AdminDocumentController::class, 'restore'])->name('documents.restore');
 
         Route::get('/ayarlar', [AdminSettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/ayarlar', [AdminSettingsController::class, 'update'])->name('settings.update');

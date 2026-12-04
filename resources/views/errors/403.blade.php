@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('title', '403 Yetkisiz Erişim')
+@section('code', '403')
+@section('heading', 'Bu alana erişim yetkiniz yok')
+@section('message', 'Görüntülemeye çalıştığınız sayfa yalnızca yetkili yöneticiler içindir.')

@@ -1139,6 +1139,10 @@ img {
         grid-row: span 1;
     }
 
+    .dk-footer {
+        padding-bottom: 88px;
+    }
+
     .dk-footer-grid {
         grid-template-columns: 1fr;
         gap: 32px;

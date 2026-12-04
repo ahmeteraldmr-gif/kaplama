@@ -1,91 +1,253 @@
 /* ==========================================================================
-   DAS KAPLAMA — Premium Animasyon, Scroll & Sayfa Geçiş Sistemi
-   Yalnızca GPU hızlandırmalı özellikler (transform, opacity, clip-path).
-   Mevcut tasarım ve yerleşimi kesinlikle değiştirmez.
+   DAS KAPLAMA — Referans Hareket & Etkileşim Sistemi
+   bilgetek.com/daskaplama referansındaki gerçek zamanlamalar ve ivme eğrileri,
+   DAS KAPLAMA'nın Kurumsal Mavi & Beyaz kimliğiyle birleştirilmiştir.
    ========================================================================== */
 
-@view-transition {
-    navigation: auto;
-}
-
 :root {
-    --dk-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --dk-ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    --dk-dur-fast: 240ms;
-    --dk-dur-base: 640ms;
-    --dk-dur-slow: 840ms;
+    --dk-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dk-ease-coat: cubic-bezier(0.45, 0.05, 0.25, 1);
+    --dk-dur-reveal: 0.9s;
+    --dk-dur-line: 1s;
+    --dk-dur-divider: 0.56s;
+    --dk-dur-fast: 0.25s;
+    --dk-dur-arrow: 0.3s;
+    --dk-dur-bar: 0.4s;
 }
 
-/* Prevent white flash between page navigations */
-html {
-    background-color: #173B63;
+@media (max-width: 760px) {
+    :root {
+        --dk-dur-reveal: 0.6s;
+        --dk-dur-line: 0.7s;
+    }
 }
 
-/* ---------- PAGE TRANSITION CURTAIN ---------- */
-.dk-page-curtain {
-    position: fixed;
+/* --------------------------------------------------------------------------
+   1. Hero Açılış: Kaplama Süpürme Efekti (H1) & Scroll-Coupled Medya Yakınlaşma
+   -------------------------------------------------------------------------- */
+
+.dk-hero-media img {
+    transform: scale(calc(1 + var(--dk-hero-progress, 0) * 0.06));
+    transform-origin: 60% 60%;
+    will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   1B. Arka Plan & Üretim Videoları (Sessiz, Döngüde, Poster Fallback, Mavi Katman)
+   -------------------------------------------------------------------------- */
+
+.dk-hero-video-section {
+    min-height: clamp(620px, 94svh, 920px);
+}
+
+.dk-hero-media {
+    position: absolute;
     inset: 0;
-    z-index: 9999;
-    background-color: #173B63;
+    overflow: hidden;
+    background-color: var(--color-primary);
+}
+
+.dk-hero-poster,
+.dk-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 46%;
+    display: block;
+}
+
+.dk-ambient-video {
     opacity: 0;
+    transition: opacity 1.1s ease;
     pointer-events: none;
-    transition: opacity 210ms var(--dk-ease-soft);
-    will-change: opacity;
 }
 
-body.dk-page-leaving .dk-page-curtain {
+.dk-ambient-video.is-playing {
     opacity: 1;
-    pointer-events: auto;
 }
 
-/* Subtle entrance fade on page load without shifting layout */
-body.dk-page-entering main,
-body.dk-page-entering .dk-footer {
-    animation: dkPageEnter 380ms var(--dk-ease-out) both;
+.dk-hero-video {
+    transform: scale(calc(1 + var(--dk-hero-progress, 0) * 0.06));
+    transform-origin: 60% 60%;
+    will-change: transform, opacity;
 }
 
-@keyframes dkPageEnter {
-    from {
-        opacity: 0.01;
+.dk-hero-video-scrim {
+    background: linear-gradient(
+        105deg,
+        rgba(17, 44, 76, 0.88) 0%,
+        rgba(23, 59, 99, 0.72) 52%,
+        rgba(40, 97, 143, 0.44) 100%
+    );
+}
+
+.dk-hero-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.dk-hero-logo-plate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    padding: 6px 12px;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(10, 26, 46, 0.34);
+}
+
+.dk-hero-logo-img {
+    height: 36px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.dk-hero-brand-tag {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #B8D6EE;
+}
+
+/* İkinci Video Sahnesi (Üretim Hattı) */
+.dk-video-stage {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    background: var(--color-primary);
+}
+
+.dk-video-poster,
+.dk-feature-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    display: block;
+}
+
+@media (max-width: 760px) {
+    .dk-hero-video-section {
+        min-height: 88svh;
+        padding: 124px 0 64px;
     }
-    to {
-        opacity: 1;
+
+    .dk-hero-poster,
+    .dk-hero-video {
+        object-position: center 42%;
+    }
+
+    .dk-hero-logo-img {
+        height: 30px;
+    }
+
+    .dk-video-stage {
+        aspect-ratio: 4 / 5;
     }
 }
 
-/* ---------- HERO / PAGE OPENING STAGGER ---------- */
-html.dk-motion-ready .dk-hero-enter {
+/* H1 kaplama süpürme (paint/coating sweep) animasyonu — Koyu mavi zemin üzerinde */
+@keyframes dkCoatSweep {
+    0% {
+        background-position: 100% 0;
+    }
+    100% {
+        background-position: 0 0;
+    }
+}
+
+html.dk-motion-ready .dk-hero .dk-hero-title.dk-coat-ready {
+    background-image: linear-gradient(
+        90deg,
+        #FFFFFF 0%,
+        #FFFFFF 48%,
+        rgba(156, 200, 236, 0.42) 54%,
+        rgba(156, 200, 236, 0.42) 100%
+    );
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: dkCoatSweep 1.35s var(--dk-ease-coat) 0.22s both;
+}
+
+/* Alt sayfalar H1 temiz satır maskeli açılış (descender kırpılması olmadan) */
+html.dk-motion-ready .pg-title.dk-hero-enter,
+html.dk-motion-ready .tech-hero-title.dk-hero-enter,
+html.dk-motion-ready .cat-hero-title.dk-hero-enter {
     opacity: 0;
     transform: translate3d(0, 22px, 0);
     transition:
-        opacity var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 0ms),
-        transform var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 0ms);
-    will-change: opacity, transform;
+        opacity var(--dk-dur-reveal) var(--dk-ease) var(--dk-delay, 60ms),
+        transform var(--dk-dur-reveal) var(--dk-ease) var(--dk-delay, 60ms);
+}
+
+html.dk-motion-ready .pg-title.dk-hero-enter.is-in,
+html.dk-motion-ready .tech-hero-title.dk-hero-enter.is-in,
+html.dk-motion-ready .cat-hero-title.dk-hero-enter.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+/* Hero alt metin, slogan ve butonların kademeli fade-up girişi */
+html.dk-motion-ready .dk-hero-enter {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+        opacity var(--dk-dur-reveal) var(--dk-ease) var(--dk-delay, 0ms),
+        transform var(--dk-dur-reveal) var(--dk-ease) var(--dk-delay, 0ms);
 }
 
 html.dk-motion-ready .dk-hero-enter.is-in {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
-    will-change: auto;
+    transform: none;
 }
 
-/* Masked upward reveal specifically for page H1 headings */
-html.dk-motion-ready h1.dk-hero-enter {
-    clip-path: inset(-0.15em -0.05em 100% -0.05em);
-    transform: translate3d(0, 22px, 0);
+/* --------------------------------------------------------------------------
+   2. Scroll Reveal: Fade-Up Bloklar (.dk-reveal), Satır Maskesi & Ayırıcı Çizgi
+   -------------------------------------------------------------------------- */
+
+html.dk-motion-ready .dk-reveal {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
     transition:
-        clip-path 560ms var(--dk-ease-out) var(--dk-delay, 40ms),
-        opacity 420ms var(--dk-ease-out) var(--dk-delay, 40ms),
-        transform 560ms var(--dk-ease-out) var(--dk-delay, 40ms);
+        opacity var(--dk-dur-reveal) var(--dk-ease) var(--dk-delay, 0ms),
+        transform var(--dk-dur-reveal) var(--dk-ease) var(--dk-delay, 0ms);
 }
 
-html.dk-motion-ready h1.dk-hero-enter.is-in {
-    clip-path: inset(-0.2em -0.1em -0.35em -0.1em);
+html.dk-motion-ready .dk-reveal.is-in {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
 }
 
-/* Hairline section divider draw */
+/* Bölüm H2 Başlıkları: Satır Maskeli Yukarı Giriş */
+html.dk-motion-ready .dk-line-mask {
+    display: block;
+    overflow: hidden;
+    overflow-clip-margin: 0.18em;
+    padding-bottom: 0.08em;
+}
+
+html.dk-motion-ready .dk-line-mask-inner {
+    display: inline-block;
+    transform: translate3d(0, 108%, 0);
+    transition: transform var(--dk-dur-line) var(--dk-ease) var(--dk-delay, 0ms);
+}
+
+html.dk-motion-ready .dk-line-mask.is-in .dk-line-mask-inner {
+    transform: none;
+}
+
+/* Yatay Ayırıcı Çizgi Süpürmesi (0.56s) */
 .dk-section-header,
 .cat-group-head,
 .tech-header-row {
@@ -99,10 +261,11 @@ html.dk-motion-ready .dk-hairline::after {
     right: 0;
     bottom: -1px;
     height: 1px;
-    background: linear-gradient(90deg, var(--color-accent) 0%, rgba(111, 159, 197, 0.35) 45%, transparent 100%);
+    background: currentColor;
+    opacity: 0.18;
+    transform-origin: 0 50%;
     transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 620ms var(--dk-ease-out) 120ms;
+    transition: transform var(--dk-dur-divider) var(--dk-ease) var(--dk-delay, 0ms);
     pointer-events: none;
 }
 
@@ -110,128 +273,511 @@ html.dk-motion-ready .dk-hairline.is-in::after {
     transform: scaleX(1);
 }
 
-/* Cinematic mask reveal for large hero / showcase visuals */
-html.dk-motion-ready .dk-mask-reveal {
-    clip-path: inset(0 0 14% 0);
-    opacity: 0.25;
-    transform: scale(1.035);
-    transition:
-        clip-path var(--dk-dur-slow) var(--dk-ease-out) var(--dk-delay, 60ms),
-        opacity var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 60ms),
-        transform var(--dk-dur-slow) var(--dk-ease-out) var(--dk-delay, 60ms);
-    will-change: clip-path, opacity, transform;
+/* --------------------------------------------------------------------------
+   3. Navbar, Buton, Kart, Satır ve Galeri Etkileşimleri (Referans Davranışı)
+   -------------------------------------------------------------------------- */
+
+.dk-header {
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
 }
 
-html.dk-motion-ready .dk-mask-reveal.is-in {
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
-    transform: scale(1);
-    will-change: auto;
+.dk-nav-link::after {
+    transform-origin: 0 50%;
+    transition: transform 0.35s var(--dk-ease);
 }
 
-/* ---------- SCROLL REVEAL (IntersectionObserver) ---------- */
-html.dk-motion-ready [data-dk-motion="fade-up"] {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0);
-    transition:
-        opacity var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 0ms),
-        transform var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 0ms);
-    will-change: opacity, transform;
-}
-
-html.dk-motion-ready [data-dk-motion="fade-up"].is-in {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-    will-change: auto;
-}
-
-html.dk-motion-ready [data-dk-motion="zoom-in"] {
-    opacity: 0;
-    transform: scale(0.965) translate3d(0, 12px, 0);
-    transition:
-        opacity var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 0ms),
-        transform var(--dk-dur-base) var(--dk-ease-out) var(--dk-delay, 0ms);
-    will-change: opacity, transform;
-}
-
-html.dk-motion-ready [data-dk-motion="zoom-in"].is-in {
-    opacity: 1;
-    transform: scale(1) translate3d(0, 0, 0);
-    will-change: auto;
-}
-
-/* Subtle parallax layer */
-[data-dk-parallax] {
-    will-change: transform;
-}
-
-/* ---------- REFINED MICRO-INTERACTIONS ---------- */
+/* Buton renk geçişi (0.25s) ve ok kayması (+4px, 0.3s) */
 .btn,
 .cat-btn-primary,
 .cat-btn-outline,
-.cat-inspect-btn,
-.pg-filter-btn,
-.cat-inline-tab {
+.cat-inspect-btn {
     transition:
-        transform var(--dk-dur-fast) var(--dk-ease-out),
         background-color var(--dk-dur-fast) ease,
         border-color var(--dk-dur-fast) ease,
-        color var(--dk-dur-fast) ease,
-        box-shadow var(--dk-dur-fast) var(--dk-ease-out);
+        color var(--dk-dur-fast) ease;
 }
 
-.btn-accent:hover,
-.cat-btn-primary:hover {
-    box-shadow: 0 10px 24px rgba(40, 97, 143, 0.28);
-}
-
-.btn:active,
-.cat-btn-primary:active,
-.cat-btn-outline:active,
-.cat-inspect-btn:active {
-    transform: translate3d(0, 0, 0) scale(0.98);
-}
-
-/* Arrow icon hover nudge */
-.btn span[aria-hidden="true"],
-.cat-btn-primary span[aria-hidden="true"],
-.cat-btn-outline span[aria-hidden="true"],
-.cat-inspect-btn span[aria-hidden="true"],
-.dk-coating-link span[aria-hidden="true"] {
+.btn > span[aria-hidden='true'],
+.dk-coating-link > span[aria-hidden='true'],
+.tech-next-link > span[aria-hidden='true'],
+.cat-inspect-btn > span[aria-hidden='true'] {
     display: inline-block;
-    transition: transform 280ms var(--dk-ease-out);
+    transition: transform var(--dk-dur-arrow) var(--dk-ease);
 }
 
-.btn:hover span[aria-hidden="true"],
-.cat-btn-primary:hover span[aria-hidden="true"],
-.cat-btn-outline:hover span[aria-hidden="true"],
-.cat-inspect-btn:hover span[aria-hidden="true"],
-.dk-coating-link:hover span[aria-hidden="true"] {
-    transform: translate3d(4px, 0, 0);
+/* Satır içi ok bağlantıları: soldan sağa 1px alt çizgi + 4px ok hareketi */
+.dk-coating-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    padding-bottom: 2px;
+    transition: background-size 0.35s var(--dk-ease), color 0.25s ease;
 }
 
-/* Mobile Quick-Action Contact Bar */
+/* Dokunmatik ekranlarda takılı hover olmaması için yalnızca işaretçi cihazlara özel hover */
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover > span[aria-hidden='true'],
+    .dk-coating-link:hover > span[aria-hidden='true'],
+    .tech-next-link:hover > span[aria-hidden='true'],
+    .cat-inspect-btn:hover > span[aria-hidden='true'] {
+        transform: translateX(4px);
+    }
+
+    .dk-coating-link:hover {
+        background-size: 100% 1px;
+    }
+
+    .dk-split-media:hover .dk-split-frame img,
+    .dk-split-compact:hover .dk-split-compact-media img,
+    .cat-card:hover .cat-card-media img {
+        transform: scale(1.035);
+    }
+
+    .dk-gallery-item:hover img,
+    .pg-photo-card:hover img {
+        transform: scale(1.03);
+    }
+}
+
+.dk-split-frame img,
+.dk-split-compact-media img,
+.cat-card-media img {
+    transition: transform 0.7s var(--dk-ease);
+}
+
+.dk-gallery-item img,
+.pg-photo-card img {
+    transition: transform 0.6s var(--dk-ease);
+}
+
+/* --------------------------------------------------------------------------
+   4. Ana Sayfa İki Sütunlu Editoryal Kaplamalar & Filtre Bölümü (.dk-coatings-dir)
+   -------------------------------------------------------------------------- */
+
+.dk-coatings-dir {
+    background-color: var(--color-light);
+    color: var(--color-text-dark);
+    border-top: 1px solid var(--color-border-light);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.dk-dir-top {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 84px);
+    align-items: end;
+    margin-bottom: clamp(44px, 5vw, 68px);
+}
+
+.dk-dir-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.65rem, 5vw, 4.25rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--color-primary);
+    margin: 0;
+}
+
+.dk-dir-intro {
+    max-width: 54ch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.dk-dir-intro p {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--color-text-body);
+}
+
+.dk-dir-compare-link {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.dk-dir-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    gap: clamp(36px, 5vw, 84px);
+    align-items: start;
+}
+
+/* Sol Kolon: Sticky Editoryal Filtre Rayı (Kartsız, Gölgesiz, Sade) */
+.dk-dir-sidebar {
+    position: sticky;
+    top: 108px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.dk-dir-control-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.dk-dir-label {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: 10px;
+}
+
+.dk-dir-temp-readout {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--color-primary);
+    margin-bottom: 18px;
+}
+
+.dk-dir-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--color-accent) var(--fill, 0%),
+        rgba(23, 59, 99, 0.18) var(--fill, 0%)
+    );
+    outline: none;
+    cursor: pointer;
+    border-radius: 0;
+}
+
+.dk-dir-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--color-primary);
+    border: 2px solid var(--color-white);
+    outline: 1px solid var(--color-primary);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: transform 0.2s var(--dk-ease), background-color 0.2s ease;
+}
+
+.dk-dir-slider::-webkit-slider-thumb:hover {
+    background: var(--color-accent);
+    transform: scale(1.1);
+}
+
+.dk-dir-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: var(--color-primary);
+    border: 2px solid var(--color-white);
+    outline: 1px solid var(--color-primary);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.dk-dir-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.dk-dir-props {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dk-dir-prop-btn {
+    padding: 9px 14px;
+    border: 1px solid rgba(23, 59, 99, 0.22);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--color-text-body);
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dk-dir-prop-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-primary);
+    background: var(--color-ice);
+}
+
+.dk-dir-prop-btn[aria-pressed='true'] {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.dk-dir-footer {
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border-light);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.dk-dir-status {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.5;
+}
+
+.dk-dir-cta {
+    width: auto;
+    min-width: 240px;
+    justify-content: space-between;
+    border-radius: 2px;
+}
+
+.dk-dir-reset {
+    background: transparent;
+    border: none;
+    padding: 2px 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.dk-dir-reset:hover {
+    color: var(--color-primary);
+}
+
+/* Sağ Kolon: İnce Ayraçlı Tipografik Kaplama Dizini */
+.dk-dir-list-wrap {
+    min-width: 0;
+}
+
+.dk-dir-empty {
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    background: var(--color-ice);
+    border-left: 4px solid var(--color-accent);
+    color: var(--color-text-body);
+}
+
+.dk-dir-empty strong {
+    display: block;
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    margin-bottom: 4px;
+}
+
+.dk-dir-empty p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.dk-dir-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.dk-dir-item {
+    position: relative;
+    border-bottom: 1px solid var(--color-border-light);
+    transition: opacity 0.35s var(--dk-ease);
+}
+
+.dk-dir-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--color-accent);
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: transform 0.4s var(--dk-ease);
+    pointer-events: none;
+}
+
+.dk-dir-item.is-match::before {
+    transform: scaleY(1);
+}
+
+.dk-dir-item.is-dimmed {
+    opacity: 0.28;
+}
+
+.dk-dir-item.is-uncertain {
+    opacity: 0.58;
+}
+
+.dk-dir-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 165px) minmax(0, 1fr) minmax(96px, auto) 24px;
+    gap: 16px 28px;
+    align-items: center;
+    padding: 26px 18px 26px 20px;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.25s ease;
+}
+
+.dk-dir-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.3vw, 2.15rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: var(--color-primary);
+}
+
+.dk-dir-desc-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.dk-dir-chem {
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.dk-dir-summary {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+}
+
+.dk-dir-temp-col {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.dk-dir-temp-num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-primary);
+}
+
+.dk-dir-temp-ask {
+    display: inline-block;
+    font-size: 0.76rem;
+    line-height: 1.3;
+    color: var(--color-text-muted);
+    text-align: right;
+}
+
+.dk-dir-arrow {
+    font-size: 1.15rem;
+    color: var(--color-accent);
+    justify-self: end;
+    transition: transform var(--dk-dur-arrow) var(--dk-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dk-dir-row:hover {
+        background-color: rgba(40, 97, 143, 0.065);
+    }
+
+    .dk-dir-row:hover .dk-dir-arrow {
+        transform: translateX(4px);
+    }
+}
+
+@media (max-width: 1080px) {
+    .dk-dir-top,
+    .dk-dir-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .dk-dir-sidebar {
+        position: static;
+    }
+
+    .dk-dir-cta {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .dk-dir-row {
+        grid-template-columns: 1fr auto;
+        gap: 8px 16px;
+        padding: 20px 10px 20px 14px;
+    }
+
+    .dk-dir-name {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .dk-dir-temp-col {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .dk-dir-desc-col {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .dk-dir-arrow {
+        display: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   5. Mobil Alt Hızlı Aksiyon Çubuğu (<= 760px, 0.4s slide-up)
+   -------------------------------------------------------------------------- */
+
 .dk-mobile-quickbar {
     display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 760px) {
     .dk-mobile-quickbar {
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
-        z-index: 70;
+        z-index: 90;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
         padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
         background: rgba(23, 59, 99, 0.97);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        border-top: 1px solid var(--color-border-dark);
+        box-shadow: 0 -10px 28px rgba(15, 36, 62, 0.28);
         transform: translate3d(0, 110%, 0);
-        transition: transform 360ms var(--dk-ease-out);
+        transition: transform var(--dk-dur-bar) var(--dk-ease);
     }
 
     .dk-mobile-quickbar.is-visible {
@@ -239,139 +785,37 @@ html.dk-motion-ready [data-dk-motion="zoom-in"].is-in {
     }
 
     .dk-qb-item {
-        text-align: center;
-        padding: 10px 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 10px;
         border-radius: var(--radius-sm);
         border: 1px solid rgba(255, 255, 255, 0.18);
-        color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--color-white);
         font-family: var(--font-display);
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         font-weight: 600;
-        text-decoration: none;
-        background: rgba(255, 255, 255, 0.05);
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .dk-qb-accent {
+    .dk-qb-item.dk-qb-accent {
         background: var(--color-accent);
-        border-color: var(--color-accent);
-        color: #ffffff;
+        border-color: rgba(111, 159, 197, 0.55);
+    }
+
+    .dk-footer {
+        padding-bottom: 92px;
     }
 }
 
-/* Smooth animated underline on legacy navbar too */
-.nav-link {
-    position: relative;
-}
+/* --------------------------------------------------------------------------
+   6. Reduced Motion (Erişilebilirlik) — Tüm hareketleri anlık sıfırlar
+   -------------------------------------------------------------------------- */
 
-.nav-link::after {
-    content: '';
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 4px;
-    height: 2px;
-    background-color: var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 260ms var(--dk-ease-out);
-}
-
-.nav-link:hover::after,
-.nav-link.is-active::after {
-    transform: scaleX(1);
-}
-
-/* Card elevation & media zoom smoothness */
-.dk-coating-card,
-.pg-card,
-.pg-card-dark,
-.pg-photo-card,
-.tech-block {
-    transition:
-        transform 320ms var(--dk-ease-out),
-        border-color 280ms ease,
-        box-shadow 320ms var(--dk-ease-out);
-}
-
-.pg-photo-card:hover {
-    transform: translate3d(0, -4px, 0);
-    box-shadow: 0 16px 32px rgba(23, 59, 99, 0.18);
-}
-
-/* Smooth mobile hamburger menu reveal */
-.dk-mobile-menu {
-    display: block;
-    visibility: hidden;
-    opacity: 0;
-    max-height: 0;
-    overflow: hidden;
-    padding-top: 0;
-    padding-bottom: 0;
-    border-top-color: transparent;
-    transform: translate3d(0, -8px, 0);
-    pointer-events: none;
-    transition:
-        opacity 240ms var(--dk-ease-out),
-        transform 260ms var(--dk-ease-out),
-        max-height 300ms var(--dk-ease-out),
-        padding 240ms var(--dk-ease-out),
-        visibility 0ms linear 260ms;
-}
-
-.dk-mobile-menu.is-open {
-    visibility: visible;
-    opacity: 1;
-    max-height: 540px;
-    padding-top: 20px;
-    padding-bottom: 28px;
-    border-top-color: var(--color-border-dark);
-    transform: translate3d(0, 0, 0);
-    pointer-events: auto;
-    transition:
-        opacity 260ms var(--dk-ease-out),
-        transform 280ms var(--dk-ease-out),
-        max-height 340ms var(--dk-ease-out),
-        padding 240ms var(--dk-ease-out),
-        visibility 0ms linear 0ms;
-}
-
-/* Smooth modal / lightbox zoom-in entrance */
-.dk-modal.is-open .dk-modal-dialog,
-.lightbox.is-open .lightbox-inner,
-.cat-lightbox:not([hidden]) .cat-lightbox-stage img {
-    animation: dkModalZoom 260ms var(--dk-ease-out) both;
-}
-
-@keyframes dkModalZoom {
-    from {
-        opacity: 0;
-        transform: scale(0.95) translate3d(0, 10px, 0);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) translate3d(0, 0, 0);
-    }
-}
-
-/* ---------- MOBILE OPTIMIZATION ---------- */
-@media (max-width: 768px) {
-    :root {
-        --dk-dur-base: 380ms;
-        --dk-dur-slow: 480ms;
-    }
-
-    html.dk-motion-ready .dk-hero-enter,
-    html.dk-motion-ready [data-dk-motion="fade-up"] {
-        transform: translate3d(0, 12px, 0);
-    }
-
-    .dk-mobile-menu.is-open {
-        padding-top: 16px;
-        padding-bottom: 24px;
-    }
-}
-
-/* ---------- ACCESSIBILITY: REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -382,15 +826,25 @@ html.dk-motion-ready [data-dk-motion="zoom-in"].is-in {
         scroll-behavior: auto !important;
     }
 
-    .dk-page-curtain {
-        display: none !important;
+    html.dk-motion-ready .dk-hero .dk-hero-title.dk-coat-ready {
+        background-image: none;
+        color: var(--color-white);
+        -webkit-background-clip: border-box;
+        background-clip: border-box;
     }
 
+    html.dk-motion-ready .dk-reveal,
     html.dk-motion-ready .dk-hero-enter,
-    html.dk-motion-ready .dk-mask-reveal,
-    html.dk-motion-ready [data-dk-motion] {
+    html.dk-motion-ready .dk-line-mask-inner {
         opacity: 1 !important;
         transform: none !important;
-        clip-path: none !important;
+    }
+
+    html.dk-motion-ready .dk-hairline::after {
+        transform: scaleX(1) !important;
+    }
+
+    .dk-hero-media img {
+        transform: none !important;
     }
 }

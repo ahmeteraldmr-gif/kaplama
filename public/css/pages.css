@@ -332,3 +332,288 @@
         padding: 16px;
     }
 }
+
+
+/* Resmi Belge & Laboratuvar Raporu Görsel Sunum Alanları */
+.dk-doc-split {
+    align-items: start;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+    gap: 44px;
+}
+
+.dk-doc-split.is-reversed {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
+}
+
+.dk-doc-frame {
+    position: relative;
+    background: var(--color-white);
+    border: 1px solid rgba(23, 59, 99, 0.16);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    box-shadow: 0 22px 48px -24px rgba(23, 59, 99, 0.24);
+    cursor: zoom-in;
+    overflow: hidden;
+    transition: transform 0.35s var(--dk-ease, ease), border-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+.dk-doc-frame:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 28px 56px -24px rgba(23, 59, 99, 0.32);
+    transform: translateY(-3px);
+}
+
+.dk-doc-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 3px;
+    border: 1px solid rgba(23, 59, 99, 0.08);
+    image-rendering: -webkit-optimize-contrast;
+    filter: contrast(1.04);
+}
+
+/* HD Yakınlaştırılabilir Belge Lightbox Modal */
+.dk-doc-modal-dialog {
+    width: min(1180px, 95vw);
+    max-width: 1180px;
+    height: 92vh;
+    display: flex;
+    flex-direction: column;
+    background: #0F1D2E;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 0;
+}
+
+.dk-doc-modal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 18px;
+    background: #173B63;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    flex-shrink: 0;
+}
+
+.dk-doc-modal-title {
+    color: #FFFFFF;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dk-doc-modal-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.dk-doc-zoom-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.dk-doc-zoom-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.dk-doc-zoom-level {
+    min-width: 58px;
+    font-size: 0.8rem;
+}
+
+.dk-doc-zoom-close {
+    margin-left: 6px;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.dk-doc-modal-viewport {
+    flex: 1;
+    overflow: auto;
+    padding: 20px;
+    background: #0F1D2E;
+    text-align: center;
+}
+
+.dk-doc-modal-img {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    display: inline-block;
+    background: #FFFFFF;
+    border-radius: 4px;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+    cursor: zoom-in;
+    transition: width 0.2s ease;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.dk-doc-modal-img.is-zoomed {
+    cursor: zoom-out;
+}
+
+@media (max-width: 960px) {
+    .dk-doc-split,
+    .dk-doc-split.is-reversed {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dk-doc-zoom-pill {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    background: rgba(23, 59, 99, 0.92);
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    pointer-events: none;
+}
+
+.dk-doc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.dk-doc-tab {
+    padding: 8px 14px;
+    border: 1px solid rgba(23, 59, 99, 0.22);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    color: var(--color-text-body);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dk-doc-tab:hover {
+    border-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+.dk-doc-tab.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.dk-doc-facts {
+    margin: 6px 0;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.dk-doc-fact-row {
+    display: grid;
+    grid-template-columns: minmax(135px, 180px) minmax(0, 1fr);
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--color-border-light);
+    font-size: 0.92rem;
+}
+
+.dk-doc-fact-row dt {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.dk-doc-fact-row dd {
+    margin: 0;
+    color: var(--color-text-body);
+}
+
+.dk-doc-results {
+    background: var(--color-white);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.dk-doc-results-head {
+    padding: 11px 16px;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.dk-doc-result-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.dk-doc-result-row:last-child {
+    border-bottom: 0;
+}
+
+.dk-doc-result-test {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--color-primary);
+}
+
+.dk-doc-result-val {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+.dk-doc-badge-pass {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--color-ice);
+    border: 1px solid rgba(40, 97, 143, 0.28);
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .dk-doc-fact-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .dk-doc-result-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

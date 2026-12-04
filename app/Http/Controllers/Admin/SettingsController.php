@@ -39,9 +39,13 @@ class SettingsController extends Controller
             'site_tagline' => ['nullable', 'string', 'max:180'],
             'site_description' => ['nullable', 'string', 'max:1000'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:4096'],
+            'favicon' => ['nullable', 'image', 'mimes:png,webp,jpeg', 'max:1024'],
             'hero_image' => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:6144'],
             'remove_logo' => ['nullable', 'boolean'],
+            'remove_favicon' => ['nullable', 'boolean'],
             'remove_hero_image' => ['nullable', 'boolean'],
+            'footer_text' => ['nullable', 'string', 'max:255'],
+            'animations_enabled' => ['nullable', 'boolean'],
 
             'hero_eyebrow' => ['nullable', 'string', 'max:120'],
             'hero_title' => ['required', 'string', 'max:220'],
@@ -132,10 +136,30 @@ class SettingsController extends Controller
             $validated['why_us_items'] = $whyItems;
         }
 
+        if ($request->boolean('remove_favicon')) {
+            $this->imageUploader->delete($settings->favicon_path);
+            $validated['favicon_path'] = null;
+        }
+        if ($request->hasFile('favicon')) {
+            $validated['favicon_path'] = $this->imageUploader->upload(
+                $request->file('favicon'),
+                'branding',
+                256,
+                92,
+                $settings->favicon_path
+            );
+        }
+
+        if ($request->has('animations_enabled')) {
+            $validated['animations_enabled'] = $request->boolean('animations_enabled');
+        }
+
         unset(
             $validated['logo'],
+            $validated['favicon'],
             $validated['hero_image'],
             $validated['remove_logo'],
+            $validated['remove_favicon'],
             $validated['remove_hero_image'],
             $validated['why_us_titles'],
             $validated['why_us_descriptions']
