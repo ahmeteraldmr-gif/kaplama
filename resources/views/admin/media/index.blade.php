@@ -67,7 +67,7 @@
         @if ($assets->isEmpty())
             <p class="adm-muted">Bu filtrede gösterilecek medya kaydı bulunmuyor.</p>
         @else
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px;">
                 @foreach ($assets as $asset)
                     @php $usages = $usageMap[$asset->file_path] ?? []; @endphp
                     <div style="border: 1px solid var(--adm-border); border-radius: 8px; overflow: hidden; background: #fff; display: flex; flex-direction: column;">

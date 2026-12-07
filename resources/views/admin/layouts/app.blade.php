@@ -25,6 +25,7 @@
                 <a href="{{ route('admin.homepage.index') }}" class="adm-nav-link {{ request()->routeIs('admin.homepage.*') ? 'is-active' : '' }}">Ana Sayfa &amp; Videolar</a>
                 <a href="{{ route('admin.media.index') }}" class="adm-nav-link {{ request()->routeIs('admin.media.*') ? 'is-active' : '' }}">Medya Kütüphanesi</a>
                 <a href="{{ route('admin.pages.index') }}" class="adm-nav-link {{ request()->routeIs('admin.pages.*') ? 'is-active' : '' }}">Sayfalar &amp; SEO</a>
+                <a href="{{ route('admin.about.edit') }}" class="adm-nav-link {{ request()->routeIs('admin.about.*') ? 'is-active' : '' }}">Hakkımızda (Kurumsal Kimlik)</a>
                 <a href="{{ route('admin.documents.index') }}" class="adm-nav-link {{ request()->routeIs('admin.documents.*') ? 'is-active' : '' }}">Belgeler &amp; Analiz Raporları</a>
                 <a href="{{ route('admin.coatings.index') }}" class="adm-nav-link {{ request()->routeIs('admin.coatings.*') ? 'is-active' : '' }}">Kaplama Çeşitleri</a>
                 <a href="{{ route('admin.sectors.index') }}" class="adm-nav-link {{ request()->routeIs('admin.sectors.*') ? 'is-active' : '' }}">Sektörler</a>

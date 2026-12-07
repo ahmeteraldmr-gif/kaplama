@@ -167,6 +167,21 @@ class SettingsController extends Controller
 
         $settings->update($validated);
 
+        $aboutSection = \App\Models\CorporateSection::query()->where('key', 'about')->first();
+        if ($aboutSection !== null) {
+            $defaults = SiteSetting::defaultAttributes();
+            $aboutSync = [];
+            if (filled($validated['about_title'] ?? null) && $validated['about_title'] !== $defaults['about_title']) {
+                $aboutSync['title'] = $validated['about_title'];
+            }
+            if (filled($validated['about_content'] ?? null) && $validated['about_content'] !== $defaults['about_content']) {
+                $aboutSync['content'] = $validated['about_content'];
+            }
+            if ($aboutSync !== []) {
+                $aboutSection->update($aboutSync);
+            }
+        }
+
         return redirect()
             ->route('admin.settings.edit')
             ->with('success', 'Site ayarları ve içerikler başarıyla güncellendi.');

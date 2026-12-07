@@ -70,7 +70,7 @@
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px;">
                     <figure style="margin: 0;">
                         <div class="dk-split-frame" style="aspect-ratio: 4 / 3; background: var(--color-primary);">
                             <video

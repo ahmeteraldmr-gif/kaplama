@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AboutController as AdminAboutController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\CatalogController as AdminCatalogController;
 use App\Http\Controllers\Admin\CoatingController as AdminCoatingController;
@@ -103,6 +104,15 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('/sayfalar', [AdminPageController::class, 'index'])->name('pages.index');
         Route::get('/sayfalar/{sitePage}/duzenle', [AdminPageController::class, 'edit'])->name('pages.edit');
         Route::put('/sayfalar/{sitePage}', [AdminPageController::class, 'update'])->name('pages.update');
+
+        // Hakkımızda — Bağımsız Kurumsal Kimlik Bölümleri (Hakkımızda, Misyon, Vizyon, Değerler, Çalışma Anlayışı, Belgeler)
+        Route::get('/hakkimizda', [AdminAboutController::class, 'edit'])->name('about.edit');
+        Route::put('/hakkimizda/misyon', [AdminAboutController::class, 'updateMission'])->name('about.mission.update');
+        Route::put('/hakkimizda/vizyon', [AdminAboutController::class, 'updateVision'])->name('about.vision.update');
+        Route::post('/hakkimizda/bolum', [AdminAboutController::class, 'storeSection'])->name('about.section.store');
+        Route::put('/hakkimizda/bolum/{section}', [AdminAboutController::class, 'updateSection'])->name('about.section.update');
+        Route::patch('/hakkimizda/bolum/{section}/gorunurluk', [AdminAboutController::class, 'toggleSection'])->name('about.section.toggle');
+        Route::delete('/hakkimizda/bolum/{section}', [AdminAboutController::class, 'destroySection'])->name('about.section.destroy');
 
         // Resmi Belgeler & Analiz Raporları (İşletme Kayıt + Migrasyon Testi)
         Route::resource('belgeler', AdminDocumentController::class)

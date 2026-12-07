@@ -138,13 +138,14 @@
 }
 
 .tech-jump-link.is-active {
-    background-color: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-white);
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #173b63;
+    font-weight: 700;
 }
 
 .tech-jump-link.is-active .tech-jump-num {
-    color: rgba(255, 255, 255, 0.9);
+    color: #28618f;
 }
 
 /* Individual Coating Detail Sections */

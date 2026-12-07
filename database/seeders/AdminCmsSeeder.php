@@ -181,5 +181,8 @@ class AdminCmsSeeder extends Seeder
                 array_merge($m, ['file_size' => $size, 'sort_order' => $idx + 1])
             );
         }
+
+        // 5. Seed Independent Corporate Identity Sections (/hakkimizda)
+        (new CorporateSectionsSeeder())->run();
     }
 }

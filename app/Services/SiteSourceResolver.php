@@ -230,6 +230,45 @@ class SiteSourceResolver
             $source['home']['about']['paragraphs'] = array_values(array_filter(array_map('trim', $paragraphs)));
         }
 
+        // Independent Mission & Vision blocks for /hakkimizda
+        $missionRaw = filled($settings->mission_content ?? null)
+            ? (string) $settings->mission_content
+            : (string) ($defaults['mission_content'] ?? '');
+        $missionImageRaw = $settings->mission_image_path !== null
+            ? $settings->mission_image_path
+            : ($defaults['mission_image_path'] ?? null);
+
+        $source['about_mission'] = [
+            'title' => filled($settings->mission_title ?? null)
+                ? (string) $settings->mission_title
+                : (string) ($defaults['mission_title'] ?? 'Misyonumuz'),
+            'paragraphs' => array_values(array_filter(array_map(
+                'trim',
+                preg_split('/\r\n\r\n|\n\n/', trim($missionRaw)) ?: []
+            ))),
+            'image' => filled($missionImageRaw) ? self::assetRelativePath((string) $missionImageRaw) : null,
+            'is_visible' => $settings->mission_visible !== null ? (bool) $settings->mission_visible : true,
+        ];
+
+        $visionRaw = filled($settings->vision_content ?? null)
+            ? (string) $settings->vision_content
+            : (string) ($defaults['vision_content'] ?? '');
+        $visionImageRaw = $settings->vision_image_path !== null
+            ? $settings->vision_image_path
+            : ($defaults['vision_image_path'] ?? null);
+
+        $source['about_vision'] = [
+            'title' => filled($settings->vision_title ?? null)
+                ? (string) $settings->vision_title
+                : (string) ($defaults['vision_title'] ?? 'Vizyonumuz'),
+            'paragraphs' => array_values(array_filter(array_map(
+                'trim',
+                preg_split('/\r\n\r\n|\n\n/', trim($visionRaw)) ?: []
+            ))),
+            'image' => filled($visionImageRaw) ? self::assetRelativePath((string) $visionImageRaw) : null,
+            'is_visible' => $settings->vision_visible !== null ? (bool) $settings->vision_visible : true,
+        ];
+
         // Sync OfficialDocument table (Admin -> Belgeler & Analiz Raporları) into $source['documents']
         if (\Illuminate\Support\Facades\Schema::hasTable('official_documents')) {
             $officialDocs = \App\Models\OfficialDocument::query()
@@ -294,6 +333,39 @@ class SiteSourceResolver
                         'sort_order' => (int) $s->sort_order,
                     ],
                 ])->all();
+            }
+        }
+
+        // Sync CorporateSection table (Admin -> Hakkımızda Kurumsal Bölümler)
+        if (\Illuminate\Support\Facades\Schema::hasTable('corporate_sections')) {
+            $corpSections = \App\Models\CorporateSection::query()
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get();
+
+            if ($corpSections->isNotEmpty()) {
+                $source['corporate_sections'] = $corpSections->mapWithKeys(function (\App\Models\CorporateSection $sec): array {
+                    $rawContent = (string) ($sec->content ?? '');
+
+                    return [
+                        $sec->key => [
+                            'key' => $sec->key,
+                            'label' => $sec->label,
+                            'eyebrow' => $sec->eyebrow,
+                            'title' => $sec->title,
+                            'subtitle' => $sec->subtitle,
+                            'content' => $sec->content,
+                            'paragraphs' => array_values(array_filter(array_map(
+                                'trim',
+                                preg_split('/\r\n\r\n|\n\n/', trim($rawContent)) ?: []
+                            ))),
+                            'items' => is_array($sec->items) ? $sec->items : [],
+                            'image' => filled($sec->image_path) ? self::assetRelativePath($sec->image_path) : null,
+                            'sort_order' => (int) $sec->sort_order,
+                            'is_visible' => (bool) $sec->is_visible,
+                        ],
+                    ];
+                })->all();
             }
         }
 

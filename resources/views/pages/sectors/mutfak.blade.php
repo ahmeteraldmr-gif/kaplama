@@ -58,7 +58,7 @@
                 </div>
 
                 @if (! empty($mutfakImages))
-                    <div class="pg-photo-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                    <div class="pg-photo-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));">
                         @foreach ($mutfakImages as $idx => $photo)
                             <figure class="pg-photo-card" style="margin: 0;"
                                     data-lightbox-src="{{ asset($photo['src']) }}"
