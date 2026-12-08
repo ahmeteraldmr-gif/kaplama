@@ -26,9 +26,10 @@
         $visionImage = filled($visionImageRaw) ? \App\Services\SiteSourceResolver::assetRelativePath($visionImageRaw) : null;
         $visionVisible = $settings->vision_visible !== null ? (bool) $settings->vision_visible : true;
 
-        $coreOtherKeys = ['about', 'values', 'approach', 'documents'];
+        $coreOtherKeys = ['about', 'values', 'documents'];
         $customKeys = $sections->keys()->reject(fn (string $k): bool => in_array($k, ['about', 'mission', 'vision', 'values', 'approach', 'documents'], true))->values()->all();
         $otherKeys = array_merge($coreOtherKeys, $customKeys);
+        $approachSec = $sections->get('approach');
     @endphp
 
     <div class="adm-card" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
@@ -231,7 +232,120 @@
         </div>
     </div>
 
-    {{-- DİĞER KURUMSAL KİMLİK BÖLÜMLERİ (HAKKIMIZDA, DEĞERLERİMİZ, ÇALIŞMA ANLAYIŞIMIZ, BELGELERİMİZ) --}}
+    {{-- 5. ÇALIŞMA ANLAYIŞIMIZ (4 Aşamalı Süreç Akışı + Aşama Görselleri) --}}
+    @if ($approachSec)
+        @php
+            $approachSteps = collect($approachSec->items ?? [])->values()->all();
+            while (count($approachSteps) < 4) {
+                $idx = count($approachSteps) + 1;
+                $approachSteps[] = [
+                    'number' => sprintf('%02d', $idx),
+                    'title' => '',
+                    'description' => '',
+                    'image' => null,
+                ];
+            }
+        @endphp
+        <div class="adm-card" id="admin-sec-approach" style="margin-top: 24px; border-top: 4px solid #173B63;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+                <div>
+                    <h2 class="adm-card-title" style="margin: 0;">5. Çalışma Anlayışımız — 4 Aşamalı Süreç Akışı</h2>
+                    <p class="adm-help" style="margin: 4px 0 0;">
+                        Bu bölüm hem <strong>Ana Sayfa</strong> hem de <strong>Hakkımızda</strong> sayfasında tek tasarım olarak gösterilir; başlık, açıklama ve 4 aşamanın metinleri ile görselleri buradan yönetilir.
+                    </p>
+                </div>
+                <span class="adm-badge {{ $approachSec->is_visible ? 'adm-badge-success' : 'adm-badge-muted' }}">
+                    {{ $approachSec->is_visible ? 'Yayında' : 'Gizli' }}
+                </span>
+            </div>
+
+            @if (session('success_section_approach'))
+                <div class="adm-alert-success" style="margin-bottom: 16px;">{{ session('success_section_approach') }}</div>
+            @endif
+
+            <form method="POST" action="{{ route('admin.about.section.update', $approachSec) }}" enctype="multipart/form-data">
+                @csrf
+                @method('PUT')
+
+                <div class="adm-grid-3">
+                    <div class="adm-field">
+                        <label class="adm-label">Üst Küçük Başlık</label>
+                        <input name="eyebrow" type="text" class="adm-input" value="{{ $approachSec->eyebrow }}">
+                    </div>
+                    <div class="adm-field">
+                        <label class="adm-label">Ana Başlık *</label>
+                        <input name="title" type="text" class="adm-input" value="{{ $approachSec->title }}" required>
+                    </div>
+                    <div class="adm-field">
+                        <label class="adm-label">Hakkımızda Sırası *</label>
+                        <input name="sort_order" type="number" min="1" max="99" class="adm-input" value="{{ $approachSec->sort_order }}" required>
+                    </div>
+                </div>
+
+                <div class="adm-field">
+                    <label class="adm-label">Bölüm Açıklaması</label>
+                    <textarea name="content" rows="2" class="adm-textarea">{{ $approachSec->content }}</textarea>
+                </div>
+
+                <div class="adm-grid-2" style="gap: 18px; margin-top: 10px;">
+                    @foreach ($approachSteps as $sIdx => $step)
+                        @php
+                            $stepNum = $step['number'] ?? sprintf('%02d', $sIdx + 1);
+                            $stepImgRaw = $step['image'] ?? null;
+                            $stepImgRel = filled($stepImgRaw) ? \App\Services\SiteSourceResolver::assetRelativePath((string) $stepImgRaw) : null;
+                        @endphp
+                        <div style="border: 1px solid var(--adm-border); border-radius: 10px; padding: 16px; background: #F8FAFC;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                                <strong style="color: #173B63;">Aşama {{ sprintf('%02d', $sIdx + 1) }}</strong>
+                            </div>
+
+                            <div class="adm-grid-2">
+                                <div class="adm-field">
+                                    <label class="adm-label">Aşama Numarası</label>
+                                    <input name="step_numbers[{{ $sIdx }}]" type="text" class="adm-input" value="{{ $stepNum }}" maxlength="16">
+                                </div>
+                                <div class="adm-field">
+                                    <label class="adm-label">Aşama Başlığı</label>
+                                    <input name="step_titles[{{ $sIdx }}]" type="text" class="adm-input" value="{{ $step['title'] ?? '' }}">
+                                </div>
+                            </div>
+
+                            <div class="adm-field">
+                                <label class="adm-label">Kısa Açıklama</label>
+                                <textarea name="step_descriptions[{{ $sIdx }}]" rows="2" class="adm-textarea">{{ $step['description'] ?? '' }}</textarea>
+                            </div>
+
+                            <div class="adm-field" style="margin-bottom: 0;">
+                                <label class="adm-label">Aşama Görseli (JPG, PNG, WebP)</label>
+                                @if ($stepImgRel)
+                                    <div style="margin-bottom: 8px;">
+                                        <img src="{{ asset($stepImgRel) }}" alt="{{ $step['title'] ?? '' }}" style="width: 100%; height: 130px; object-fit: cover; border-radius: 6px; border: 1px solid var(--adm-border);">
+                                    </div>
+                                    <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; margin-bottom: 8px; cursor: pointer;">
+                                        <input type="checkbox" name="step_remove_images[{{ $sIdx }}]" value="1">
+                                        Bu aşamanın görselini kaldır
+                                    </label>
+                                @endif
+                                <input name="step_images[{{ $sIdx }}]" type="file" accept="image/jpeg,image/png,image/webp" class="adm-input">
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                <div class="adm-field" style="margin-top: 16px; padding: 12px 14px; background: #F8FAFC; border: 1px solid var(--adm-border); border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600;">
+                        <input type="checkbox" name="is_visible" value="1" {{ $approachSec->is_visible ? 'checked' : '' }}>
+                        <span>Çalışma Anlayışımız bölümü sitede görünür olsun</span>
+                    </label>
+                    <button type="submit" class="adm-btn adm-btn-primary">
+                        Çalışma Anlayışımız Bölümünü Kaydet
+                    </button>
+                </div>
+            </form>
+        </div>
+    @endif
+
+    {{-- DİĞER KURUMSAL KİMLİK BÖLÜMLERİ (HAKKIMIZDA, DEĞERLERİMİZ, BELGELERİMİZ, ÖZEL BÖLÜMLER) --}}
     <div class="adm-grid-2" style="align-items: start; gap: 24px; margin-top: 24px;">
         @foreach ($otherKeys as $secKey)
             @php

@@ -83,6 +83,17 @@ class AdminCmsSeeder extends Seeder
                 'sort_order' => 5,
             ],
             [
+                'key' => 'approach',
+                'label' => 'Çalışma Anlayışımız (4 Aşamalı Süreç)',
+                'eyebrow' => 'ÜRETİM VE UYGULAMA DİSİPLİNİ',
+                'title' => 'Her Yüzeyde, Doğru Uygulama.',
+                'subtitle' => 'Her kaplama uygulamasını parçanın özelliklerine ve ihtiyaçlarına göre değerlendiriyor; hazırlıktan son kontrole kadar tüm aşamalarda tutarlı ve kaliteli sonuç hedefliyoruz.',
+                'cta_primary_text' => 'Hakkımızda & Sürecimiz',
+                'cta_primary_url' => '/hakkimizda#calisma-anlayisimiz',
+                'is_visible' => true,
+                'sort_order' => 6,
+            ],
+            [
                 'key' => 'gallery',
                 'label' => 'Uygulama Galerisi',
                 'eyebrow' => 'UYGULAMALARIMIZ',
@@ -90,7 +101,7 @@ class AdminCmsSeeder extends Seeder
                 'cta_primary_text' => 'Tüm Galeri',
                 'cta_primary_url' => '/galeri',
                 'is_visible' => true,
-                'sort_order' => 6,
+                'sort_order' => 7,
             ],
             [
                 'key' => 'cta',
@@ -103,7 +114,7 @@ class AdminCmsSeeder extends Seeder
                 'cta_secondary_text' => 'Katalog (PDF)',
                 'cta_secondary_url' => '/katalog',
                 'is_visible' => true,
-                'sort_order' => 7,
+                'sort_order' => 8,
             ],
         ];
 

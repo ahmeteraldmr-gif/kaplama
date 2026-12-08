@@ -178,6 +178,15 @@ class AboutController extends Controller
             'is_visible' => ['nullable', 'boolean'],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:8192'],
             'remove_image' => ['nullable', 'boolean'],
+            'step_numbers' => ['nullable', 'array', 'max:8'],
+            'step_numbers.*' => ['nullable', 'string', 'max:16'],
+            'step_titles' => ['nullable', 'array', 'max:8'],
+            'step_titles.*' => ['nullable', 'string', 'max:160'],
+            'step_descriptions' => ['nullable', 'array', 'max:8'],
+            'step_descriptions.*' => ['nullable', 'string', 'max:600'],
+            'step_images' => ['nullable', 'array', 'max:8'],
+            'step_images.*' => ['nullable', 'image', 'mimes:jpeg,png,webp', 'max:8192'],
+            'step_remove_images' => ['nullable', 'array'],
         ], [
             'title.required' => 'Bölüm başlığı zorunludur.',
         ]);
@@ -191,7 +200,53 @@ class AboutController extends Controller
             'is_visible' => $request->boolean('is_visible'),
         ];
 
-        if ($request->has('items_text')) {
+        if ($request->has('step_titles')) {
+            $existingItems = is_array($section->items) ? $section->items : [];
+            $stepNumbers = $request->input('step_numbers', []);
+            $stepTitles = $request->input('step_titles', []);
+            $stepDescs = $request->input('step_descriptions', []);
+            $stepRemove = $request->input('step_remove_images', []);
+            $stepFiles = $request->file('step_images', []);
+
+            $structuredItems = [];
+            foreach ($stepTitles as $idx => $rawTitle) {
+                $cleanTitle = trim((string) $rawTitle);
+                $cleanDesc = trim((string) ($stepDescs[$idx] ?? ''));
+                $cleanNum = trim((string) ($stepNumbers[$idx] ?? sprintf('%02d', $idx + 1)));
+
+                if ($cleanTitle === '' && $cleanDesc === '') {
+                    continue;
+                }
+
+                $currentImg = $existingItems[$idx]['image'] ?? null;
+
+                if (! empty($stepRemove[$idx])) {
+                    if ($this->isUploadedStoragePath($currentImg)) {
+                        $this->imageUploader->delete($currentImg);
+                    }
+                    $currentImg = null;
+                }
+
+                if (isset($stepFiles[$idx]) && $stepFiles[$idx] !== null) {
+                    $currentImg = $this->imageUploader->upload(
+                        $stepFiles[$idx],
+                        'about/' . $section->key . '/step-' . ($idx + 1),
+                        1400,
+                        86,
+                        $this->isUploadedStoragePath($currentImg) ? $currentImg : null
+                    );
+                }
+
+                $structuredItems[] = [
+                    'number' => $cleanNum !== '' ? $cleanNum : sprintf('%02d', $idx + 1),
+                    'title' => $cleanTitle,
+                    'description' => $cleanDesc,
+                    'image' => $currentImg,
+                ];
+            }
+
+            $payload['items'] = $structuredItems;
+        } elseif ($request->has('items_text')) {
             $payload['items'] = $this->parseItems((string) ($validated['items_text'] ?? ''));
         }
 
@@ -214,6 +269,17 @@ class AboutController extends Controller
 
         $section->update($payload);
 
+        if ($section->key === 'approach') {
+            \App\Models\HomepageSection::query()
+                ->where('key', 'approach')
+                ->update([
+                    'eyebrow' => $section->eyebrow,
+                    'title' => $section->title,
+                    'subtitle' => $section->content,
+                    'is_visible' => $section->is_visible,
+                ]);
+        }
+
         return redirect()
             ->route('admin.about.edit')
             ->with('success_section_' . $section->key, '"' . $section->label . '" bölümü güncellendi ve canlı siteye yansıtıldı.');
@@ -230,6 +296,10 @@ class AboutController extends Controller
             SiteSetting::current()->update(['mission_visible' => $section->is_visible]);
         } elseif ($section->key === 'vision') {
             SiteSetting::current()->update(['vision_visible' => $section->is_visible]);
+        } elseif ($section->key === 'approach') {
+            \App\Models\HomepageSection::query()
+                ->where('key', 'approach')
+                ->update(['is_visible' => $section->is_visible]);
         }
 
         return redirect()

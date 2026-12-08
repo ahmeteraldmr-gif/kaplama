@@ -103,42 +103,58 @@ class AboutMissionVisionTest extends TestCase
 
     public function test_values_and_approach_sections_render_and_are_independently_manageable(): void
     {
-        $this->get(route('about'))
-            ->assertOk()
-            ->assertSee('id="degerlerimiz"', false)
-            ->assertSee('id="calisma-anlayisimiz"', false)
-            ->assertSee('Kurumsal Değerlerimiz')
-            ->assertSee('Çalışma Anlayışımız');
+        foreach ([route('home'), route('about')] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('id="calisma-anlayisimiz"', false)
+                ->assertSee('ÜRETİM VE UYGULAMA DİSİPLİNİ')
+                ->assertSee('Her Yüzeyde, Doğru Uygulama.')
+                ->assertSee('İhtiyaç ve Yüzey Analizi')
+                ->assertSee('Yüzey Hazırlığı')
+                ->assertSee('Kaplama Uygulaması')
+                ->assertSee('Son Kontrol');
+        }
 
-        $values = \App\Models\CorporateSection::query()->where('key', 'values')->firstOrFail();
+        $approach = \App\Models\CorporateSection::query()->where('key', 'approach')->firstOrFail();
+
+        Storage::fake('public');
+        $stepPhoto = UploadedFile::fake()->image('asama-1-test.jpg', 800, 600);
 
         $this->actingAs($this->admin)
-            ->put(route('admin.about.section.update', $values), [
-                'eyebrow' => 'DEĞERLER',
-                'title' => 'Güncel Kurumsal Değerler',
-                'subtitle' => 'Alt başlık testi.',
-                'content' => 'Açıklama testi.',
-                'items_text' => "Kalite | Yüksek standartlı uygulama\nGüven | Şeffaf iletişim",
-                'sort_order' => 4,
+            ->put(route('admin.about.section.update', $approach), [
+                'eyebrow' => 'ÜRETİM VE UYGULAMA DİSİPLİNİ',
+                'title' => 'Özel Süreç Başlığı Testi',
+                'content' => 'Güncellenmiş süreç açıklama metni.',
+                'sort_order' => 5,
                 'is_visible' => 1,
+                'step_numbers' => ['01', '02', '03', '04'],
+                'step_titles' => ['Ön İnceleme Testi', 'Yüzey Hazırlığı', 'Kaplama Uygulaması', 'Son Kontrol'],
+                'step_descriptions' => ['Test aşama açıklaması.', 'Açıklama 2.', 'Açıklama 3.', 'Açıklama 4.'],
+                'step_images' => [0 => $stepPhoto],
             ])
             ->assertRedirect(route('admin.about.edit'));
 
-        $this->get(route('about'))
-            ->assertOk()
-            ->assertSee('Güncel Kurumsal Değerler')
-            ->assertSee('Yüksek standartlı uygulama')
-            ->assertSee('id="calisma-anlayisimiz"', false);
+        foreach ([route('home'), route('about')] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('Özel Süreç Başlığı Testi')
+                ->assertSee('Ön İnceleme Testi')
+                ->assertSee('Test aşama açıklaması.');
+        }
 
-        // Toggle visibility off for values -> approach remains visible
+        // Toggle visibility off for approach -> hides cleanly on both home & about while values stay visible
         $this->actingAs($this->admin)
-            ->patch(route('admin.about.section.toggle', $values))
+            ->patch(route('admin.about.section.toggle', $approach))
             ->assertRedirect(route('admin.about.edit'));
 
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertDontSee('id="calisma-anlayisimiz"', false);
+
         $this->get(route('about'))
             ->assertOk()
-            ->assertDontSee('id="degerlerimiz"', false)
-            ->assertSee('id="calisma-anlayisimiz"', false);
+            ->assertDontSee('id="calisma-anlayisimiz"', false)
+            ->assertSee('id="degerlerimiz"', false);
     }
 
     public function test_admin_can_create_and_delete_custom_corporate_section_while_core_sections_are_protected(): void

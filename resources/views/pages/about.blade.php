@@ -181,33 +181,9 @@
                 </section>
             @endif
 
-            {{-- 5. ÇALIŞMA ANLAYIŞIMIZ (Koyu Lacivert Kurumsal 4 Adımlı Süreç Bandı) --}}
+            {{-- 5. ÇALIŞMA ANLAYIŞIMIZ (Modern 4 Aşamalı Süreç Akışı) --}}
             @if ($secKey === 'approach' && $sec !== null && ! empty($sec['is_visible']))
-                <section id="calisma-anlayisimiz" class="pg-section dk-approach-section" aria-labelledby="calisma-anlayisi-baslik">
-                    <div class="container">
-                        <div class="dk-approach-head dk-reveal">
-                            <div>
-                                <span class="dk-approach-eyebrow">{{ $sec['eyebrow'] ?? 'ÜRETİM VE UYGULAMA DİSİPLİNİ' }}</span>
-                                <h2 id="calisma-anlayisi-baslik" class="dk-heading-xl dk-approach-title">{{ $sec['title'] }}</h2>
-                            </div>
-                            @if (! empty($sec['content']) || ! empty($sec['subtitle']))
-                                <p class="dk-approach-lead">{{ $sec['content'] ?: $sec['subtitle'] }}</p>
-                            @endif
-                        </div>
-
-                        @if (! empty($sec['items']))
-                            <div class="dk-approach-timeline">
-                                @foreach ($sec['items'] as $aIdx => $step)
-                                    <article class="dk-approach-step dk-reveal" style="--dk-delay: {{ $aIdx * 80 }}ms;">
-                                        <div class="dk-approach-step-index">{{ sprintf('%02d', $aIdx + 1) }}</div>
-                                        <h3 class="dk-approach-step-title">{{ preg_replace('/^\d+\s*[·\-–]\s*/u', '', (string) ($step['title'] ?? '')) }}</h3>
-                                        <p class="dk-approach-step-desc">{{ $step['description'] ?? '' }}</p>
-                                    </article>
-                                @endforeach
-                            </div>
-                        @endif
-                    </div>
-                </section>
+                @include('home.partials.approach', ['source' => $source, 'isHome' => false])
             @endif
 
             {{-- 6. BELGELERİMİZ (İşletme Kayıt Belgesi & Migrasyon Testi Raporu) --}}

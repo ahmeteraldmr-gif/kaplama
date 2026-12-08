@@ -346,6 +346,15 @@ class SiteSourceResolver
             if ($corpSections->isNotEmpty()) {
                 $source['corporate_sections'] = $corpSections->mapWithKeys(function (\App\Models\CorporateSection $sec): array {
                     $rawContent = (string) ($sec->content ?? '');
+                    $items = is_array($sec->items)
+                        ? array_map(function (array $item): array {
+                            if (! empty($item['image'])) {
+                                $item['image'] = self::assetRelativePath((string) $item['image']) ?? $item['image'];
+                            }
+
+                            return $item;
+                        }, $sec->items)
+                        : [];
 
                     return [
                         $sec->key => [
@@ -359,7 +368,7 @@ class SiteSourceResolver
                                 'trim',
                                 preg_split('/\r\n\r\n|\n\n/', trim($rawContent)) ?: []
                             ))),
-                            'items' => is_array($sec->items) ? $sec->items : [],
+                            'items' => $items,
                             'image' => filled($sec->image_path) ? self::assetRelativePath($sec->image_path) : null,
                             'sort_order' => (int) $sec->sort_order,
                             'is_visible' => (bool) $sec->is_visible,

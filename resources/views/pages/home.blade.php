@@ -15,6 +15,7 @@
         'coatings' => 'home.partials.coatings',
         'sectors' => 'home.partials.sectors',
         'video_showcase' => 'home.partials.video-showcase',
+        'approach' => 'home.partials.approach',
         'gallery' => 'home.partials.gallery',
         'cta' => 'home.partials.cta',
     ];
@@ -37,7 +38,7 @@
     <main>
         @foreach ($orderedKeys as $sectionKey)
             @if (isset($partialMap[$sectionKey]))
-                @include($partialMap[$sectionKey], ['source' => $source])
+                @include($partialMap[$sectionKey], ['source' => $source, 'isHome' => $sectionKey === 'approach'])
             @endif
         @endforeach
     </main>
