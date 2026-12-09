@@ -10,6 +10,13 @@
             <a href="{{ route('admin.homepage.index') }}" class="adm-btn adm-btn-outline adm-btn-sm">&larr; Bölümlere Dön</a>
         </div>
 
+        @if ($section->key === 'approach')
+            <div class="adm-alert-success" style="margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                <span>4 aşamanın (<strong>01–04</strong>) başlık, açıklama ve opsiyonel görsellerini düzenlemek için Kurumsal Kimlik ekranına geçebilirsiniz.</span>
+                <a href="{{ route('admin.about.edit') }}#admin-sec-approach" class="adm-btn adm-btn-primary adm-btn-sm">4 Aşamayı Düzenle &rarr;</a>
+            </div>
+        @endif
+
         <form action="{{ route('admin.homepage.update', $section) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')

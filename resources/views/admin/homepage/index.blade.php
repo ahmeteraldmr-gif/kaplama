@@ -56,6 +56,9 @@
                                         {{ $section->is_visible ? 'Gizle' : 'Yayınla' }}
                                     </button>
                                 </form>
+                                @if ($section->key === 'approach')
+                                    <a href="{{ route('admin.about.edit') }}#admin-sec-approach" class="adm-btn adm-btn-secondary adm-btn-sm">4 Aşama</a>
+                                @endif
                                 <a href="{{ route('admin.homepage.edit', $section) }}" class="adm-btn adm-btn-accent adm-btn-sm">Düzenle</a>
                             </td>
                         </tr>
