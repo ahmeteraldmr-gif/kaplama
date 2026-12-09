@@ -179,6 +179,13 @@ class SettingsController extends Controller
             }
             if ($aboutSync !== []) {
                 $aboutSection->update($aboutSync);
+                \App\Models\HomepageSection::query()
+                    ->where('key', 'corporate')
+                    ->update(array_filter([
+                        'title' => $aboutSync['title'] ?? null,
+                        'subtitle' => $aboutSync['content'] ?? null,
+                        'body' => $aboutSync['content'] ?? null,
+                    ], fn (?string $v): bool => filled($v)));
             }
         }
 

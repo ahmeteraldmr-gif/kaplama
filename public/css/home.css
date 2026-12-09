@@ -1150,6 +1150,36 @@ img {
     gap: 32px;
 }
 
+.dk-proc-grid.is-typographic {
+    gap: 0;
+}
+
+.dk-proc-grid.is-typographic .dk-proc-stage {
+    padding: 4px 28px 8px 0;
+    gap: 14px;
+}
+
+.dk-proc-grid.is-typographic .dk-proc-stage + .dk-proc-stage {
+    padding-left: 28px;
+    border-left: 1px solid rgba(23, 59, 99, 0.11);
+}
+
+.dk-proc-ghost-num {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 3.8vw, 3.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: rgba(23, 59, 99, 0.11);
+    user-select: none;
+    transition: color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dk-proc-stage:hover .dk-proc-ghost-num {
+    color: rgba(40, 97, 143, 0.28);
+    transform: translateX(4px);
+}
+
 .dk-proc-stage {
     position: relative;
     display: flex;
@@ -1283,6 +1313,16 @@ img {
         gap: 36px 28px;
     }
 
+    .dk-proc-grid.is-typographic {
+        gap: 36px 32px;
+    }
+
+    .dk-proc-grid.is-typographic .dk-proc-stage,
+    .dk-proc-grid.is-typographic .dk-proc-stage + .dk-proc-stage {
+        padding: 0;
+        border-left: none;
+    }
+
     .dk-proc-stage:nth-child(2n) .dk-proc-connector {
         display: none;
     }
@@ -1293,11 +1333,16 @@ img {
         display: none;
     }
 
-    .dk-proc-grid {
+    .dk-proc-grid,
+    .dk-proc-grid.is-typographic {
         position: relative;
         grid-template-columns: 1fr;
         gap: 32px;
         padding-left: 38px;
+    }
+
+    .dk-proc-ghost-num {
+        display: none;
     }
 
     .dk-proc-grid::before {

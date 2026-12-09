@@ -20,25 +20,25 @@ class ApproachRedesignSeeder extends Seeder
                 'number' => '01',
                 'title' => 'İhtiyaç ve Yüzey Analizi',
                 'description' => 'Parçanın kullanım koşulları ve kaplama ihtiyacının değerlendirilmesi.',
-                'image' => 'images/das-media/tesis-ikili-kalip-rafi.jpg',
+                'image' => null,
             ],
             [
                 'number' => '02',
                 'title' => 'Yüzey Hazırlığı',
                 'description' => 'Uygulama öncesinde yüzeyin kaplama işlemine uygun hale getirilmesi.',
-                'image' => 'images/das-media/tesis-kalip-hazirlik.jpg',
+                'image' => null,
             ],
             [
                 'number' => '03',
                 'title' => 'Kaplama Uygulaması',
                 'description' => 'Belirlenen kaplama türünün uygun uygulama süreciyle parçaya uygulanması.',
-                'image' => 'images/das-media/tesis-tekstil-silindir.jpg',
+                'image' => null,
             ],
             [
                 'number' => '04',
                 'title' => 'Son Kontrol',
                 'description' => 'Tamamlanan uygulamanın yüzey bütünlüğü ve kalite açısından kontrol edilmesi.',
-                'image' => 'images/das-media/urun-delikli-kalip-plaka.jpg',
+                'image' => null,
             ],
         ];
 

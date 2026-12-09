@@ -192,4 +192,58 @@ class AboutMissionVisionTest extends TestCase
             ->assertRedirect(route('admin.about.edit'));
         $this->assertDatabaseMissing('corporate_sections', ['id' => $custom->id]);
     }
+
+    public function test_about_copy_syncs_across_home_and_about_when_edited_from_any_admin_screen(): void
+    {
+        $about = \App\Models\CorporateSection::query()->where('key', 'about')->firstOrFail();
+
+        $this->actingAs($this->admin)
+            ->put(route('admin.about.section.update', $about), [
+                'eyebrow' => 'KURUMSAL DENEYİM',
+                'title' => 'GÜNCEL KURUMSAL HAKKIMIZDA BAŞLIĞI',
+                'content' => 'Bu paragraf Hakkımızda yönetiminden güncellendi ve hem ana sayfada hem hakkımızda sayfasında görünmelidir.',
+                'sort_order' => 1,
+                'is_visible' => 1,
+            ])
+            ->assertRedirect(route('admin.about.edit'));
+
+        foreach ([route('home'), route('about')] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('GÜNCEL KURUMSAL HAKKIMIZDA BAŞLIĞI')
+                ->assertSee('Bu paragraf Hakkımızda yönetiminden güncellendi ve hem ana sayfada hem hakkımızda sayfasında görünmelidir.');
+        }
+
+        // Also test updating via /admin/anasayfa corporate card syncs back to /hakkimizda
+        $hpCorp = \App\Models\HomepageSection::query()->where('key', 'corporate')->firstOrFail();
+        $this->actingAs($this->admin)
+            ->put(route('admin.homepage.update', $hpCorp), [
+                'label' => $hpCorp->label,
+                'eyebrow' => 'HAKKIMIZDA',
+                'title' => 'ANA SAYFADAN GÜNCELLENEN BAŞLIK',
+                'subtitle' => 'Ana sayfa yönetiminden kaydedilen gerçek kurumsal metin.',
+                'sort_order' => 2,
+                'is_visible' => 1,
+            ])
+            ->assertRedirect(route('admin.homepage.index'));
+
+        foreach ([route('home'), route('about')] as $url) {
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('ANA SAYFADAN GÜNCELLENEN BAŞLIK')
+                ->assertSee('Ana sayfa yönetiminden kaydedilen gerçek kurumsal metin.');
+        }
+    }
+
+    public function test_rilsan_page_contains_updated_pa11_copy_and_approach_defaults_imageless(): void
+    {
+        $this->get(route('coatings.rilsan'))
+            ->assertOk()
+            ->assertSee('poliamid 11 (PA11) esaslı')
+            ->assertSee('elektriksel yalıtım özelliği');
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('dk-proc-grid is-typographic', false);
+    }
 }

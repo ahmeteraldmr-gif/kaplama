@@ -96,6 +96,39 @@ class HomepageController extends Controller
 
         $section->update($validated);
 
+        if ($section->key === 'corporate') {
+            $combinedContent = collect([$section->subtitle, $section->body])
+                ->filter(fn (?string $part): bool => filled($part))
+                ->implode("\n\n");
+
+            $corpAbout = \App\Models\CorporateSection::query()->where('key', 'about')->first();
+            if ($corpAbout !== null) {
+                $corpAbout->update([
+                    'eyebrow' => $section->eyebrow ?: $corpAbout->eyebrow,
+                    'title' => $section->title ?: $corpAbout->title,
+                    'content' => $combinedContent !== '' ? $combinedContent : $corpAbout->content,
+                    'image_path' => $section->image_path ?? $corpAbout->image_path,
+                    'is_visible' => $section->is_visible,
+                ]);
+            }
+
+            if ($combinedContent !== '' || filled($section->title)) {
+                \App\Models\SiteSetting::current()->update(array_filter([
+                    'about_title' => $section->title,
+                    'about_content' => $combinedContent !== '' ? $combinedContent : null,
+                ], fn (?string $v): bool => filled($v)));
+            }
+        } elseif ($section->key === 'approach') {
+            \App\Models\CorporateSection::query()
+                ->where('key', 'approach')
+                ->update([
+                    'eyebrow' => $section->eyebrow,
+                    'title' => $section->title,
+                    'content' => $section->subtitle,
+                    'is_visible' => $section->is_visible,
+                ]);
+        }
+
         return redirect()
             ->route('admin.homepage.index')
             ->with('success', '"' . $section->label . '" bölümü güncellendi.');

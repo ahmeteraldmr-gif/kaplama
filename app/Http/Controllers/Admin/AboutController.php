@@ -278,6 +278,23 @@ class AboutController extends Controller
                     'subtitle' => $section->content,
                     'is_visible' => $section->is_visible,
                 ]);
+        } elseif ($section->key === 'about') {
+            $firstPara = preg_split('/\r\n\r\n|\n\n/', trim((string) ($section->content ?? '')))[0] ?? $section->subtitle;
+            \App\Models\HomepageSection::query()
+                ->where('key', 'corporate')
+                ->update([
+                    'eyebrow' => $section->eyebrow,
+                    'title' => $section->title,
+                    'subtitle' => $firstPara,
+                    'body' => $section->content,
+                    'image_path' => $section->image_path,
+                    'is_visible' => $section->is_visible,
+                ]);
+
+            SiteSetting::current()->update([
+                'about_title' => $section->title,
+                'about_content' => $section->content,
+            ]);
         }
 
         return redirect()

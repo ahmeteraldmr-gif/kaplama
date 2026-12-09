@@ -46,7 +46,7 @@ class CorporateContentUpdateSeeder extends Seeder
 
         $coatingsConfig = collect(config('das_source.coatings', []))->keyBy('anchor');
 
-        foreach (['ptfe', 'fep', 'pfa'] as $anchor) {
+        foreach (['ptfe', 'fep', 'pfa', 'rilsan'] as $anchor) {
             $cfg = $coatingsConfig->get($anchor);
             if (! is_array($cfg)) {
                 continue;

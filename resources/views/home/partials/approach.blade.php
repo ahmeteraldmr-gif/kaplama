@@ -16,29 +16,30 @@
             'number' => '01',
             'title' => 'İhtiyaç ve Yüzey Analizi',
             'description' => 'Parçanın kullanım koşulları ve kaplama ihtiyacının değerlendirilmesi.',
-            'image' => 'images/das-media/tesis-ikili-kalip-rafi.jpg',
+            'image' => null,
         ],
         [
             'number' => '02',
             'title' => 'Yüzey Hazırlığı',
             'description' => 'Uygulama öncesinde yüzeyin kaplama işlemine uygun hale getirilmesi.',
-            'image' => 'images/das-media/tesis-kalip-hazirlik.jpg',
+            'image' => null,
         ],
         [
             'number' => '03',
             'title' => 'Kaplama Uygulaması',
             'description' => 'Belirlenen kaplama türünün uygun uygulama süreciyle parçaya uygulanması.',
-            'image' => 'images/das-media/tesis-tekstil-silindir.jpg',
+            'image' => null,
         ],
         [
             'number' => '04',
             'title' => 'Son Kontrol',
             'description' => 'Tamamlanan uygulamanın yüzey bütünlüğü ve kalite açısından kontrol edilmesi.',
-            'image' => 'images/das-media/urun-delikli-kalip-plaka.jpg',
+            'image' => null,
         ],
     ];
 
     $stages = ! empty($corpApproach['items']) ? $corpApproach['items'] : $defaultSteps;
+    $hasStageMedia = collect($stages)->contains(fn (array $s): bool => ! empty($s['image']));
 @endphp
 
 @if ($shouldRender)
@@ -54,12 +55,12 @@
                 @endif
             </header>
 
-            <div class="dk-proc-flow dk-reveal" data-dk-process-flow>
+            <div class="dk-proc-flow dk-reveal {{ $hasStageMedia ? 'has-media' : 'is-typographic' }}" data-dk-process-flow>
                 <div class="dk-proc-track" aria-hidden="true">
                     <span class="dk-proc-track-fill"></span>
                 </div>
 
-                <ol class="dk-proc-grid">
+                <ol class="dk-proc-grid {{ $hasStageMedia ? 'has-media' : 'is-typographic' }}">
                     @foreach ($stages as $sIdx => $stage)
                         @php
                             $num = $stage['number'] ?? sprintf('%02d', $sIdx + 1);
@@ -81,6 +82,8 @@
                                     <img src="{{ $stageImg }}" alt="{{ $stageTitle }}" loading="lazy" decoding="async">
                                     <span class="dk-proc-media-bar" aria-hidden="true"></span>
                                 </figure>
+                            @else
+                                <div class="dk-proc-ghost-num" aria-hidden="true">{{ $num }}</div>
                             @endif
 
                             <div class="dk-proc-copy">
