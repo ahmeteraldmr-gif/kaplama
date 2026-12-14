@@ -18,9 +18,10 @@ class SitePagesTest extends TestCase
         $response = $this->get(route('home'))->assertOk();
 
         $response
+            ->assertSee('Kaplamada Uzmanlık, Üretimde Mükemmellik')
             ->assertSee('DAS ENDÜSTRİYEL KAPLAMA')
             ->assertSee('Das Endüstriyel Kaplama 2021 yılında kurulmuş olup 500 m2 kapalı alanda')
-            ->assertSee('Powertech® kaplama kalitesini oluşturmuştur.')
+            ->assertSee('Bu teknik kapasiteyi, doğru ham madde kullanımıyla birleştirerek müşterinin ihtiyacına en doğru şekilde cevap vermektedir.')
             ->assertSee('TR-34-K-273082')
             ->assertDontSee('ISO 9001')
             ->assertDontSee('ISO 14001')

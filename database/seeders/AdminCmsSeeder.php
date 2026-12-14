@@ -20,7 +20,7 @@ class AdminCmsSeeder extends Seeder
                 'key' => 'hero',
                 'label' => 'Hero (Üst Video Girişi)',
                 'eyebrow' => 'DAS KAPLAMA',
-                'title' => 'Endüstriyel Kaplamada Güvenilir Çözüm Ortağınız',
+                'title' => 'Kaplamada Uzmanlık, Üretimde Mükemmellik',
                 'subtitle' => 'Yüzey teknolojilerinde uzmanlık, kaliteli uygulama ve endüstriyel çözümler.',
                 'cta_primary_text' => 'Kaplamalarımızı Keşfedin',
                 'cta_primary_url' => '#kaplama-teknolojileri',
@@ -124,7 +124,7 @@ class AdminCmsSeeder extends Seeder
 
         // 2. Seed Managed Public Pages & SEO
         $pages = [
-            ['slug' => 'home', 'name' => 'Ana Sayfa', 'hero_title' => 'Endüstriyel Kaplamada Güvenilir Çözüm Ortağınız', 'hero_subtitle' => 'Yüzey teknolojilerinde uzmanlık, kaliteli uygulama ve endüstriyel çözümler.', 'seo_title' => 'DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri', 'seo_description' => 'DAS KAPLAMA — Yüzeylerde Yeni Bir Standart. Endüstriyel kaplama teknolojilerinde uzmanlık, kalite ve güven.', 'sort_order' => 1],
+            ['slug' => 'home', 'name' => 'Ana Sayfa', 'hero_title' => 'Kaplamada Uzmanlık, Üretimde Mükemmellik', 'hero_subtitle' => 'Yüzey teknolojilerinde uzmanlık, kaliteli uygulama ve endüstriyel çözümler.', 'seo_title' => 'DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri', 'seo_description' => 'DAS KAPLAMA — Yüzeylerde Yeni Bir Standart. Endüstriyel kaplama teknolojilerinde uzmanlık, kalite ve güven.', 'sort_order' => 1],
             ['slug' => 'hakkimizda', 'name' => 'Hakkımızda, Tesis & Belgeler', 'hero_title' => 'Hakkımızda, Tesis & Belgeler', 'hero_subtitle' => 'DAS ENDÜSTRİYEL KAPLAMA', 'seo_title' => 'Hakkımızda, Tesis & Belgeler — DAS KAPLAMA', 'seo_description' => 'DAS Endüstriyel Kaplama tesis kapasitesi, İşletme Kayıt Belgesi ve bağımsız laboratuvar migrasyon testi raporu.', 'sort_order' => 2],
             ['slug' => 'kaplama-teknolojileri', 'name' => 'Kaplama Teknolojileri', 'hero_title' => 'KAPLAMA TEKNOLOJİLERİ', 'hero_subtitle' => $source['home']['coatings_intro'] ?? '', 'seo_title' => 'Kaplama Teknolojileri — DAS KAPLAMA', 'seo_description' => 'PTFE, PFA, FEP, Xylan, Halar, Rilsan, Silikon, Granit ve Seramik endüstriyel kaplama teknolojileri.', 'sort_order' => 3],
             ['slug' => 'kaplama-cesitleri', 'name' => 'Kaplama Çeşitleri', 'hero_title' => 'Kaplama Çeşitleri', 'hero_subtitle' => $source['home']['coatings_intro'] ?? '', 'seo_title' => 'Kaplama Çeşitleri — DAS KAPLAMA', 'seo_description' => 'Endüstriyel kaplama çeşitlerimiz ve teknik dayanım parametreleri.', 'sort_order' => 4],

@@ -32,7 +32,7 @@ return [
     'home' => [
         'hero' => [
             'eyebrow' => 'DAS ENDÜSTRİYEL KAPLAMA',
-            'title' => 'Endüstriyel Kaplamada Güvenilir Çözüm Ortağınız',
+            'title' => 'Kaplamada Uzmanlık, Üretimde Mükemmellik',
             'subtitle' => 'Yüzey teknolojilerinde uzmanlık, kaliteli uygulama ve endüstriyel çözümler.',
             'description' => 'Das Endüstriyel Kaplama 2021 yılında kurulmuş olup 500 m2 kapalı alanda kumlama, yakma, kaplama ve pişirme üniteleriyle kaliteyi uygun fiyatla buluşturmaktadır. Firmamız 15 yılı aşkın deneyime sahip kaplama ustaları ve yine bu alanda donanımlı satış pazarlama ekibiyle en doğru kaplama tipini seçerek müşterilerin teknik sorunlarını gidermeyi hedeflemektedir.',
             'image' => 'images/hero-industrial.jpg',
@@ -41,15 +41,14 @@ return [
             'kicker' => 'HAKKIMIZDA',
             'title' => 'DAS ENDÜSTRİYEL KAPLAMA',
             'paragraphs' => [
-                'Das Kaplama, 500 m2 kapalı alanda, ileri teknolojiyle donatılmış otomatik tünel sistem yıkama, yakma, kumlama ve pişirme üniteleriyle günde 1.000 adet ekmek tavası ve 30 m2 tekstil silindir yüzeyi kaplama kapasitesine erişmiştir. Tesisimizde 150 cm çap, 2 metre boy ve 2 ton ağırlığında ürünler kaplanabilmektedir.',
-                'Bu teknik kapasiteyi, yüksek kaliteli yoğun moleküler ham madde kullanımıyla birleştirerek Powertech® kaplama kalitesini oluşturmuştur.',
-                'Son bir kaç yıl içerisinde, unlu mamuller sektöründe ihtiyaç duyulan ekmek tavaları, sandviç / hamburger tavaları, baget ekmek tavaları, baklava – pizza tepsileri, döner fırın / katlı ( matador) fırınlar için tava – palet taşıma arabaları imalatı da yapmaya başlamıştır.',
-                'Tesisimiz, T.C. Beylikdüzü Kaymakamlığı İlçe Tarım ve Orman Müdürlüğü tarafından verilen TR-34-K-273082 numaralı İşletme Kayıt Belgesi ile faaliyet göstermekte olup, PTFE kaplama numunelerimiz bağımsız laboratuvar migrasyon testinden geçmiştir.',
+                'Das Kaplama, 500 m2 kapalı alanda, ileri teknolojiyle donatılmış otomatik sprey hattı, yakma, kumlama ve pişirme üniteleriyle endüstriyel ve evsel alanda birçok firmaya hizmet vermektedir. Tesisimizde 150 cm çap, 2 metre boy ve 1 ton ağırlığında ürünler kaplanabilmektedir.',
+                'Bu teknik kapasiteyi, doğru ham madde kullanımıyla birleştirerek müşterinin ihtiyacına en doğru şekilde cevap vermektedir.',
+                'Tesisimiz, T.C. Beylikdüzü Kaymakamlığı İlçe Tarım ve Orman Müdürlüğü tarafından verilen TR-34-K-273082 numaralı İşletme Kayıt Belgesi ile faaliyet göstermekte olup, PTFE kaplama numunelerimiz bağımsız laboratuvar migrasyon testinden geçmiştir',
             ],
             'facts' => [
                 ['label' => 'Kuruluş & Tesis', 'value' => '2021 / 500 m² Kapalı Alan'],
                 ['label' => 'Günlük Kapasite', 'value' => '1.000 Adet Ekmek Tavası / 30 m² Tekstil Silindiri'],
-                ['label' => 'Maks. Ürün Ölçüsü', 'value' => '150 cm Çap • 2 Metre Boy • 2 Ton'],
+                ['label' => 'Maks. Ürün Ölçüsü', 'value' => '150 cm Çap • 2 Metre Boy • 1 Ton'],
                 ['label' => 'Resmi Kayıt & Analiz', 'value' => 'TR-34-K-273082 • Intertek FS10327469 R1'],
             ],
             'image' => 'images/corporate-process.jpg',
@@ -356,7 +355,7 @@ return [
             'eyebrow' => 'RESMİ İŞLETME BELGESİ',
             'title' => 'İşletme Kayıt Belgesi',
             'subtitle' => 'T.C. Beylikdüzü Kaymakamlığı — İlçe Tarım ve Orman Müdürlüğü',
-            'description' => '5996 sayılı Kanunun 30 uncu maddesine dayanılarak metal esaslı madde ve malzeme üretimi faaliyet konusuyla düzenlenen resmi işletme kayıt belgemizdir.',
+            'description' => '5996 sayılı Kanunun 30 uncu maddesine dayanılarak metal esaslı madde ve malzeme üretimi faaliyet konusuyla düzenlenen resmi işletme kayıt belgemizdir (Kayıt No: TR-34-K-273082, İlk Veriliş: 16/04/2024).',
             'pdf_path' => 'documents/isletme-kayit-belgesi.pdf',
             'pages' => [
                 [
@@ -379,7 +378,7 @@ return [
             'eyebrow' => 'BAĞIMSIZ LABORATUVAR ANALİZ RAPORU',
             'title' => 'Migrasyon Testi Raporu',
             'subtitle' => 'Intertek İstanbul Özel Gıda Kontrol Laboratuvarı — Muayene ve Analiz Raporu',
-            'description' => 'PTFE kaplama numuneleri (12 adet) üzerinde gerçekleştirilen FTIR yapı tayini ve 3 ardışık kullanım döngüsünde (100°C, 4 saat, sulu gıda simulantı) HPLC Bisfenol A migrasyonu tayini laboratuvar analiz raporudur.',
+            'description' => 'PTFE kaplama numuneleri (12 adet) üzerinde gerçekleştirilen FTIR yapı tayini ve 3 ardışık kullanım döngüsünde (100°C, 4 saat) HPLC Bisfenol A migrasyonu tayini laboratuvar analiz raporudur (Rapor No: FS10327469 R1, Tarih: 02.09.2026).',
             'pdf_path' => 'documents/migrasyon-testi-raporu.pdf',
             'pages' => [
                 [

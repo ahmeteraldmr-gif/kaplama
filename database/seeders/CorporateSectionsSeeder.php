@@ -74,10 +74,6 @@ class CorporateSectionsSeeder extends Seeder
                         'title' => 'Uzmanlık & Yenilikçilik',
                         'description' => 'PTFE, FEP, PFA, Halar, Rilsan ve diğer floropolimer sistemlerinde gelişen teknolojileri yakından takip ederiz.',
                     ],
-                    [
-                        'title' => 'Müşteri Memnuniyeti',
-                        'description' => 'Parçanın çalışma koşullarını doğru analiz ederek üretim verimliliğini artıran en uygun kaplama çözümünü sunarız.',
-                    ],
                 ],
                 'image_path' => null,
                 'sort_order' => 4,
