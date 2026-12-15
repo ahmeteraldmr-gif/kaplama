@@ -122,5 +122,21 @@ class DeploymentReadinessTest extends TestCase
         $this->get('/kaplama-cesitleri/silikon')
             ->assertOk()
             ->assertSee('<meta name="description" content="SİLİKON Kaplama — DAS Kaplama endüstriyel yüzey kaplama teknik özellikleri ve uygulama alanları.">', false);
+
+        $sitemap = $this->get('/sitemap.xml')->assertOk();
+        $this->assertStringContainsString('application/xml', (string) $sitemap->headers->get('Content-Type'));
+        $sitemap
+            ->assertSee('<loc>' . rtrim(url('/'), '/') . '/</loc>', false)
+            ->assertSee('/hakkimizda</loc>', false)
+            ->assertSee('/kaplama-cesitleri/silikon</loc>', false)
+            ->assertSee('/iletisim</loc>', false)
+            ->assertDontSee('/mutfak-ekipmanlari-2</loc>', false)
+            ->assertDontSee('/admin</loc>', false);
+
+        $robots = file_get_contents(public_path('robots.txt')) ?: '';
+        $this->assertStringContainsString('User-agent: Googlebot', $robots);
+        $this->assertStringContainsString('User-agent: Googlebot-Image', $robots);
+        $this->assertStringContainsString('Allow: /', $robots);
+        $this->assertStringContainsString('Sitemap: https://daskaplama.com/sitemap.xml', $robots);
     }
 }

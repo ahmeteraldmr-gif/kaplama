@@ -26,7 +26,8 @@ Options -Indexes
     ExpiresByType image/png "access plus 6 months"
     ExpiresByType image/webp "access plus 6 months"
     ExpiresByType image/svg+xml "access plus 6 months"
-    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 week"
+    ExpiresByType image/vnd.microsoft.icon "access plus 1 week"
     ExpiresByType video/mp4 "access plus 6 months"
     ExpiresByType video/webm "access plus 6 months"
     ExpiresByType text/css "access plus 1 month"
@@ -41,10 +42,15 @@ Options -Indexes
 
     RewriteEngine On
 
-    # Force HTTPS on production (uncomment if cPanel AutoSSL/Cloudflare does not redirect automatically)
-    # RewriteCond %{HTTPS} !=on
-    # RewriteCond %{HTTP:X-Forwarded-Proto} !https
-    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    # Canonical 301 Redirect: force HTTPS and non-www on production domains (skip localhost/IP)
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301,NE]
+
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

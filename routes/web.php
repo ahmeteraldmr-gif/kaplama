@@ -19,10 +19,12 @@ use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StorageFileController;
 use Illuminate\Support\Facades\Route;
 
 // Public Routes (All Source Pages Mapped Cleanly)
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/hakkimizda', [PageController::class, 'about'])->name('about');
 Route::get('/kaplama-teknolojileri', [PageController::class, 'technologies'])->name('technologies.index');
