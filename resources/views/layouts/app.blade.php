@@ -5,8 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', $siteSettings->seo_home_title ?: $siteSettings->site_title)</title>
     <meta name="description" content="@yield('meta_description', $siteSettings->seo_home_description ?: $siteSettings->site_description)">
-    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/favicon.png') }}">
+    @php $customFavicon = !empty($siteSettings->favicon_path) ? 'storage/' . ltrim($siteSettings->favicon_path, '/') : null; @endphp
+    @if ($customFavicon)
+        <link rel="icon" type="image/png" sizes="192x192" href="{{ asset($customFavicon) }}">
+    @else
+        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
+        <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('images/favicon-48.png') }}">
+        <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('images/favicon-96.png') }}">
+        <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/favicon.png') }}">
+    @endif
+    <link rel="apple-touch-icon" sizes="192x192" href="{{ asset($customFavicon ?? 'images/favicon.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
