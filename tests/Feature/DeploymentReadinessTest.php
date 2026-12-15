@@ -138,5 +138,9 @@ class DeploymentReadinessTest extends TestCase
         $this->assertStringContainsString('User-agent: Googlebot-Image', $robots);
         $this->assertStringContainsString('Allow: /', $robots);
         $this->assertStringContainsString('Sitemap: https://daskaplama.com/sitemap.xml', $robots);
+
+        $verificationPath = public_path('googlef0844b1fd54b011f.html');
+        $this->assertFileExists($verificationPath);
+        $this->assertSame('google-site-verification: googlef0844b1fd54b011f.html', trim((string) file_get_contents($verificationPath)));
     }
 }
