@@ -11,24 +11,19 @@
         );
         $defaultTitle = isset($siteSettings) && filled($siteSettings->seo_home_title)
             ? $siteSettings->seo_home_title
-            : 'DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri';
+            : 'DAS Kaplama | Endüstriyel Kaplama Çözümleri';
         $defaultDesc = isset($siteSettings) && filled($siteSettings->seo_home_description)
             ? $siteSettings->seo_home_description
-            : 'DAS KAPLAMA — Yüzeylerde Yeni Bir Standart. Endüstriyel kaplama teknolojilerinde uzmanlık, kalite ve güven.';
+            : 'DAS Kaplama — PTFE, PFA, FEP, Halar, Rilsan ve endüstriyel yapışmaz kaplama teknolojilerinde güvenilir yüzey çözümleri.';
+        $siteName = 'DAS Kaplama';
+        $customFavicon = $source['company']['favicon'] ?? null;
     @endphp
-    <title>@yield('title', $defaultTitle)</title>
-    <meta name="description" content="@yield('meta_description', $defaultDesc)">
-    @php $customFavicon = $source['company']['favicon'] ?? null; @endphp
-    @if ($customFavicon)
-        <link rel="icon" type="image/png" sizes="192x192" href="{{ asset($customFavicon) }}">
-    @else
-        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
-        <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('images/favicon-48.png') }}">
-        <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('images/favicon-96.png') }}">
-        <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/favicon.png') }}">
-    @endif
-    <link rel="apple-touch-icon" sizes="192x192" href="{{ asset($customFavicon ?? 'images/favicon.png') }}">
-    <meta property="og:image" content="{{ asset('images/das-logo.png') }}">
+    @include('partials.seo-head', [
+        'defaultTitle' => $defaultTitle,
+        'defaultDesc' => $defaultDesc,
+        'siteName' => $siteName,
+        'customFavicon' => $customFavicon,
+    ])
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

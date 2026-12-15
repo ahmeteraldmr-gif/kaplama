@@ -1,7 +1,10 @@
 @extends('layouts.home')
 
-@section('title', 'Kaplama Teknolojileri — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
-@section('meta_description', 'DAS KAPLAMA kaplama çeşitleri: P.T.F.E, F.E.P, P.F.A, Xylan, Halar, Rilsan, Silikon, Granit, Seramik.')
+@php
+    $techMeta = $source['pages']['kaplama-teknolojileri'] ?? [];
+@endphp
+@section('title', $techMeta['seo_title'] ?? 'Kaplama Teknolojileri | DAS Kaplama')
+@section('meta_description', $techMeta['seo_description'] ?? 'PTFE, FEP, PFA, Xylan, Halar, Rilsan, Silikon, Granit ve Seramik endüstriyel kaplama teknolojilerinin teknik özellikleri ve sıcaklık dayanımları.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/technologies.css') }}">

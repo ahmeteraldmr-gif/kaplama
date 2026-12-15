@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $siteSettings->seo_projects_title ?: ('Projelerimiz ve Referanslarımız — ' . $siteSettings->brand_name))
-@section('meta_description', $siteSettings->seo_projects_description ?: $siteSettings->site_description)
+@section('title', $siteSettings->seo_projects_title ?: 'Projelerimiz ve Referanslarımız | DAS Kaplama')
+@section('meta_description', $siteSettings->seo_projects_description ?: 'DAS Kaplama tarafından tamamlanan endüstriyel PTFE, PFA, FEP ve Rilsan kaplama proje ve uygulama referansları.')
 
 @section('content')
     @include('partials.page-header', [

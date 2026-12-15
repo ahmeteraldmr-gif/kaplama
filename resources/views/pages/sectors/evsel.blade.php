@@ -1,6 +1,7 @@
 @extends('layouts.home')
 
-@section('title', 'Evsel Ekipmanlar — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
+@section('title', 'Evsel Ekipmanlar Kaplama Çözümleri | DAS Kaplama')
+@section('meta_description', 'Waffle, tost plakaları, kek kalıpları ve evsel pişirme ekipmanları için yüksek performanslı PTFE yapışmaz kaplama çözümleri — DAS Kaplama.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/pages.css') }}">

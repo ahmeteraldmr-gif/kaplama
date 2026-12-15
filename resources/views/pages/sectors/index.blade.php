@@ -1,7 +1,10 @@
 @extends('layouts.home')
 
-@section('title', 'Sektörler — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
-@section('meta_description', 'Kaplamaların kullanıldığı uygulama alanları: Gıda Sanayi, Evsel Ürünler, Mutfak Ekipmanları, Tekstil Sanayi, Kimya Sanayi, Ambalaj Sanayi, Genel Endüstriyel Ekipmanlar.')
+@php
+    $sectorsMeta = $source['pages']['sektorler'] ?? [];
+@endphp
+@section('title', $sectorsMeta['seo_title'] ?? 'Sektörler | DAS Kaplama')
+@section('meta_description', $sectorsMeta['seo_description'] ?? 'Gıda, evsel ürünler, mutfak ekipmanları, tekstil, kimya, ambalaj ve genel endüstriyel ekipmanlar için kaplama uygulamaları — DAS Kaplama.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/pages.css') }}">

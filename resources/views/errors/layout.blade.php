@@ -3,11 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Hata') — DAS KAPLAMA</title>
-    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
-    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('images/favicon-48.png') }}">
-    <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('images/favicon-96.png') }}">
-    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/favicon.png') }}">
+    <title>@yield('title', 'Hata') — DAS Kaplama</title>
+    <meta name="robots" content="noindex, nofollow">
+    @include('partials.favicons')
     <style>
         body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #F3F5F7; color: #173B63; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
         .err-card { background: #FFFFFF; border: 1px solid #D7E2EC; border-radius: 10px; max-width: 520px; width: 100%; padding: 40px 36px; text-align: center; box-shadow: 0 12px 32px rgba(23,59,99,0.08); }

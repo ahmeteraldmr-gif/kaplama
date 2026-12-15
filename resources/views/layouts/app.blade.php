@@ -3,18 +3,19 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', $siteSettings->seo_home_title ?: $siteSettings->site_title)</title>
-    <meta name="description" content="@yield('meta_description', $siteSettings->seo_home_description ?: $siteSettings->site_description)">
-    @php $customFavicon = !empty($siteSettings->favicon_path) ? 'storage/' . ltrim($siteSettings->favicon_path, '/') : null; @endphp
-    @if ($customFavicon)
-        <link rel="icon" type="image/png" sizes="192x192" href="{{ asset($customFavicon) }}">
-    @else
-        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
-        <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('images/favicon-48.png') }}">
-        <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('images/favicon-96.png') }}">
-        <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/favicon.png') }}">
-    @endif
-    <link rel="apple-touch-icon" sizes="192x192" href="{{ asset($customFavicon ?? 'images/favicon.png') }}">
+    @php
+        $customFavicon = ! empty($siteSettings->favicon_path)
+            ? \App\Services\SiteSourceResolver::assetRelativePath($siteSettings->favicon_path)
+            : null;
+        $defaultTitle = $siteSettings->seo_home_title ?: 'DAS Kaplama | Endüstriyel Kaplama Çözümleri';
+        $defaultDesc = $siteSettings->seo_home_description ?: ($siteSettings->site_description ?: 'DAS Kaplama — Endüstriyel yüzey ve kaplama çözümleri.');
+    @endphp
+    @include('partials.seo-head', [
+        'defaultTitle' => $defaultTitle,
+        'defaultDesc' => $defaultDesc,
+        'siteName' => 'DAS Kaplama',
+        'customFavicon' => $customFavicon,
+    ])
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

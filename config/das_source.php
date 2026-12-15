@@ -10,7 +10,8 @@ return [
 
     'company' => [
         'name' => 'DAS KAPLAMA',
-        'site_title' => 'DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri',
+        'site_name' => 'DAS Kaplama',
+        'site_title' => 'DAS Kaplama | Endüstriyel Kaplama Çözümleri',
         'slogan' => 'Yüzeylerde Yeni Bir Standart.',
         'legal_name' => 'DAS ENDÜSTRİYEL KAPLAMA',
         'logo_banner' => 'images/das-logo-original.jpg',

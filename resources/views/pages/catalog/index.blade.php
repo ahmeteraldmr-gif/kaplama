@@ -1,7 +1,10 @@
 @extends('layouts.home')
 
-@section('title', 'Dijital Katalog — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
-@section('meta_description', 'DAS Endüstriyel Kaplama Dijital Kataloğu: kaplama çeşitleri, yüzey hazırlığı, sektörel uygulamalar ve resmi belgelerimiz.')
+@php
+    $catalogPageSeo = $source['pages']['katalog'] ?? [];
+@endphp
+@section('title', $catalogPageSeo['seo_title'] ?? 'Dijital Ürün ve Uygulama Kataloğu | DAS Kaplama')
+@section('meta_description', $catalogPageSeo['seo_description'] ?? 'DAS Kaplama dijital kataloğu: kaplama çeşitleri, yüzey hazırlığı, laboratuvar kontrolleri, sektörel uygulamalar ve indirilebilir PDF katalog.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/catalog.css') }}">

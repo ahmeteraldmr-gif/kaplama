@@ -71,4 +71,56 @@ class DeploymentReadinessTest extends TestCase
         $this->assertSame('https://example.com/test', SiteSourceResolver::resolveUrl('https://example.com/test'));
         $this->assertSame(url('/iletisim'), SiteSourceResolver::resolveUrl('/iletisim'));
     }
+
+    public function test_favicons_and_seo_tags_are_configured_across_public_pages(): void
+    {
+        foreach ([
+            'favicon.ico',
+            'apple-touch-icon.png',
+            'images/favicon-48.png',
+            'images/favicon-96.png',
+            'images/favicon-192.png',
+            'images/favicon.png',
+        ] as $asset) {
+            $full = public_path($asset);
+            $this->assertFileExists($full);
+            $this->assertGreaterThan(0, filesize($full), "{$asset} must not be empty");
+        }
+
+        $this->assertFileDoesNotExist(public_path('images/favicon-64.png'));
+
+        $home = $this->get('/')->assertOk();
+        $home
+            ->assertSee('<title>DAS Kaplama | Endüstriyel Kaplama Çözümleri</title>', false)
+            ->assertSee('<meta property="og:site_name" content="DAS Kaplama">', false)
+            ->assertSee('<link rel="canonical"', false)
+            ->assertSee('"@type":"WebSite"', false)
+            ->assertSee('"name":"DAS Kaplama"', false)
+            ->assertSee('images/favicon-48.png', false)
+            ->assertSee('images/favicon-96.png', false)
+            ->assertSee('images/favicon-192.png', false)
+            ->assertSee('apple-touch-icon.png', false)
+            ->assertDontSee('favicon-64.png', false);
+
+        foreach ([
+            '/hakkimizda' => 'Hakkımızda, Tesis &amp; Belgeler | DAS Kaplama',
+            '/kaplama-teknolojileri' => 'Kaplama Teknolojileri | DAS Kaplama',
+            '/sektorler' => 'Sektörler | DAS Kaplama',
+            '/galeri' => 'Fotoğraf ve Video Galerisi | DAS Kaplama',
+            '/katalog' => 'Dijital Ürün ve Uygulama Kataloğu | DAS Kaplama',
+            '/iletisim' => 'İletişim ve Teklif Al | DAS Kaplama',
+            '/gida-sanayi' => 'Gıda Sanayi Kaplamaları | DAS Kaplama',
+            '/evsel-ekipmanlar' => 'Evsel Ekipmanlar Kaplama Çözümleri | DAS Kaplama',
+            '/mutfak-ekipmanlari' => 'Mutfak Ekipmanları Kaplamaları | DAS Kaplama',
+        ] as $path => $expectedTitle) {
+            $resp = $this->get($path)->assertOk();
+            $resp->assertSee('<title>' . $expectedTitle . '</title>', false);
+            $resp->assertSee('<link rel="canonical"', false);
+            $resp->assertSee('<meta property="og:site_name" content="DAS Kaplama">', false);
+        }
+
+        $this->get('/kaplama-cesitleri/silikon')
+            ->assertOk()
+            ->assertSee('<meta name="description" content="SİLİKON Kaplama — DAS Kaplama endüstriyel yüzey kaplama teknik özellikleri ve uygulama alanları.">', false);
+    }
 }

@@ -1,7 +1,10 @@
 @extends('layouts.home')
 
-@section('title', 'İletişim — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
-@section('meta_description', $source['contact']['intro'])
+@php
+    $contactMeta = $source['pages']['iletisim'] ?? [];
+@endphp
+@section('title', $contactMeta['seo_title'] ?? 'İletişim ve Teklif Al | DAS Kaplama')
+@section('meta_description', $contactMeta['seo_description'] ?? 'DAS Kaplama Beylikdüzü İstanbul üretim tesisi iletişim bilgileri, telefon, WhatsApp, konum haritası ve online teklif formu.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/pages.css') }}">

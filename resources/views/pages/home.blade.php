@@ -4,10 +4,10 @@
     $homePageMeta = $source['pages']['home'] ?? [];
     $resolvedTitle = filled($siteSettings?->seo_home_title)
         ? $siteSettings->seo_home_title
-        : ($homePageMeta['seo_title'] ?? 'DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri');
+        : ($homePageMeta['seo_title'] ?? 'DAS Kaplama | Endüstriyel Kaplama Çözümleri');
     $resolvedDesc = filled($siteSettings?->seo_home_description)
         ? $siteSettings->seo_home_description
-        : ($homePageMeta['seo_description'] ?? $source['home']['hero']['description']);
+        : ($homePageMeta['seo_description'] ?? 'DAS Kaplama — PTFE, PFA, FEP, Halar, Rilsan ve endüstriyel yapışmaz kaplama teknolojilerinde güvenilir yüzey çözümleri.');
 
     $partialMap = [
         'hero' => 'home.partials.hero',

@@ -1,6 +1,8 @@
 @extends('layouts.home')
 
-@section('title', 'Mutfak Ekipmanları — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
+@section('title', 'Mutfak Ekipmanları Kaplamaları | DAS Kaplama')
+@section('meta_description', 'Endüstriyel mutfak tavaları, ızgaralar, pankek plakaları ve fırın tepsileri için aşınma dirençli yapışmaz kaplama uygulamaları — DAS Kaplama.')
+@section('canonical', route('sectors.mutfak'))
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/pages.css') }}">

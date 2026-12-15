@@ -1,6 +1,7 @@
 @extends('layouts.home')
 
-@section('title', 'Gıda Sanayi — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
+@section('title', 'Gıda Sanayi Kaplamaları | DAS Kaplama')
+@section('meta_description', 'Gıda ve süt endüstrisi kazanları, ekmek ve baget tepsileri için hijyenik ve yapışmaz PTFE kaplama uygulamaları — DAS Kaplama.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/pages.css') }}">

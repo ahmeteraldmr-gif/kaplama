@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $service->seo_title ?: ($service->title . ' — ' . $siteSettings->brand_name))
-@section('meta_description', $service->seo_description ?: ($service->short_description ?: $siteSettings->site_description))
+@section('title', $service->seo_title ?: ($service->title . ' | DAS Kaplama'))
+@section('meta_description', $service->seo_description ?: ($service->short_description ?: ($service->title . ' — DAS Kaplama endüstriyel kaplama hizmeti.')))
 
 @section('content')
     @include('partials.page-header', [

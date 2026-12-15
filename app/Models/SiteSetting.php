@@ -117,7 +117,7 @@ class SiteSetting extends Model
     {
         return [
             'brand_name' => 'DAS KAPLAMA',
-            'site_title' => 'DAS KAPLAMA',
+            'site_title' => 'DAS Kaplama',
             'site_tagline' => 'Kurumsal Yüzey ve Kaplama Çözümleri',
             'site_description' => 'DAS KAPLAMA kurumsal web platformu. İçerikler ve görseller yönetim panelinden güncellenebilir.',
             'hero_eyebrow' => 'DAS KAPLAMA',

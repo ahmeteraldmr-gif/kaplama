@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $siteSettings->seo_services_title ?: ('Hizmetlerimiz — ' . $siteSettings->brand_name))
-@section('meta_description', $siteSettings->seo_services_description ?: $siteSettings->site_description)
+@section('title', $siteSettings->seo_services_title ?: 'Hizmetlerimiz | DAS Kaplama')
+@section('meta_description', $siteSettings->seo_services_description ?: 'DAS Kaplama endüstriyel yüzey kaplama, kumlama, sprey uygulama ve teknik çözüm hizmetleri.')
 
 @section('content')
     @include('partials.page-header', [

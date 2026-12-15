@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', $project->seo_title ?: ($project->title . ' — ' . $siteSettings->brand_name))
-@section('meta_description', $project->seo_description ?: ($project->summary ?: $siteSettings->site_description))
+@section('title', $project->seo_title ?: ($project->title . ' | DAS Kaplama'))
+@section('meta_description', $project->seo_description ?: ($project->summary ?: ($project->title . ' — DAS Kaplama uygulama referansı.')))
 
 @section('content')
     @include('partials.page-header', [

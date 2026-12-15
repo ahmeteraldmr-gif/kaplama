@@ -3,8 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Yönetici Girişi — DAS KAPLAMA</title>
-    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon-64.png') }}">
+    <title>Yönetici Girişi — DAS Kaplama</title>
+    <meta name="robots" content="noindex, nofollow">
+    @include('partials.favicons')
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
 <body style="min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #173B63 0%, #28618F 100%); padding: 20px;">

@@ -1,7 +1,16 @@
 @extends('layouts.home')
 
-@section('title', $coating['name'] . ' — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
-@section('meta_description', $coating['home_summary'] ?? $coating['name'])
+@php
+    $coatingVisualMeta = $coating['banner_image'] ?: $coating['card_image'];
+    $coatingSeoDesc = filled($coating['home_summary'] ?? null)
+        ? $coating['home_summary']
+        : ($coating['selector']['summary'] ?? ($coating['name'] . ' — DAS Kaplama endüstriyel yüzey kaplama teknik özellikleri ve uygulama alanları.'));
+@endphp
+@section('title', $coating['name'] . ' | DAS Kaplama')
+@section('meta_description', $coatingSeoDesc)
+@if (! empty($coatingVisualMeta))
+    @section('og_image', asset($coatingVisualMeta))
+@endif
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/pages.css') }}">

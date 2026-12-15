@@ -1,6 +1,10 @@
 @extends('layouts.home')
 
-@section('title', 'Galeri — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
+@php
+    $galleryMeta = $source['pages']['galeri'] ?? [];
+@endphp
+@section('title', $galleryMeta['seo_title'] ?? 'Fotoğraf ve Video Galerisi | DAS Kaplama')
+@section('meta_description', $galleryMeta['seo_description'] ?? 'DAS Kaplama gıda ve endüstriyel yüzey kaplama uygulama fotoğrafları ile otomatik kaplama hattı üretim videoları.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/pages.css') }}">

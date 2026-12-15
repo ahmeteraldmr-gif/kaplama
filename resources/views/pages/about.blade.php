@@ -1,7 +1,10 @@
 @extends('layouts.home')
 
-@section('title', 'Hakkımızda, Tesis & Belgeler — DAS KAPLAMA | Endüstriyel Kaplama Teknolojileri')
-@section('meta_description', $source['home']['about']['paragraphs'][0] ?? '')
+@php
+    $aboutMeta = $source['pages']['hakkimizda'] ?? [];
+@endphp
+@section('title', $aboutMeta['seo_title'] ?? 'Hakkımızda, Tesis & Belgeler | DAS Kaplama')
+@section('meta_description', $aboutMeta['seo_description'] ?? '500 m² kapalı alanda otomatik sprey hattı ile hizmet veren DAS Kaplama üretim tesisi, İşletme Kayıt Belgesi (TR-34-K-273082) ve Intertek migrasyon testi raporu.')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/pages.css') }}">
