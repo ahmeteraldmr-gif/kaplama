@@ -1,6 +1,6 @@
 @php
     $faviconOverride = $customFavicon ?? ($source['company']['favicon'] ?? null);
-    $iconVer = '20261215';
+    $iconVer = '20261217';
 @endphp
 @if (! empty($faviconOverride))
     <link rel="icon" type="image/png" sizes="192x192" href="{{ asset($faviconOverride) }}?v={{ $iconVer }}">

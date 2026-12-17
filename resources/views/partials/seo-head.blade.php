@@ -9,13 +9,24 @@
     $canonicalDefault = ($pathOnly === '//' || $pathOnly === '/')
         ? $homeUrl
         : $baseOrigin . $pathOnly;
+    $defaultSearchLogo = asset('images/das-search-logo.png') . '?v=20261217';
 
-    $websiteSchema = [
+    $structuredData = [
         '@context' => 'https://schema.org',
-        '@type' => 'WebSite',
-        'name' => $seoSiteName,
-        'alternateName' => ['DAS KAPLAMA', 'DAS Endüstriyel Kaplama'],
-        'url' => $homeUrl,
+        '@graph' => [
+            [
+                '@type' => 'WebSite',
+                'name' => $seoSiteName,
+                'alternateName' => ['DAS KAPLAMA', 'DAS Endüstriyel Kaplama'],
+                'url' => $homeUrl,
+            ],
+            [
+                '@type' => 'Organization',
+                'name' => $seoSiteName,
+                'url' => $homeUrl,
+                'logo' => $defaultSearchLogo,
+            ],
+        ],
     ];
 @endphp
 <title>@yield('title', $defaultTitle)</title>
@@ -28,9 +39,9 @@
 <meta property="og:title" content="@yield('title', $defaultTitle)">
 <meta property="og:description" content="@yield('meta_description', $defaultDesc)">
 <meta property="og:url" content="@yield('canonical', $canonicalDefault)">
-<meta property="og:image" content="@yield('og_image', asset('images/das-logo.png'))">
+<meta property="og:image" content="@yield('og_image', $defaultSearchLogo)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="@yield('title', $defaultTitle)">
 <meta name="twitter:description" content="@yield('meta_description', $defaultDesc)">
-<meta name="twitter:image" content="@yield('og_image', asset('images/das-logo.png'))">
-<script type="application/ld+json">{!! json_encode($websiteSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+<meta name="twitter:image" content="@yield('og_image', $defaultSearchLogo)">
+<script type="application/ld+json">{!! json_encode($structuredData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>

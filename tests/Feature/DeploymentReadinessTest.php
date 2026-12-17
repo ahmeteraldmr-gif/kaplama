@@ -81,6 +81,7 @@ class DeploymentReadinessTest extends TestCase
             'images/favicon-96.png',
             'images/favicon-192.png',
             'images/favicon.png',
+            'images/das-search-logo.png',
         ] as $asset) {
             $full = public_path($asset);
             $this->assertFileExists($full);
@@ -93,8 +94,10 @@ class DeploymentReadinessTest extends TestCase
         $home
             ->assertSee('<title>DAS Kaplama | Endüstriyel Kaplama Çözümleri</title>', false)
             ->assertSee('<meta property="og:site_name" content="DAS Kaplama">', false)
+            ->assertSee('images/das-search-logo.png?v=20261217', false)
             ->assertSee('<link rel="canonical"', false)
             ->assertSee('"@type":"WebSite"', false)
+            ->assertSee('"@type":"Organization"', false)
             ->assertSee('"name":"DAS Kaplama"', false)
             ->assertSee('images/favicon-48.png', false)
             ->assertSee('images/favicon-96.png', false)
