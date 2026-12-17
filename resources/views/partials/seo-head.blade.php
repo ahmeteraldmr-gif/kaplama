@@ -10,9 +10,8 @@
         ? $homeUrl
         : $baseOrigin . $pathOnly;
 
-    $imageVer = '20261217-2';
-    $defaultSearchLogo = asset('images/das-search-logo.png') . '?v=' . $imageVer;
-    $defaultOgImage = asset('images/das-og-image.png') . '?v=' . $imageVer;
+    $defaultSquareLogo = $baseOrigin . '/images/das-kaplama-brand-square-1200x1200.png';
+    $defaultOgImage = $baseOrigin . '/images/das-kaplama-og-preview-1200x630.png';
     $hasCustomOgImage = trim($__env->yieldContent('og_image')) !== '';
 
     $structuredData = [
@@ -30,9 +29,25 @@
                 'url' => $homeUrl,
                 'logo' => [
                     '@type' => 'ImageObject',
-                    'url' => $defaultSearchLogo,
+                    'url' => $defaultSquareLogo,
+                    'contentUrl' => $defaultSquareLogo,
                     'width' => 1200,
                     'height' => 1200,
+                    'caption' => 'DAS Kaplama Resmi Logosu',
+                ],
+                'image' => [
+                    [
+                        '@type' => 'ImageObject',
+                        'url' => $defaultOgImage,
+                        'width' => 1200,
+                        'height' => 630,
+                    ],
+                    [
+                        '@type' => 'ImageObject',
+                        'url' => $defaultSquareLogo,
+                        'width' => 1200,
+                        'height' => 1200,
+                    ],
                 ],
             ],
         ],
