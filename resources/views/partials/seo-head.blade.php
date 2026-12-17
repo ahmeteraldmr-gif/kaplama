@@ -9,7 +9,11 @@
     $canonicalDefault = ($pathOnly === '//' || $pathOnly === '/')
         ? $homeUrl
         : $baseOrigin . $pathOnly;
-    $defaultSearchLogo = asset('images/das-search-logo.png') . '?v=20261217';
+
+    $imageVer = '20261217-2';
+    $defaultSearchLogo = asset('images/das-search-logo.png') . '?v=' . $imageVer;
+    $defaultOgImage = asset('images/das-og-image.png') . '?v=' . $imageVer;
+    $hasCustomOgImage = trim($__env->yieldContent('og_image')) !== '';
 
     $structuredData = [
         '@context' => 'https://schema.org',
@@ -24,7 +28,12 @@
                 '@type' => 'Organization',
                 'name' => $seoSiteName,
                 'url' => $homeUrl,
-                'logo' => $defaultSearchLogo,
+                'logo' => [
+                    '@type' => 'ImageObject',
+                    'url' => $defaultSearchLogo,
+                    'width' => 1200,
+                    'height' => 1200,
+                ],
             ],
         ],
     ];
@@ -39,9 +48,16 @@
 <meta property="og:title" content="@yield('title', $defaultTitle)">
 <meta property="og:description" content="@yield('meta_description', $defaultDesc)">
 <meta property="og:url" content="@yield('canonical', $canonicalDefault)">
-<meta property="og:image" content="@yield('og_image', $defaultSearchLogo)">
+<meta property="og:image" content="@yield('og_image', $defaultOgImage)">
+@if (! $hasCustomOgImage)
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+@endif
+<meta property="og:image:alt" content="@yield('title', $defaultTitle)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="@yield('title', $defaultTitle)">
 <meta name="twitter:description" content="@yield('meta_description', $defaultDesc)">
-<meta name="twitter:image" content="@yield('og_image', $defaultSearchLogo)">
+<meta name="twitter:image" content="@yield('og_image', $defaultOgImage)">
+<meta name="twitter:image:alt" content="@yield('title', $defaultTitle)">
 <script type="application/ld+json">{!! json_encode($structuredData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>

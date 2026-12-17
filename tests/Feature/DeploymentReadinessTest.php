@@ -82,11 +82,20 @@ class DeploymentReadinessTest extends TestCase
             'images/favicon-192.png',
             'images/favicon.png',
             'images/das-search-logo.png',
+            'images/das-og-image.png',
         ] as $asset) {
             $full = public_path($asset);
             $this->assertFileExists($full);
             $this->assertGreaterThan(0, filesize($full), "{$asset} must not be empty");
         }
+
+        $searchLogoInfo = getimagesize(public_path('images/das-search-logo.png'));
+        $this->assertSame(1200, $searchLogoInfo[0] ?? 0);
+        $this->assertSame(1200, $searchLogoInfo[1] ?? 0);
+
+        $ogImageInfo = getimagesize(public_path('images/das-og-image.png'));
+        $this->assertSame(1200, $ogImageInfo[0] ?? 0);
+        $this->assertSame(630, $ogImageInfo[1] ?? 0);
 
         $this->assertFileDoesNotExist(public_path('images/favicon-64.png'));
 
@@ -94,7 +103,10 @@ class DeploymentReadinessTest extends TestCase
         $home
             ->assertSee('<title>DAS Kaplama | Endüstriyel Kaplama Çözümleri</title>', false)
             ->assertSee('<meta property="og:site_name" content="DAS Kaplama">', false)
-            ->assertSee('images/das-search-logo.png?v=20261217', false)
+            ->assertSee('images/das-search-logo.png?v=20261217-2', false)
+            ->assertSee('images/das-og-image.png?v=20261217-2', false)
+            ->assertSee('<meta property="og:image:width" content="1200">', false)
+            ->assertSee('<meta property="og:image:height" content="630">', false)
             ->assertSee('<link rel="canonical"', false)
             ->assertSee('"@type":"WebSite"', false)
             ->assertSee('"@type":"Organization"', false)
